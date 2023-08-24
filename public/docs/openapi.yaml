@@ -1,0 +1,132 @@
+openapi: 3.0.3
+info:
+  title: Laravel
+  description: 'Documentação da API de Avaliação de Projetos e Gerenciamento de Feiras de Ciências'
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost'
+paths:
+  /api/auth/login:
+    post:
+      summary: BodyParameters
+      operationId: bodyParameters
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Usuário autenticado com sucesso'
+                  data:
+                    authorization:
+                      token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0L2FwaS9hdXRoL2xvZ2luIiwiaWF0IjoxNjkxODU0MDIwLCJleHAiOjE2OTE4NTc2MjAsIm5iZiI6MTY5MTg1NDAyMCwianRpIjoiRnZxWW1mS1JudzJNbExuOCIsInN1YiI6IjE5MmRkZWVmLTQzZWUtMzZmNS1iMjc4LTJjYzhmN2VkY2M3OCIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.zZydeG4oNuB-pX9AKOXQbtJVCD8HLLsUDAAgs9Zb1f4
+                      type: bearer
+                    user:
+                      uuid: 192ddeef-43ee-36f5-b278-2cc8f7edcc78
+                      name: 'Test User'
+                      email: test@example.com
+                properties:
+                  message:
+                    type: string
+                    example: 'Usuário autenticado com sucesso'
+                  data:
+                    type: object
+                    properties:
+                      authorization:
+                        type: object
+                        properties:
+                          token:
+                            type: string
+                            example: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0L2FwaS9hdXRoL2xvZ2luIiwiaWF0IjoxNjkxODU0MDIwLCJleHAiOjE2OTE4NTc2MjAsIm5iZiI6MTY5MTg1NDAyMCwianRpIjoiRnZxWW1mS1JudzJNbExuOCIsInN1YiI6IjE5MmRkZWVmLTQzZWUtMzZmNS1iMjc4LTJjYzhmN2VkY2M3OCIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.zZydeG4oNuB-pX9AKOXQbtJVCD8HLLsUDAAgs9Zb1f4
+                          type:
+                            type: string
+                            example: bearer
+                      user:
+                        type: object
+                        properties:
+                          uuid:
+                            type: string
+                            example: 192ddeef-43ee-36f5-b278-2cc8f7edcc78
+                          name:
+                            type: string
+                            example: 'Test User'
+                          email:
+                            type: string
+                            example: test@example.com
+        401:
+          description: 'Credenciais inválidas'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'As credenciais informadas estão incorretas'
+                properties:
+                  message:
+                    type: string
+                    example: 'As credenciais informadas estão incorretas'
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'O email do usuário que está tentando autenticar.'
+                  example: test@example.com
+                password:
+                  type: string
+                  description: 'A senha do usuário que está tentando autenticar.'
+                  example: password
+              required:
+                - email
+                - password
+      security: []
+  /api/ping:
+    get:
+      summary: ''
+      operationId: getApiPing
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: pong
+      tags:
+        - Endpoints
+tags:
+  -
+    name: Authentication
+    description: ''
+  -
+    name: Endpoints
+    description: ''
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: ''
+security:
+  -
+    default: []

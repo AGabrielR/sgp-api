@@ -13,12 +13,6 @@ Após isso, você executa o script `install-sail.sh` na pasta `script`. Ele vai,
 bash ./script/install-sail.sh
 ```
 
-Depois da execução do arquivo, você deve configurar o alias do sail, caso use [zsh](https://linuxhint.com/configure-use-aliases-zsh/) e caso use [bash (padrão do linux)](https://linuxize.com/post/how-to-create-bash-aliases/)
-```bash
-alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'
-```
-
-
 Depois disso, para subir os containers, é só usar o comando (dentro da pasta do projeto)
 ```bash
 sail up
@@ -45,3 +39,8 @@ Caso queira rodar os testes unitários:
 ```bash
 sail test
 ```
+
+Para gerar documentação:
+```bash
+sail artisan scribe:generate
+``````

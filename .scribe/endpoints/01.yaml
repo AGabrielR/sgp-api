@@ -1,0 +1,75 @@
+name: Authentication
+description: ''
+endpoints:
+  -
+    httpMethods:
+      - POST
+    uri: api/auth/login
+    metadata:
+      groupName: Authentication
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: BodyParameters
+      description: ''
+      authenticated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        name: email
+        description: 'O email do usuário que está tentando autenticar.'
+        required: true
+        example: test@example.com
+        type: string
+        custom: []
+      password:
+        name: password
+        description: 'A senha do usuário que está tentando autenticar.'
+        required: true
+        example: password
+        type: string
+        custom: []
+    cleanBodyParameters:
+      email: test@example.com
+      password: password
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+              "message": "Usuário autenticado com sucesso",
+              "data": {
+                  "authorization": {
+                      "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0L2FwaS9hdXRoL2xvZ2luIiwiaWF0IjoxNjkxODU0MDIwLCJleHAiOjE2OTE4NTc2MjAsIm5iZiI6MTY5MTg1NDAyMCwianRpIjoiRnZxWW1mS1JudzJNbExuOCIsInN1YiI6IjE5MmRkZWVmLTQzZWUtMzZmNS1iMjc4LTJjYzhmN2VkY2M3OCIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.zZydeG4oNuB-pX9AKOXQbtJVCD8HLLsUDAAgs9Zb1f4",
+                      "type": "bearer"
+                  },
+                  "user": {
+                      "uuid": "192ddeef-43ee-36f5-b278-2cc8f7edcc78",
+                      "name": "Test User",
+                      "email": "test@example.com"
+                  }
+              }
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 401
+        content: '{"message": "As credenciais informadas estão incorretas"}'
+        headers: []
+        description: 'Credenciais inválidas'
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []

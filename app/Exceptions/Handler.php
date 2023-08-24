@@ -3,6 +3,12 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpFoundation\Response as ResponseAlias;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -26,5 +32,46 @@ class Handler extends ExceptionHandler
         $this->reportable(function (Throwable $e) {
             //
         });
+    }
+
+    public function render($request, Throwable $e)
+    {
+        Log::error($e->getMessage());
+        if ($e instanceof NotFoundHttpException) {
+            return response()->json(
+                [
+                    'message' => __('exception.resource.not_found'),
+                ],
+                ResponseAlias::HTTP_NOT_FOUND);
+        }
+
+        if ($e instanceof MethodNotAllowedHttpException) {
+            return response()->json(
+                [
+                    'message' => __('exception.resource.method_not_allowed'),
+                ],
+                ResponseAlias::HTTP_METHOD_NOT_ALLOWED,
+            );
+        }
+
+        if ($e instanceof UnprocessableEntityHttpException) {
+            return response()->json(
+                [
+                    'message'          => __('exception.validation.failed'),
+                    'validation_error' => $e->getMessage(),
+                ],
+                ResponseAlias::HTTP_UNPROCESSABLE_ENTITY,
+            );
+        }
+
+        if ($e instanceof AccessDeniedHttpException) {
+            return response()->json(
+                [
+                    'message' => __('exception.auth.no_auth'),
+                ],
+                ResponseAlias::HTTP_FORBIDDEN,
+            );
+        }
+        return parent::prepareJsonResponse($request, $e);
     }
 }

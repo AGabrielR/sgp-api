@@ -2,7 +2,6 @@ echo "Copying .env.example to .env"
 cp .env.example .env
 
 echo "Installing composer dependencies in Docker Container"
-
 docker run --rm \
     -u "$(id -u):$(id -g)" \
     -v $(pwd):/var/www/html \
@@ -13,9 +12,14 @@ docker run --rm \
 echo "Creating and starting containers in background just for generate key"
 ./vendor/bin/sail up -d
 
-
 echo "Generating laravel application key"
 ./vendor/bin/sail artisan key:generate
+
+echo "Generating an jwt secret"
+./vendor/bin/sail artisan jwt:secret
+
+echo "Creating database"
+./vendor/bin/sail artisan migrate
 
 echo "Stopping the background containers. To start again use 'sail up' command"
 ./vendor/bin/sail down

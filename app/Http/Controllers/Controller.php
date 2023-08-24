@@ -4,9 +4,45 @@ namespace App\Http\Controllers;
 
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Validation\ValidatesRequests;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controller as BaseController;
 
 class Controller extends BaseController
 {
+
+    const DEFAULT_HEADERS = [
+        'Content-Type'                 => 'application/json',
+        'Access-Control-Allow-Origin'  => '*',
+        'Access-Control-Allow-Methods' => "PUT, POST, DELETE, GET, OPTIONS",
+        'Access-Control-Allow-Headers' => "Accept, Authorization, Content-Type"
+    ];
+
     use AuthorizesRequests, ValidatesRequests;
+
+    protected function buildSuccessResponse(string $message, mixed $data, int $statusCode = 200, array $headers = []): JsonResponse
+    {
+        $headers = array_merge($headers, self::DEFAULT_HEADERS);
+
+        $response = [
+            'message' => $message,
+            'data'    => $data,
+        ];
+
+        $response = json_encode($response);
+
+        return JsonResponse::fromJsonString($response, $statusCode, $headers);
+    }
+
+    protected function buildErrorResponse(string $message, int $statusCode = 500, array $headers = []): JsonResponse
+    {
+        $headers = array_merge($headers, self::DEFAULT_HEADERS);
+
+        $response = [
+            'message' => $message,
+        ];
+
+        $response = json_encode($response);
+
+        return JsonResponse::fromJsonString($response, $statusCode, $headers);
+    }
 }
