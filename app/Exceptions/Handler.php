@@ -67,7 +67,7 @@ class Handler extends ExceptionHandler
         if ($e instanceof AccessDeniedHttpException) {
             return response()->json(
                 [
-                    'message' => __('exception.auth.no_auth'),
+                    'message' => $e->getMessage(),
                 ],
                 ResponseAlias::HTTP_FORBIDDEN,
             );

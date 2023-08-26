@@ -1,0 +1,153 @@
+name: Event
+description: |-
+
+  APIs for Events
+endpoints:
+  -
+    httpMethods:
+      - POST
+    uri: api/event
+    metadata:
+      groupName: Event
+      groupDescription: |-
+
+        APIs for Events
+      subgroup: ''
+      subgroupDescription: ''
+      title: Create
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      description:
+        name: description
+        description: 'Descrição ou nome do Evento.'
+        required: true
+        example: 'FECITECX 2023'
+        type: string
+        custom: []
+      initial_date:
+        name: initial_date
+        description: 'Data de início do Evento em formato yyyy-mm-dd.'
+        required: true
+        example: '2023-10-01'
+        type: string
+        custom: []
+      final_date:
+        name: final_date
+        description: 'Data de término do Evento em formato yyyy-mm-dd.'
+        required: true
+        example: '2023-10-03'
+        type: string
+        custom: []
+    cleanBodyParameters:
+      description: 'FECITECX 2023'
+      initial_date: '2023-10-01'
+      final_date: '2023-10-03'
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Evento criado!",
+               "data": {
+                   "event": {
+                       "uuid": "99fba612-e6bf-4c2d-896f-3908f6b53f86",
+                       "description": "FECITECX 2023",
+                       "period": {
+                           "initial_date": "01/10/2023 00:00:00",
+                           "final_date": "03/10/2023 23:59:59"
+                       }
+                   }
+               }
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 422
+        content: |-
+          {
+               "message": "Falha ao validar os campos",
+               "validation_error": "Data do início do evento não confere com o formato Y-m-d."
+          }
+        headers: []
+        description: 'Erro de validação'
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer VeZDhb36dvgcfk4a68PaE51'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - GET
+    uri: api/event
+    metadata:
+      groupName: Event
+      groupDescription: |-
+
+        APIs for Events
+      subgroup: ''
+      subgroupDescription: ''
+      title: List
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      userUuid:
+        name: userUuid
+        description: 'O uuid do usuário que deseja listar os eventos (caso não passe, será utilizado o do usuário logado).'
+        required: false
+        example: cd7a6c99-a317-3af5-9c09-40f3dbad5bde
+        type: string
+        custom: []
+    cleanQueryParameters:
+      userUuid: cd7a6c99-a317-3af5-9c09-40f3dbad5bde
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Eventos listados!",
+               "data": [
+                   {
+                       "text": "FECITECX 2023 - ADMIN",
+                       "value": "99fba26a-229b-466c-a2f5-8847784c3e5f"
+                   }
+               ]
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer b6gac3D16VZ8hdvkEP45fea'
+    controller: null
+    method: null
+    route: null
+    custom: []

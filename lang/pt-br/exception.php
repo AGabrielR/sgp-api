@@ -2,12 +2,14 @@
 
 return [
     'resource'   => [
-        'not_found'          => 'A página que você está procurando não existe',
-        'method_not_allowed' => 'Método não permitido',
+        'not_found'             => 'A página que você está procurando não existe',
+        'method_not_allowed'    => 'Método não permitido',
+        'internal_server_error' => 'Erro Interno do Servidor',
     ],
     'auth'       => [
         'invalid_credentials' => 'As credenciais informadas estão incorretas',
         'no_auth'             => 'Usuário não autenticado',
+        'no_permission'       => 'Usuário sem permissão para isso ',
     ],
     'validation' => [
         'failed' => 'Falha ao validar os campos',

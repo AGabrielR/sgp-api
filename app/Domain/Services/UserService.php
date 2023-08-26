@@ -2,11 +2,17 @@
 
 namespace App\Domain\Services;
 
+use App\Domain\Repositories\UserRepository;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
 class UserService
 {
+    public function __construct(
+        private UserRepository $userRepository,
+    ){
+    }
+
     public function findForLogin(string $email, string $password): array
     {
         $auth = Auth::attempt([
@@ -20,7 +26,7 @@ class UserService
 
         return  [
             'token' => $auth,
-            'type'  => 'bearer',
+            'type'  => 'Bearer',
         ];
     }
 }

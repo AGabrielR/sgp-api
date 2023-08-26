@@ -2,10 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
-class Permission extends Model
+class Permission extends BaseModelWithUuid
 {
-    use HasFactory;
+    public function module(): HasOne
+    {
+        return $this->hasOne(Module::class, 'uuid', 'module_uuid');
+    }
+
+    public function roles(): MorphToMany
+    {
+        return $this->morphedByMany(Role::class, 'role_permission');
+    }
 }

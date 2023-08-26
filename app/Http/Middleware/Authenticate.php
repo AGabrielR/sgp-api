@@ -14,7 +14,7 @@ class Authenticate extends Middleware
     protected function redirectTo(Request $request): ?string
     {
         if (!$request->hasSession()) {
-            throw new AccessDeniedHttpException();
+            throw new AccessDeniedHttpException(__('exception.auth.no_auth'));
         }
 
         return next($request);

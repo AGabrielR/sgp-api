@@ -28,7 +28,7 @@ class AuthController extends Controller
     }
 
     /**
-     * BodyParameters
+     * Sign-in
      *
      * @bodyParam email string required O email do usuário que está tentando autenticar. Example: test@example.com
      * @bodyParam password string required A senha do usuário que está tentando autenticar. Example: password

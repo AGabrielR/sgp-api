@@ -12,7 +12,7 @@ endpoints:
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: BodyParameters
+      title: Sign-in
       description: ''
       authenticated: false
       custom: []

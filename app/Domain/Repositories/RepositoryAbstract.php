@@ -21,11 +21,7 @@ class RepositoryAbstract implements RepositoryInterface
     {
         $instance = $this->createModel();
 
-        $instance->fill($data);
-
-        $instance->save();
-
-        return $instance;
+        return $instance->create($data);
     }
 
     public function findOneBy(string $key, mixed $value, string $operator = '='): ?Model
