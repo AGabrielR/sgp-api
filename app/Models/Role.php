@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 class Role extends BaseModelWithUuid
 {
     protected $fillable = [
-        'description'
+        'name',
+        'level',
+        'is_admin',
     ];
 
     public function permissions(): MorphToMany

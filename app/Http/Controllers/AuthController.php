@@ -2,12 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Services\EventService;
+use App\Domain\Services\PermissionService;
+use App\Domain\Services\RoleService;
 use App\Domain\Services\UserService;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\SavePermissionsByEventRequest;
 use App\Http\Resources\Auth\LoginResource;
+use App\Http\Resources\Auth\PermissionsByEventResource;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Redis;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
 //use Illuminate\Http\Request;
@@ -18,13 +25,15 @@ use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
  *
  * APIs for auth
  */
-
 class AuthController extends Controller
 {
 
     public function __construct(
-        private UserService $userService
-    ){
+        private UserService       $userService,
+        private EventService      $eventService,
+        private PermissionService $permissionService,
+        private RoleService       $roleService,
+    ) {
     }
 
     /**
@@ -54,19 +63,53 @@ class AuthController extends Controller
     public function login(LoginRequest $request): JsonResponse
     {
         try {
-            $email    = $request->get('email');
+            $email = $request->get('email');
             $password = $request->get('password');
 
-            $token    = $this->userService->findForLogin($email, $password);
-            $user     = New LoginResource(auth()->user());
+            $token = $this->userService->findForLogin($email, $password);
+            $user = new LoginResource(auth()->user());
 
             return $this->buildSuccessResponse(
                 __('message.auth.success'),
                 [
                     'authorization' => $token,
                     'user'          => $user,
-                ]
+                ],
             );
+        } catch (UnauthorizedHttpException $exception) {
+            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
+        }
+    }
+
+    public function savePermissionsByEvent(SavePermissionsByEventRequest $request): JsonResponse
+    {
+        try {
+            $user = auth()->user();
+
+            $this->eventService->saveEventToSession($request->get('event_uuid'));
+            $eventUuid = $user->eventUuid;
+            $role = $this->roleService->findRoleByEventUuid($eventUuid);
+            $permissions = $this->permissionService->findPermissionsByEventAndRole($eventUuid, $role->uuid);
+
+            $permissions = PermissionsByEventResource::collection($permissions);
+
+            $permissionsFormatted = '{' . str_replace([
+                    '{',
+                    '}',
+                ], '', substr(json_encode($permissions->jsonSerialize()), 1, -1)) . '}';
+
+            $permissionsArrayFormatted = json_decode($permissionsFormatted, true);
+
+            $userArray = $user->toArray();
+            $userArray['permissions'] = $permissionsArrayFormatted;
+
+            Redis::connection('user-session')->set($user->uuid,
+                json_encode($userArray),
+            );
+
+            return $this->buildSuccessResponse(__('message.auth.permissions_success'), $permissionsArrayFormatted);
+        } catch (NotFoundHttpException $exception) {
+            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_NOT_FOUND);
         } catch (UnauthorizedHttpException $exception) {
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
         }

@@ -9,9 +9,12 @@ return [
     'auth'       => [
         'invalid_credentials' => 'As credenciais informadas estão incorretas',
         'no_auth'             => 'Usuário não autenticado',
-        'no_permission'       => 'Usuário sem permissão para isso ',
+        'no_permission'       => 'Usuário sem permissão para isso!',
     ],
     'validation' => [
         'failed' => 'Falha ao validar os campos',
+    ],
+    'event'      => [
+        'not_found' => 'Evento não encontrado!',
     ],
 ];

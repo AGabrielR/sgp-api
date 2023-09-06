@@ -16,5 +16,6 @@ Route::middleware('auth:api')->group(function () {
     Route::prefix('/event')->group(function() {
         Route::post('/', [EventController::class, 'create'])->name('event.create');
         Route::get('/', [EventController::class, 'listUserEvents'])->name('event.list-user-events');
+        Route::post('/savePermissions', [AuthController::class, 'savePermissionsByEvent'])->name('event.save-permissions');
     });
 });

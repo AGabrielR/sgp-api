@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('modules', function (Blueprint $table) {
-            $table->uuid()->primary();
+            $table->id();
             $table->string('description');
             $table->timestamps();
         });

@@ -2,18 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Permission extends BaseModelWithUuid
 {
-    public function module(): HasOne
+    public function module(): BelongsTo
     {
-        return $this->hasOne(Module::class, 'uuid', 'module_uuid');
+        return $this->belongsTo(Module::class, 'id', 'module_id');
     }
 
-    public function roles(): MorphToMany
+    public function role(): BelongsToMany
     {
-        return $this->morphedByMany(Role::class, 'role_permission');
+        return $this->belongsToMany(Role::class, 'role_permission', 'role_uuid', 'permission_uuid', 'uuid');
     }
 }

@@ -6,6 +6,8 @@ use App\Domain\Repositories\EventRepository;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Redis;
+use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
 class EventService
 {
@@ -26,10 +28,17 @@ class EventService
         return $this->eventRepository->listUserEvents($userUuid);
     }
 
-    public function saveEventToSession(string $eventUuid)
+    public function saveEventToSession(string $eventUuid): void
     {
         $user = auth()->user();
 
-        session()->put('eventUuid', $eventUuid);
+        $eventsPossible = $this->listUserEvents($user->uuid);
+
+        if ($eventsPossible->where('uuid', $eventUuid)->first) {
+            auth()->user()->eventUuid = $eventUuid;
+            return;
+        }
+
+        throw new UnauthorizedHttpException(__('exception.event.not_found'));
     }
 }

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->uuid()->primary();
             $table->string('name')->nullable(false)->unique();
             $table->integer('level')->nullable(false);
+            $table->boolean('is_admin')->nullable(false);
 
             $table->timestamps();
             $table->softDeletes();

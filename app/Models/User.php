@@ -16,6 +16,10 @@ class User extends Authenticatable implements JWTSubject
 
     protected $primaryKey = 'uuid';
 
+    public string $eventUuid = '';
+    public string $roleUuid = '';
+    public array $permissions = [];
+
     /**
      * The attributes that are mass assignable.
      *

@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('permissions', function (Blueprint $table) {
-            $table->foreignUuid('module_uuid')->references('uuid')->on('modules');
+            $table->foreignId('module_id')->after('description')->references('id')->on('modules');
         });
     }
 
@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('permissions', function (Blueprint $table) {
-            $table->dropColumn('module_uuid');
+            $table->dropColumn('module_id');
         });
     }
 };

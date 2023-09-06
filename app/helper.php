@@ -18,3 +18,12 @@ if (!function_exists('rrmdir')) {
         rmdir($path);
     }
 }
+
+if (!function_exists('getRedisSession')) {
+    function getRedisSession(): array
+    {
+        $userUuid = auth()->user()->uuid;
+
+        return json_decode(\Illuminate\Support\Facades\Redis::connection('user-session')->get($userUuid), true);
+    }
+}
