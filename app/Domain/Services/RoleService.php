@@ -16,7 +16,7 @@ class RoleService
     public function findRoleByEventUuid(string $eventUuid = null): ?Role
     {
         if (!$eventUuid) {
-            $eventUuid = auth()->user()->eventUuid;
+            $eventUuid = getRedisSession()['event']['event_uuid'];
         }
 
         $role = $this->roleRepository->findRoleByEventUuid($eventUuid);

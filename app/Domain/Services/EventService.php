@@ -34,11 +34,14 @@ class EventService
 
         $eventsPossible = $this->listUserEvents($user->uuid);
 
-        if ($eventsPossible->where('uuid', $eventUuid)->first) {
-            auth()->user()->eventUuid = $eventUuid;
-            return;
+        $event = $eventsPossible->where('event_uuid', $eventUuid)->first();
+
+        if (!$event) {
+            throw new UnauthorizedHttpException(__('exception.event.not_found'));
         }
 
-        throw new UnauthorizedHttpException(__('exception.event.not_found'));
+        $session = getRedisSession();
+        $session['event'] = $event->toArray();
+        setRedisSession($session);
     }
 }

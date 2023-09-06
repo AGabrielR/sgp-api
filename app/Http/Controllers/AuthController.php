@@ -69,6 +69,8 @@ class AuthController extends Controller
             $token = $this->userService->findForLogin($email, $password);
             $user = new LoginResource(auth()->user());
 
+            setRedisSession(auth()->user()->toArray());
+
             return $this->buildSuccessResponse(
                 __('message.auth.success'),
                 [
@@ -81,6 +83,26 @@ class AuthController extends Controller
         }
     }
 
+    /**
+     *
+     * @authenticated
+     *
+     * Save Permissions and Role by Event
+     *
+     * @bodyParam eventUuid string Uuid do evento selecionado.
+     *
+     * @response 200 {
+     *      "message": "Permissões salvas com sucesso!",
+     *      "data": {
+     *          "projetos": [
+     *              "visualizar"
+     *          ],
+     *          "teste": []
+     *      }
+     *  }
+     *
+     * @response 401 scenario="Sem acesso ao evento" {"message": "Usuário sem permissão para isso!"}
+     */
     public function savePermissionsByEvent(SavePermissionsByEventRequest $request): JsonResponse
     {
         try {
@@ -100,12 +122,11 @@ class AuthController extends Controller
 
             $permissionsArrayFormatted = json_decode($permissionsFormatted, true);
 
-            $userArray = $user->toArray();
-            $userArray['permissions'] = $permissionsArrayFormatted;
+            $session                  = getRedisSession();
+            $session['role']        = $role;
+            $session['permissions'] = $permissionsArrayFormatted;
 
-            Redis::connection('user-session')->set($user->uuid,
-                json_encode($userArray),
-            );
+            setRedisSession($session);
 
             return $this->buildSuccessResponse(__('message.auth.permissions_success'), $permissionsArrayFormatted);
         } catch (NotFoundHttpException $exception) {

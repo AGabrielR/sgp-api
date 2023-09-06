@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Redis;
+
 if (!function_exists('rrmdir')) {
     function rrmdir(string $path) {
         $dir = opendir($path);
@@ -24,6 +26,15 @@ if (!function_exists('getRedisSession')) {
     {
         $userUuid = auth()->user()->uuid;
 
-        return json_decode(\Illuminate\Support\Facades\Redis::connection('user-session')->get($userUuid), true);
+        return json_decode(Redis::connection('user-session')->get($userUuid), true);
+    }
+}
+
+if (!function_exists('setRedisSession')) {
+    function setRedisSession(array $session): void
+    {
+        Redis::connection('user-session')->set(auth()->user()->uuid,
+            json_encode($session),
+        );
     }
 }
