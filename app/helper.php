@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Redis;
+use Ramsey\Uuid\Uuid;
 
 if (!function_exists('rrmdir')) {
     function rrmdir(string $path) {
@@ -26,6 +27,10 @@ if (!function_exists('getRedisSession')) {
     {
         $userUuid = auth()->user()->uuid;
 
+        if (!$userUuid) {
+            return [];
+        }
+
         return json_decode(Redis::connection('user-session')->get($userUuid), true);
     }
 }
@@ -36,5 +41,35 @@ if (!function_exists('setRedisSession')) {
         Redis::connection('user-session')->set(auth()->user()->uuid,
             json_encode($session),
         );
+    }
+}
+
+if (!function_exists('addToRedisSession')) {
+    function addToRedisSession(string $key, mixed $value): void
+    {
+        $session = getRedisSession();
+        $session[$key] = $value;
+        setRedisSession($session);
+    }
+}
+
+if (!function_exists('removeAccents')) {
+    function removeAccents(string $text): bool|string
+    {
+        return iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $text);
+    }
+}
+
+if (!function_exists('sanitize')) {
+    function sanitize(string $text): string
+    {
+        return preg_replace('/[^A-Za-z0-9\-]/', '', str_replace(' ', '-', mb_strtolower(removeAccents($text))));
+    }
+}
+
+if (!function_exists('uuid')) {
+    function uuid(): string
+    {
+        return Uuid::uuid4()->toString();
     }
 }

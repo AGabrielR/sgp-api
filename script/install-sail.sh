@@ -21,6 +21,9 @@ echo "Generating an jwt secret"
 echo "Creating database"
 ./vendor/bin/sail artisan migrate
 
+echo "Running seeders"
+./vendor/bin/sail artisan db:seed --class=ProductionSeeder
+
 echo "Stopping the background containers. To start again use 'sail up' command"
 ./vendor/bin/sail down
 

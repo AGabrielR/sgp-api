@@ -14,8 +14,10 @@ return new class extends Migration
         Schema::create('roles', function (Blueprint $table) {
             $table->uuid()->primary();
             $table->string('name')->nullable(false)->unique();
+            $table->string('searchable')->nullable(false)->unique();
             $table->integer('level')->nullable(false);
             $table->boolean('is_admin')->nullable(false);
+            $table->boolean('is_evaluator')->nullable(false);
 
             $table->timestamps();
             $table->softDeletes();

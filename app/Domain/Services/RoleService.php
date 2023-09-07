@@ -25,8 +25,6 @@ class RoleService
             throw new UnauthorizedHttpException('', __('exception.auth.no_permission'));
         }
 
-        auth()->user()->roleUuid = $role->uuid;
-
         return $role;
     }
 }

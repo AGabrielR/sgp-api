@@ -8,5 +8,31 @@ enum ModuleEnum: int
 {
     use EnumArrayTrait;
 
-    case PROJETOS = 1;
+    case KNOWLEDGE_AREA = 1;
+    case PROJECTS       = 2;
+    case REPORTS        = 3;
+    case EVENTS         = 4;
+    case EVALUATIONS    = 5;
+
+    public function name(): string
+    {
+        return match ($this) {
+            self::KNOWLEDGE_AREA => 'Área de Conhecimento',
+            self::PROJECTS       => 'Projetos',
+            self::REPORTS        => 'Relatórios',
+            self::EVENTS         => 'Eventos',
+            self::EVALUATIONS    => 'Avaliações',
+        };
+    }
+
+    public function searchable(): string
+    {
+        return match ($this) {
+            self::KNOWLEDGE_AREA => 'knowledge-area',
+            self::PROJECTS       => 'projects',
+            self::REPORTS        => 'reports',
+            self::EVENTS         => 'events',
+            self::EVALUATIONS    => 'evaluations',
+        };
+    }
 }

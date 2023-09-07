@@ -16,12 +16,13 @@ class PermissionService
 
     public function findPermissionsByEventAndRole(string $eventUuid = null, string $roleUuid = null): Collection
     {
+        $session = getRedisSession();
         if (!$eventUuid) {
-            $eventUuid = getRedisSession()['event']['event_uuid'];
+            $eventUuid = $session['event']['event_uuid'];
         }
 
         if (!$roleUuid) {
-            $roleUuid = getRedisSession()['role']['uuid'];
+            $roleUuid = $session['role']['uuid'];
         }
 
         return $this->moduleRepository->findPermissionsByEventAndRole($eventUuid, $roleUuid);

@@ -14,13 +14,29 @@ class ModuleRepository extends RepositoryAbstract
     {
         $modules = $this->createModel()
             ->query()
-            ->select(['id', 'description'])
+            ->select([
+                'id',
+                'searchable as description'
+            ])
             ->get();
 
         foreach ($modules as $module) {
+            if (getRedisSession()['role']['is_admin']) {
+                $permissions = Permission::query()
+                    ->select([
+                        'permissions.action as description'
+                    ])
+                    ->where('module_id', $module->id)
+                    ->get()
+                    ->toArray();
+
+                $module->permissions = $permissions;
+                continue;
+            }
+
             $permissions = Permission::query()
                 ->select([
-                    'permissions.description'
+                    'permissions.action as description'
                 ])
                 ->join('modules', 'modules.id', 'permissions.module_id')
                 ->join('role_permission', 'role_permission.permission_uuid', 'permissions.uuid')

@@ -40,8 +40,6 @@ class EventService
             throw new UnauthorizedHttpException(__('exception.event.not_found'));
         }
 
-        $session = getRedisSession();
-        $session['event'] = $event->toArray();
-        setRedisSession($session);
+        addToRedisSession('event', $event->toArray());
     }
 }

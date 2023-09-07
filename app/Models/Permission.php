@@ -7,6 +7,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Permission extends BaseModelWithUuid
 {
+
+    protected $fillable = [
+        'description',
+        'action',
+        'module_id',
+    ];
+
     public function module(): BelongsTo
     {
         return $this->belongsTo(Module::class, 'id', 'module_id');

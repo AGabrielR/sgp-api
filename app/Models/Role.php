@@ -13,8 +13,8 @@ class Role extends BaseModelWithUuid
         'is_admin',
     ];
 
-    public function permissions(): MorphToMany
+    public function permission(): MorphToMany
     {
-        return $this->morphToMany(Permission::class, 'module_permission');
+        return $this->morphToMany(Permission::class, 'role_permission');
     }
 }

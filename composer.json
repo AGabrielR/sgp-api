@@ -15,7 +15,8 @@
         "laravel/tinker": "^2.8",
         "php-open-source-saver/jwt-auth": "^2.1",
         "predis/predis": "^2.2",
-        "ext-redis": "*"
+        "ext-redis": "*",
+        "ext-iconv": "*"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9.1",

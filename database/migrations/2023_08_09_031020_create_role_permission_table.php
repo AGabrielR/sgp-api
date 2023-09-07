@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('modules', function (Blueprint $table) {
-            $table->id();
-            $table->string('description');
-            $table->timestamps();
+        Schema::create('role_permission', function (Blueprint $table) {
+            $table->foreignUuid('role_uuid')->references('uuid')->on('roles');
+            $table->foreignUuid('permission_uuid')->references('uuid')->on('permissions');
+            $table->primary(['role_uuid', 'permission_uuid']);
         });
     }
 
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('modules');
+        Schema::dropIfExists('role_permission');
     }
 };

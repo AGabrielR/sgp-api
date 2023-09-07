@@ -106,11 +106,15 @@ class AuthController extends Controller
     public function savePermissionsByEvent(SavePermissionsByEventRequest $request): JsonResponse
     {
         try {
-            $user = auth()->user();
-
             $this->eventService->saveEventToSession($request->get('event_uuid'));
-            $eventUuid = $user->eventUuid;
+
+            $session = getRedisSession();
+
+            $eventUuid = $session['event']['event_uuid'];
             $role = $this->roleService->findRoleByEventUuid($eventUuid);
+
+            addToRedisSession('role', $role);
+
             $permissions = $this->permissionService->findPermissionsByEventAndRole($eventUuid, $role->uuid);
 
             $permissions = PermissionsByEventResource::collection($permissions);
@@ -122,11 +126,7 @@ class AuthController extends Controller
 
             $permissionsArrayFormatted = json_decode($permissionsFormatted, true);
 
-            $session                  = getRedisSession();
-            $session['role']        = $role;
-            $session['permissions'] = $permissionsArrayFormatted;
-
-            setRedisSession($session);
+            addToRedisSession('permissions', $permissionsArrayFormatted);
 
             return $this->buildSuccessResponse(__('message.auth.permissions_success'), $permissionsArrayFormatted);
         } catch (NotFoundHttpException $exception) {

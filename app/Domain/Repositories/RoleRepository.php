@@ -12,7 +12,8 @@ class RoleRepository extends RepositoryAbstract
     {
         return $this->createModel()
             ->join('user_role_event', function ($query) use ($eventUuid){
-                return $query->where('user_uuid', auth()->user()->uuid)
+                return $query->on('user_role_event.role_uuid', 'roles.uuid')
+                    ->where('user_uuid', auth()->user()->uuid)
                     ->where('event_uuid', $eventUuid);
             })
             ->first();

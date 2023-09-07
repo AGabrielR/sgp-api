@@ -14,6 +14,11 @@ return new class extends Migration
         Schema::create('permissions', function (Blueprint $table) {
             $table->uuid()->primary();
             $table->string('description');
+            $table->string('action');
+            $table->foreignId('module_id')->references('id')->on('modules');
+            $table->unique([
+                'module_id', 'action'
+            ]);
             $table->timestamps();
         });
     }

@@ -25,7 +25,7 @@ sail down
 
 ## Criando o banco de dados
 
-Para criar o banco de dados, basta rodar:
+Para criar ou atualizar o banco de dados, basta rodar:
 ```bash
 sail artisan migrate
 ```

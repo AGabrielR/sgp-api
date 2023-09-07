@@ -11,6 +11,7 @@ class Module extends BaseModel
     protected $fillable = [
         'id',
         'description',
+        'searchable',
     ];
 
     public function permissions(): HasMany

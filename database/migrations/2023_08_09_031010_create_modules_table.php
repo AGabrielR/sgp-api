@@ -11,8 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('permissions', function (Blueprint $table) {
-            $table->foreignId('module_id')->after('description')->references('id')->on('modules');
+        Schema::create('modules', function (Blueprint $table) {
+            $table->id();
+            $table->string('description');
+            $table->string('searchable')->unique();
+            $table->timestamps();
         });
     }
 
@@ -21,8 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('permissions', function (Blueprint $table) {
-            $table->dropColumn('module_id');
-        });
+        Schema::dropIfExists('modules');
     }
 };

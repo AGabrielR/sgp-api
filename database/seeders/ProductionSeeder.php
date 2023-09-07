@@ -1,0 +1,30 @@
+<?php
+
+namespace Database\Seeders;
+
+use Database\Seeders\Production\EventSeeder;
+use Database\Seeders\Production\ModuleSeeder;
+use Database\Seeders\Production\PermissionSeeder;
+use Database\Seeders\Production\RolePermissionSeeder;
+use Database\Seeders\Production\RoleSeeder;
+use Database\Seeders\Production\UserSeeder;
+use Illuminate\Database\Seeder;
+
+class ProductionSeeder extends Seeder
+{
+    private array $seeders = [
+        UserSeeder::class,
+        RoleSeeder::class,
+        ModuleSeeder::class,
+        PermissionSeeder::class,
+        EventSeeder::class,
+        RolePermissionSeeder::class,
+    ];
+
+    public function run()
+    {
+        $this->call(
+            $this->seeders
+        );
+    }
+}
