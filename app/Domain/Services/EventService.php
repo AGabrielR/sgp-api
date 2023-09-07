@@ -18,9 +18,14 @@ class EventService
 
     public function create(array $attributes): Model
     {
+        $attributes['initial_date'] = Carbon::createFromFormat('Y-m-d', $attributes['initial_date'])->startOfDay()->toDateTimeString();
         $attributes['final_date'] = Carbon::createFromFormat('Y-m-d', $attributes['final_date'])->endOfDay()->toDateTimeString();
 
-        return $this->eventRepository->create($attributes);
+        $event = $this->eventRepository->create($attributes);
+
+        $this->eventRepository->saveAdminsToEvent($event->uuid);
+
+        return $event;
     }
 
     public function listUserEvents(string $userUuid): ?Collection
