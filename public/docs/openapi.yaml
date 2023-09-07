@@ -91,6 +91,79 @@ paths:
                 - email
                 - password
       security: []
+  /api/event/savePermissions:
+    post:
+      summary: ''
+      operationId: postApiEventSavePermissions
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Permissões salvas com sucesso!'
+                  data:
+                    projetos:
+                      - visualizar
+                    teste: []
+                properties:
+                  message:
+                    type: string
+                    example: 'Permissões salvas com sucesso!'
+                  data:
+                    type: object
+                    properties:
+                      projetos:
+                        type: array
+                        example:
+                          - visualizar
+                        items:
+                          type: string
+                      teste:
+                        type: array
+                        example: []
+        401:
+          description: 'Sem acesso ao evento'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Usuário sem permissão para isso!'
+                properties:
+                  message:
+                    type: string
+                    example: 'Usuário sem permissão para isso!'
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                event_uuid:
+                  type: string
+                  description: validation.uuid.
+                  example: 83bf50ee-e44a-3b14-b13b-66e80da6bda2
+                eventUuid:
+                  type: string
+                  description: 'Uuid do evento selecionado.'
+                  example: 537fa765-2239-32cd-a7c9-2c89c8138bfe
+              required:
+                - event_uuid
   /api/ping:
     get:
       summary: ''

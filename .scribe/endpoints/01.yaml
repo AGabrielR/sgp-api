@@ -73,3 +73,74 @@ endpoints:
     method: null
     route: null
     custom: []
+  -
+    httpMethods:
+      - POST
+    uri: api/event/savePermissions
+    metadata:
+      groupName: Authentication
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      event_uuid:
+        name: event_uuid
+        description: validation.uuid.
+        required: true
+        example: 83bf50ee-e44a-3b14-b13b-66e80da6bda2
+        type: string
+        custom: []
+      eventUuid:
+        name: eventUuid
+        description: 'Uuid do evento selecionado.'
+        required: false
+        example: 537fa765-2239-32cd-a7c9-2c89c8138bfe
+        type: string
+        custom: []
+    cleanBodyParameters:
+      event_uuid: 83bf50ee-e44a-3b14-b13b-66e80da6bda2
+      eventUuid: 537fa765-2239-32cd-a7c9-2c89c8138bfe
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Permissões salvas com sucesso!",
+               "data": {
+                   "projetos": [
+                       "visualizar"
+                   ],
+                   "teste": []
+               }
+           }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 401
+        content: '{"message": "Usuário sem permissão para isso!"}'
+        headers: []
+        description: 'Sem acesso ao evento'
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer befachva63dD5EPk6gV18Z4'
+    controller: null
+    method: null
+    route: null
+    custom: []

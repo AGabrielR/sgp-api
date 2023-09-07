@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel",
-        "_postman_id": "7ed11262-b2c3-4dd2-a45e-4f38557f51a0",
+        "_postman_id": "d801ae52-18ec-4e00-b7cd-3d18296ecade",
         "description": "Documenta\u00e7\u00e3o da API de Avalia\u00e7\u00e3o de Projetos e Gerenciamento de Feiras de Ci\u00eancias",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -60,6 +60,47 @@
                             "code": 401,
                             "body": "{\"message\": \"As credenciais informadas est\u00e3o incorretas\"}",
                             "name": "Credenciais inv\u00e1lidas"
+                        }
+                    ]
+                },
+                {
+                    "name": "POST api\/event\/savePermissions",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/event\/savePermissions",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/event\/savePermissions"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"event_uuid\":\"83bf50ee-e44a-3b14-b13b-66e80da6bda2\",\"eventUuid\":\"537fa765-2239-32cd-a7c9-2c89c8138bfe\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"Permiss\u00f5es salvas com sucesso!\",\n     \"data\": {\n         \"projetos\": [\n             \"visualizar\"\n         ],\n         \"teste\": []\n     }\n }",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\"message\": \"Usu\u00e1rio sem permiss\u00e3o para isso!\"}",
+                            "name": "Sem acesso ao evento"
                         }
                     ]
                 }
