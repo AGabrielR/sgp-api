@@ -17,8 +17,6 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
-//use Illuminate\Http\Request;
-
 /**
  * @group Authentication
  * @unauthenticated
@@ -69,7 +67,7 @@ class AuthController extends Controller
             $token = $this->userService->findForLogin($email, $password);
             $user = new LoginResource(auth()->user());
 
-            setRedisSession(auth()->user()->toArray());
+            setRedisSession($user->jsonSerialize());
 
             return $this->buildSuccessResponse(
                 __('message.auth.success'),

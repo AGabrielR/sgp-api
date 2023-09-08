@@ -102,6 +102,28 @@
                             </li>
                                                                         </ul>
                             </ul>
+                    <ul id="tocify-header-knowledgearea" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="knowledgearea">
+                    <a href="#knowledgearea">KnowledgeArea</a>
+                </li>
+                                    <ul id="tocify-subheader-knowledgearea" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="knowledgearea-GETapi-knowledgeArea">
+                                <a href="#knowledgearea-GETapi-knowledgeArea">List</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="knowledgearea-POSTapi-knowledgeArea">
+                                <a href="#knowledgearea-POSTapi-knowledgeArea">Create</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="knowledgearea-POSTapi-knowledgeArea-syncEvent">
+                                <a href="#knowledgearea-POSTapi-knowledgeArea-syncEvent">Sync on Event (Apenas adiciona ao evento, não remove as que já estão atreladas. Se já está no evento, apenas ignora)</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="knowledgearea-POSTapi-knowledgeArea-syncUser">
+                                <a href="#knowledgearea-POSTapi-knowledgeArea-syncUser">Sync on Online User (Apenas adiciona ao usuário logado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora)</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="knowledgearea-PUTapi-knowledgeArea-syncUser--user_uuid-">
+                                <a href="#knowledgearea-PUTapi-knowledgeArea-syncUser--user_uuid-">Sync on Other User</a>
+                            </li>
+                                                                        </ul>
+                            </ul>
             </div>
 
     <ul class="toc-footer" id="toc-footer">
@@ -111,7 +133,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: September 7, 2023</li>
+        <li>Last updated: September 8, 2023</li>
     </ul>
 </div>
 
@@ -326,8 +348,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"event_uuid\": \"83bf50ee-e44a-3b14-b13b-66e80da6bda2\",
-    \"eventUuid\": \"537fa765-2239-32cd-a7c9-2c89c8138bfe\"
+    \"event_uuid\": \"61419d09-45d8-33b7-bad1-d380243d6c8d\",
+    \"eventUuid\": \"e9ca8ce3-3676-3821-ad35-f839ded34080\"
 }"
 </code></pre></div>
 
@@ -344,8 +366,8 @@ const headers = {
 };
 
 let body = {
-    "event_uuid": "83bf50ee-e44a-3b14-b13b-66e80da6bda2",
-    "eventUuid": "537fa765-2239-32cd-a7c9-2c89c8138bfe"
+    "event_uuid": "61419d09-45d8-33b7-bad1-d380243d6c8d",
+    "eventUuid": "e9ca8ce3-3676-3821-ad35-f839ded34080"
 };
 
 fetch(url, {
@@ -469,10 +491,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-event-savePermissions"
-               value="83bf50ee-e44a-3b14-b13b-66e80da6bda2"
+               value="61419d09-45d8-33b7-bad1-d380243d6c8d"
                data-component="body">
     <br>
-<p>validation.uuid. Example: <code>83bf50ee-e44a-3b14-b13b-66e80da6bda2</code></p>
+<p>validation.uuid. Example: <code>61419d09-45d8-33b7-bad1-d380243d6c8d</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>eventUuid</code></b>&nbsp;&nbsp;
@@ -480,10 +502,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="eventUuid"                data-endpoint="POSTapi-event-savePermissions"
-               value="537fa765-2239-32cd-a7c9-2c89c8138bfe"
+               value="e9ca8ce3-3676-3821-ad35-f839ded34080"
                data-component="body">
     <br>
-<p>Uuid do evento selecionado. Example: <code>537fa765-2239-32cd-a7c9-2c89c8138bfe</code></p>
+<p>Uuid do evento selecionado. Example: <code>e9ca8ce3-3676-3821-ad35-f839ded34080</code></p>
         </div>
         </form>
 
@@ -985,6 +1007,863 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <p>O uuid do usuário que deseja listar os eventos (caso não passe, será utilizado o do usuário logado). Example: <code>cd7a6c99-a317-3af5-9c09-40f3dbad5bde</code></p>
             </div>
                 </form>
+
+                <h1 id="knowledgearea">KnowledgeArea</h1>
+
+    
+
+                                <h2 id="knowledgearea-GETapi-knowledgeArea">List</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-knowledgeArea">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost/api/knowledgeArea" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/knowledgeArea"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-knowledgeArea">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;&Aacute;reas de conhecimento listadas!&quot;,
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 1,
+            &quot;prefix&quot;: &quot;CBS&quot;,
+            &quot;description&quot;: &quot;Ci&ecirc;ncias Biol&oacute;gicas e da Sa&uacute;de&quot;
+        },
+        {
+            &quot;id&quot;: 2,
+            &quot;prefix&quot;: &quot;CET&quot;,
+            &quot;description&quot;: &quot;Ci&ecirc;ncias Exatas e da Terra&quot;
+        },
+        {
+            &quot;id&quot;: 3,
+            &quot;prefix&quot;: &quot;CHSAL&quot;,
+            &quot;description&quot;: &quot;Ci&ecirc;ncias Humanas, Sociais Aplicadas e Lingu&iacute;stica e Artes&quot;
+        },
+        {
+            &quot;id&quot;: 4,
+            &quot;prefix&quot;: &quot;CAE&quot;,
+            &quot;description&quot;: &quot;Ci&ecirc;ncias Agr&aacute;rias e Engenharias&quot;
+        },
+        {
+            &quot;id&quot;: 5,
+            &quot;prefix&quot;: &quot;MDIS&quot;,
+            &quot;description&quot;: &quot;Multidisciplinar&quot;
+        }
+    ]
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-knowledgeArea" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-knowledgeArea"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-knowledgeArea"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-knowledgeArea" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-knowledgeArea">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-knowledgeArea" data-method="GET"
+      data-path="api/knowledgeArea"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-knowledgeArea', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-knowledgeArea"
+                    onclick="tryItOut('GETapi-knowledgeArea');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-knowledgeArea"
+                    onclick="cancelTryOut('GETapi-knowledgeArea');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-knowledgeArea"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/knowledgeArea</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-knowledgeArea"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-knowledgeArea"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-knowledgeArea"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="knowledgearea-POSTapi-knowledgeArea">Create</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-knowledgeArea">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/knowledgeArea" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"prefix\": \"MDIS\",
+    \"description\": \"Multidisciplinar\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/knowledgeArea"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "prefix": "MDIS",
+    "description": "Multidisciplinar"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-knowledgeArea">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;&Aacute;rea de conhecimento criada!&quot;,
+    &quot;data&quot;: {
+        &quot;prefix&quot;: &quot;TST&quot;,
+        &quot;description&quot;: &quot;TESTE&quot;,
+        &quot;id&quot;: 6
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (422, Erro de validação):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Falha ao validar os campos&quot;,
+    &quot;validation_error&quot;: &quot;prefix deve ser uma string&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-POSTapi-knowledgeArea" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-knowledgeArea"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-knowledgeArea"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-knowledgeArea" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-knowledgeArea">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-knowledgeArea" data-method="POST"
+      data-path="api/knowledgeArea"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-knowledgeArea', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-knowledgeArea"
+                    onclick="tryItOut('POSTapi-knowledgeArea');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-knowledgeArea"
+                    onclick="cancelTryOut('POSTapi-knowledgeArea');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-knowledgeArea"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/knowledgeArea</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-knowledgeArea"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-knowledgeArea"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-knowledgeArea"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>prefix</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="prefix"                data-endpoint="POSTapi-knowledgeArea"
+               value="MDIS"
+               data-component="body">
+    <br>
+<p>Prefixo definido para àquela área de conhecimento. Example: <code>MDIS</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="POSTapi-knowledgeArea"
+               value="Multidisciplinar"
+               data-component="body">
+    <br>
+<p>Nome dado para àquela área de conhecimento. Example: <code>Multidisciplinar</code></p>
+        </div>
+        </form>
+
+                    <h2 id="knowledgearea-POSTapi-knowledgeArea-syncEvent">Sync on Event (Apenas adiciona ao evento, não remove as que já estão atreladas. Se já está no evento, apenas ignora)</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-knowledgeArea-syncEvent">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/knowledgeArea/syncEvent" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"area_ids\": [
+        13
+    ],
+    \"event_uuid\": \"0df7f6b6-b03f-38f3-a2fd-32735d11e7f8\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/knowledgeArea/syncEvent"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "area_ids": [
+        13
+    ],
+    "event_uuid": "0df7f6b6-b03f-38f3-a2fd-32735d11e7f8"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-knowledgeArea-syncEvent">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;&Aacute;reas de conhecimento adicionadas!&quot;,
+    &quot;data&quot;: []
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-POSTapi-knowledgeArea-syncEvent" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-knowledgeArea-syncEvent"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-knowledgeArea-syncEvent"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-knowledgeArea-syncEvent" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-knowledgeArea-syncEvent">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-knowledgeArea-syncEvent" data-method="POST"
+      data-path="api/knowledgeArea/syncEvent"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-knowledgeArea-syncEvent', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-knowledgeArea-syncEvent"
+                    onclick="tryItOut('POSTapi-knowledgeArea-syncEvent');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-knowledgeArea-syncEvent"
+                    onclick="cancelTryOut('POSTapi-knowledgeArea-syncEvent');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-knowledgeArea-syncEvent"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/knowledgeArea/syncEvent</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-knowledgeArea-syncEvent"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>area_ids</code></b>&nbsp;&nbsp;
+<small>integer[]</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="area_ids[0]"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
+               data-component="body">
+        <input type="number" style="display: none"
+               name="area_ids[1]"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
+               data-component="body">
+    <br>
+<p>Array com os ids das áreas a serem adicionadas. Example 1</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>event_uuid</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="event_uuid"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
+               value="0df7f6b6-b03f-38f3-a2fd-32735d11e7f8"
+               data-component="body">
+    <br>
+<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>0df7f6b6-b03f-38f3-a2fd-32735d11e7f8</code></p>
+        </div>
+        </form>
+
+                    <h2 id="knowledgearea-POSTapi-knowledgeArea-syncUser">Sync on Online User (Apenas adiciona ao usuário logado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora)</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-knowledgeArea-syncUser">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/knowledgeArea/syncUser" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"area_ids\": [
+        1
+    ]
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/knowledgeArea/syncUser"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "area_ids": [
+        1
+    ]
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-knowledgeArea-syncUser">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;&Aacute;reas de conhecimento adicionadas!&quot;,
+    &quot;data&quot;: []
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-POSTapi-knowledgeArea-syncUser" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-knowledgeArea-syncUser"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-knowledgeArea-syncUser"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-knowledgeArea-syncUser" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-knowledgeArea-syncUser">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-knowledgeArea-syncUser" data-method="POST"
+      data-path="api/knowledgeArea/syncUser"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-knowledgeArea-syncUser', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-knowledgeArea-syncUser"
+                    onclick="tryItOut('POSTapi-knowledgeArea-syncUser');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-knowledgeArea-syncUser"
+                    onclick="cancelTryOut('POSTapi-knowledgeArea-syncUser');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-knowledgeArea-syncUser"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/knowledgeArea/syncUser</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-knowledgeArea-syncUser"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-knowledgeArea-syncUser"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-knowledgeArea-syncUser"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>area_ids</code></b>&nbsp;&nbsp;
+<small>integer[]</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="area_ids[0]"                data-endpoint="POSTapi-knowledgeArea-syncUser"
+               data-component="body">
+        <input type="number" style="display: none"
+               name="area_ids[1]"                data-endpoint="POSTapi-knowledgeArea-syncUser"
+               data-component="body">
+    <br>
+<p>Array com os ids das áreas a serem adicionadas. Example 1</p>
+        </div>
+        </form>
+
+                    <h2 id="knowledgearea-PUTapi-knowledgeArea-syncUser--user_uuid-">Sync on Other User</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Apenas adiciona ao usuário especificado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora</p>
+
+<span id="example-requests-PUTapi-knowledgeArea-syncUser--user_uuid-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "http://localhost/api/knowledgeArea/syncUser/865b976f-30d5-39ac-b752-dec5236282a8" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"area_ids\": [
+        16
+    ],
+    \"user_uuid\": \"dad40422-8814-3bcc-a589-8b475a191826\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/knowledgeArea/syncUser/865b976f-30d5-39ac-b752-dec5236282a8"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "area_ids": [
+        16
+    ],
+    "user_uuid": "dad40422-8814-3bcc-a589-8b475a191826"
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-knowledgeArea-syncUser--user_uuid-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;&Aacute;reas de conhecimento adicionadas!&quot;,
+    &quot;data&quot;: []
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-PUTapi-knowledgeArea-syncUser--user_uuid-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-knowledgeArea-syncUser--user_uuid-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-knowledgeArea-syncUser--user_uuid-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-knowledgeArea-syncUser--user_uuid-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-knowledgeArea-syncUser--user_uuid-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-knowledgeArea-syncUser--user_uuid-" data-method="PUT"
+      data-path="api/knowledgeArea/syncUser/{user_uuid}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-knowledgeArea-syncUser--user_uuid-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-knowledgeArea-syncUser--user_uuid-"
+                    onclick="tryItOut('PUTapi-knowledgeArea-syncUser--user_uuid-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-knowledgeArea-syncUser--user_uuid-"
+                    onclick="cancelTryOut('PUTapi-knowledgeArea-syncUser--user_uuid-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-knowledgeArea-syncUser--user_uuid-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/knowledgeArea/syncUser/{user_uuid}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>user_uuid</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
+               value="865b976f-30d5-39ac-b752-dec5236282a8"
+               data-component="url">
+    <br>
+<p>Example: <code>865b976f-30d5-39ac-b752-dec5236282a8</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>area_ids</code></b>&nbsp;&nbsp;
+<small>integer[]</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="area_ids[0]"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
+               data-component="body">
+        <input type="number" style="display: none"
+               name="area_ids[1]"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
+               data-component="body">
+    <br>
+<p>Array com os ids das áreas a serem adicionadas. Example 1</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>user_uuid</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
+               value="dad40422-8814-3bcc-a589-8b475a191826"
+               data-component="body">
+    <br>
+<p>validation.uuid. Example: <code>dad40422-8814-3bcc-a589-8b475a191826</code></p>
+        </div>
+        </form>
 
             
 

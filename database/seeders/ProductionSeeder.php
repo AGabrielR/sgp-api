@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Database\Seeders\Production\EventSeeder;
+use Database\Seeders\Production\KnowledgeAreaSeeder;
 use Database\Seeders\Production\ModuleSeeder;
 use Database\Seeders\Production\PermissionSeeder;
 use Database\Seeders\Production\RolePermissionSeeder;
@@ -19,6 +20,7 @@ class ProductionSeeder extends Seeder
         PermissionSeeder::class,
         EventSeeder::class,
         RolePermissionSeeder::class,
+        KnowledgeAreaSeeder::class,
     ];
 
     public function run()

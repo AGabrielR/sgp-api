@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel",
-        "_postman_id": "d801ae52-18ec-4e00-b7cd-3d18296ecade",
+        "_postman_id": "b20c459f-2513-4328-9184-2d1ba741dfc1",
         "description": "Documenta\u00e7\u00e3o da API de Avalia\u00e7\u00e3o de Projetos e Gerenciamento de Feiras de Ci\u00eancias",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -85,7 +85,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"event_uuid\":\"83bf50ee-e44a-3b14-b13b-66e80da6bda2\",\"eventUuid\":\"537fa765-2239-32cd-a7c9-2c89c8138bfe\"}"
+                            "raw": "{\"event_uuid\":\"61419d09-45d8-33b7-bad1-d380243d6c8d\",\"eventUuid\":\"e9ca8ce3-3676-3821-ad35-f839ded34080\"}"
                         },
                         "description": ""
                     },
@@ -245,6 +245,198 @@
                             "header": [],
                             "code": 200,
                             "body": "{\n     \"message\": \"Eventos listados!\",\n     \"data\": [\n         {\n             \"text\": \"FECITECX 2023 - ADMIN\",\n             \"value\": \"99fba26a-229b-466c-a2f5-8847784c3e5f\"\n         }\n     ]\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "KnowledgeArea",
+            "description": "",
+            "item": [
+                {
+                    "name": "List",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/knowledgeArea",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/knowledgeArea"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"\u00c1reas de conhecimento listadas!\",\n     \"data\": [\n         {\n             \"id\": 1,\n             \"prefix\": \"CBS\",\n             \"description\": \"Ci\u00eancias Biol\u00f3gicas e da Sa\u00fade\"\n         },\n         {\n             \"id\": 2,\n             \"prefix\": \"CET\",\n             \"description\": \"Ci\u00eancias Exatas e da Terra\"\n         },\n         {\n             \"id\": 3,\n             \"prefix\": \"CHSAL\",\n             \"description\": \"Ci\u00eancias Humanas, Sociais Aplicadas e Lingu\u00edstica e Artes\"\n         },\n         {\n             \"id\": 4,\n             \"prefix\": \"CAE\",\n             \"description\": \"Ci\u00eancias Agr\u00e1rias e Engenharias\"\n         },\n         {\n             \"id\": 5,\n             \"prefix\": \"MDIS\",\n             \"description\": \"Multidisciplinar\"\n         }\n     ]\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/knowledgeArea",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/knowledgeArea"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"prefix\":\"MDIS\",\"description\":\"Multidisciplinar\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"\u00c1rea de conhecimento criada!\",\n     \"data\": {\n         \"prefix\": \"TST\",\n         \"description\": \"TESTE\",\n         \"id\": 6\n     }\n}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\n     \"message\": \"Falha ao validar os campos\",\n     \"validation_error\": \"prefix deve ser uma string\"\n}",
+                            "name": "Erro de valida\u00e7\u00e3o"
+                        }
+                    ]
+                },
+                {
+                    "name": "Sync on Event (Apenas adiciona ao evento, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no evento, apenas ignora)",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/knowledgeArea\/syncEvent",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/knowledgeArea\/syncEvent"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"area_ids\":[13],\"event_uuid\":\"0df7f6b6-b03f-38f3-a2fd-32735d11e7f8\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"\u00c1reas de conhecimento adicionadas!\",\n     \"data\": []\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Sync on Online User (Apenas adiciona ao usu\u00e1rio logado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora)",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/knowledgeArea\/syncUser",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/knowledgeArea\/syncUser"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"area_ids\":[1]}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"\u00c1reas de conhecimento adicionadas!\",\n     \"data\": []\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Sync on Other User",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/knowledgeArea\/syncUser\/:user_uuid",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/knowledgeArea\/syncUser\/:user_uuid",
+                            "variable": [
+                                {
+                                    "id": "user_uuid",
+                                    "key": "user_uuid",
+                                    "value": "865b976f-30d5-39ac-b752-dec5236282a8",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"area_ids\":[16],\"user_uuid\":\"dad40422-8814-3bcc-a589-8b475a191826\"}"
+                        },
+                        "description": "Apenas adiciona ao usu\u00e1rio especificado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"\u00c1reas de conhecimento adicionadas!\",\n     \"data\": []\n}",
                             "name": ""
                         }
                     ]

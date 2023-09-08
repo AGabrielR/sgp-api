@@ -99,19 +99,19 @@ endpoints:
         name: event_uuid
         description: validation.uuid.
         required: true
-        example: 83bf50ee-e44a-3b14-b13b-66e80da6bda2
+        example: 61419d09-45d8-33b7-bad1-d380243d6c8d
         type: string
         custom: []
       eventUuid:
         name: eventUuid
         description: 'Uuid do evento selecionado.'
         required: false
-        example: 537fa765-2239-32cd-a7c9-2c89c8138bfe
+        example: e9ca8ce3-3676-3821-ad35-f839ded34080
         type: string
         custom: []
     cleanBodyParameters:
-      event_uuid: 83bf50ee-e44a-3b14-b13b-66e80da6bda2
-      eventUuid: 537fa765-2239-32cd-a7c9-2c89c8138bfe
+      event_uuid: 61419d09-45d8-33b7-bad1-d380243d6c8d
+      eventUuid: e9ca8ce3-3676-3821-ad35-f839ded34080
     fileParameters: []
     responses:
       -
@@ -139,7 +139,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer befachva63dD5EPk6gV18Z4'
+      - 'Bearer c6dgh83f6ab1P5a4vVDeZEk'
     controller: null
     method: null
     route: null

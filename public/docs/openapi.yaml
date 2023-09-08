@@ -157,11 +157,11 @@ paths:
                 event_uuid:
                   type: string
                   description: validation.uuid.
-                  example: 83bf50ee-e44a-3b14-b13b-66e80da6bda2
+                  example: 61419d09-45d8-33b7-bad1-d380243d6c8d
                 eventUuid:
                   type: string
                   description: 'Uuid do evento selecionado.'
-                  example: 537fa765-2239-32cd-a7c9-2c89c8138bfe
+                  example: e9ca8ce3-3676-3821-ad35-f839ded34080
               required:
                 - event_uuid
   /api/ping:
@@ -338,6 +338,329 @@ paths:
                           example: 99fba26a-229b-466c-a2f5-8847784c3e5f
       tags:
         - Event
+  /api/knowledgeArea:
+    get:
+      summary: List
+      operationId: list
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Áreas de conhecimento listadas!'
+                  data:
+                    -
+                      id: 1
+                      prefix: CBS
+                      description: 'Ciências Biológicas e da Saúde'
+                    -
+                      id: 2
+                      prefix: CET
+                      description: 'Ciências Exatas e da Terra'
+                    -
+                      id: 3
+                      prefix: CHSAL
+                      description: 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
+                    -
+                      id: 4
+                      prefix: CAE
+                      description: 'Ciências Agrárias e Engenharias'
+                    -
+                      id: 5
+                      prefix: MDIS
+                      description: Multidisciplinar
+                properties:
+                  message:
+                    type: string
+                    example: 'Áreas de conhecimento listadas!'
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        prefix: CBS
+                        description: 'Ciências Biológicas e da Saúde'
+                      -
+                        id: 2
+                        prefix: CET
+                        description: 'Ciências Exatas e da Terra'
+                      -
+                        id: 3
+                        prefix: CHSAL
+                        description: 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
+                      -
+                        id: 4
+                        prefix: CAE
+                        description: 'Ciências Agrárias e Engenharias'
+                      -
+                        id: 5
+                        prefix: MDIS
+                        description: Multidisciplinar
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        prefix:
+                          type: string
+                          example: CBS
+                        description:
+                          type: string
+                          example: 'Ciências Biológicas e da Saúde'
+      tags:
+        - KnowledgeArea
+    post:
+      summary: Create
+      operationId: create
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Área de conhecimento criada!'
+                  data:
+                    prefix: TST
+                    description: TESTE
+                    id: 6
+                properties:
+                  message:
+                    type: string
+                    example: 'Área de conhecimento criada!'
+                  data:
+                    type: object
+                    properties:
+                      prefix:
+                        type: string
+                        example: TST
+                      description:
+                        type: string
+                        example: TESTE
+                      id:
+                        type: integer
+                        example: 6
+        422:
+          description: 'Erro de validação'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Falha ao validar os campos'
+                  validation_error: 'prefix deve ser uma string'
+                properties:
+                  message:
+                    type: string
+                    example: 'Falha ao validar os campos'
+                  validation_error:
+                    type: string
+                    example: 'prefix deve ser uma string'
+      tags:
+        - KnowledgeArea
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                prefix:
+                  type: string
+                  description: 'Prefixo definido para àquela área de conhecimento.'
+                  example: MDIS
+                description:
+                  type: string
+                  description: 'Nome dado para àquela área de conhecimento.'
+                  example: Multidisciplinar
+              required:
+                - prefix
+                - description
+  /api/knowledgeArea/syncEvent:
+    post:
+      summary: 'Sync on Event (Apenas adiciona ao evento, não remove as que já estão atreladas. Se já está no evento, apenas ignora)'
+      operationId: syncOnEventApenasAdicionaAoEventoNoRemoveAsQueJEstoAtreladasSeJEstNoEventoApenasIgnora
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Áreas de conhecimento adicionadas!'
+                  data: []
+                properties:
+                  message:
+                    type: string
+                    example: 'Áreas de conhecimento adicionadas!'
+                  data:
+                    type: array
+                    example: []
+      tags:
+        - KnowledgeArea
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                area_ids:
+                  type: array
+                  description: 'Array com os ids das áreas a serem adicionadas. Example 1'
+                  example:
+                    - 13
+                  items:
+                    type: integer
+                event_uuid:
+                  type: string
+                  description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
+                  example: 0df7f6b6-b03f-38f3-a2fd-32735d11e7f8
+              required:
+                - area_ids
+  /api/knowledgeArea/syncUser:
+    post:
+      summary: 'Sync on Online User (Apenas adiciona ao usuário logado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora)'
+      operationId: syncOnOnlineUserApenasAdicionaAoUsurioLogadoNoRemoveAsQueJEstoAtreladasSeJEstNoUsurioApenasIgnora
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Áreas de conhecimento adicionadas!'
+                  data: []
+                properties:
+                  message:
+                    type: string
+                    example: 'Áreas de conhecimento adicionadas!'
+                  data:
+                    type: array
+                    example: []
+      tags:
+        - KnowledgeArea
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                area_ids:
+                  type: array
+                  description: 'Array com os ids das áreas a serem adicionadas. Example 1'
+                  example:
+                    - 1
+                  items:
+                    type: integer
+              required:
+                - area_ids
+  '/api/knowledgeArea/syncUser/{user_uuid}':
+    put:
+      summary: 'Sync on Other User'
+      operationId: syncOnOtherUser
+      description: 'Apenas adiciona ao usuário especificado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora'
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Áreas de conhecimento adicionadas!'
+                  data: []
+                properties:
+                  message:
+                    type: string
+                    example: 'Áreas de conhecimento adicionadas!'
+                  data:
+                    type: array
+                    example: []
+      tags:
+        - KnowledgeArea
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                area_ids:
+                  type: array
+                  description: 'Array com os ids das áreas a serem adicionadas. Example 1'
+                  example:
+                    - 16
+                  items:
+                    type: integer
+                user_uuid:
+                  type: string
+                  description: validation.uuid.
+                  example: dad40422-8814-3bcc-a589-8b475a191826
+              required:
+                - area_ids
+                - user_uuid
+    parameters:
+      -
+        in: path
+        name: user_uuid
+        description: ''
+        example: 865b976f-30d5-39ac-b752-dec5236282a8
+        required: true
+        schema:
+          type: string
 tags:
   -
     name: Authentication
@@ -348,6 +671,9 @@ tags:
   -
     name: Event
     description: "\nAPIs for Events"
+  -
+    name: KnowledgeArea
+    description: ''
 components:
   securitySchemes:
     default:

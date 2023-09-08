@@ -13,19 +13,25 @@ class PermissionSeeder extends Seeder
     {
         $permissions = [
             [
-                'module_id'   => ModuleEnum::KNOWLEDGE_AREA->value,
+                'module_id'   => ModuleEnum::KNOWLEDGE_AREAS->value,
                 'description' => 'Cadastrar área de conhecimento',
                 'action'      => 'create',
                 'uuid'        => '72f81e1c-2358-4453-8381-b2d99b28671f',
             ],
             [
-                'module_id'   => ModuleEnum::KNOWLEDGE_AREA->value,
+                'module_id'   => ModuleEnum::KNOWLEDGE_AREAS->value,
+                'description' => 'Listar áreas de conhecimento',
+                'action'      => 'list',
+                'uuid'        => 'f444a4b6-4745-4ab1-8844-2b3d52989499',
+            ],
+            [
+                'module_id'   => ModuleEnum::KNOWLEDGE_AREAS->value,
                 'description' => 'Atualizar área de conhecimento',
                 'action'      => 'update',
                 'uuid'        => '9d4e5ecd-78ec-4ff4-a9f4-0e18cfdd30e1',
             ],
             [
-                'module_id'   => ModuleEnum::KNOWLEDGE_AREA->value,
+                'module_id'   => ModuleEnum::KNOWLEDGE_AREAS->value,
                 'description' => 'Inativar área de conhecimento',
                 'action'      => 'inactivate',
                 'uuid'        => '498b4f22-cb2f-4fda-9d9a-baf681a3646b',
@@ -83,10 +89,26 @@ class PermissionSeeder extends Seeder
                 'description' => 'Inativar avaliação',
                 'action'      => 'inactivate',
                 'uuid'        => '63f6034a-3bf7-43ed-bfee-05069e9dc460',
-            ]
+            ],
+            [
+                'module_id'   => ModuleEnum::USERS->value,
+                'description' => 'Criar usuários',
+                'action'      => 'create',
+                'uuid'        => '0c6ed4a9-5bd5-41cc-b40b-bb44892a4b47',
+            ],
+            [
+                'module_id'   => ModuleEnum::USERS->value,
+                'description' => 'Alterar usuários',
+                'action'      => 'update',
+                'uuid'        => 'beacb6ba-b02f-4641-8f9c-0e1397c73ade',
+            ],
+            [
+                'module_id'   => ModuleEnum::USERS->value,
+                'description' => 'Inativar usuários',
+                'action'      => 'inactivate',
+                'uuid'        => '9ef1f6c2-5d5d-41bb-b20e-c06d7fa55def',
+            ],
         ];
-
-//        $permissions = collect($permissions);
 
         Permission::upsert($permissions, ['module_uuid', 'action'], ['description', 'action']);
     }
