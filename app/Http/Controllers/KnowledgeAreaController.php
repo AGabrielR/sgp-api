@@ -167,14 +167,13 @@ class KnowledgeAreaController extends Controller
      * }
      *
      */
-    public function syncForUser(SyncForUserRequest $request): JsonResponse
+    public function syncForUser(SyncForUserRequest $request, string $user_uuid): JsonResponse
     {
         try {
             $request  = $request->validated();
             $areas    = $request['area_ids'];
-            $userUuid = $request['user_uuid'];
 
-            $this->knowledgeAreaService->syncForUser($areas, $userUuid);
+            $this->knowledgeAreaService->syncForUser($areas, $user_uuid);
 
             return $this->buildSuccessResponse(__('message.knowledge_area.synced'), []);
         } catch (\Exception $exception) {

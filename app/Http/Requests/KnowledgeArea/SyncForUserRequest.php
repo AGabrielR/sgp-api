@@ -11,7 +11,6 @@ class SyncForUserRequest extends FormRequestAbstract
         return [
             'area_ids'   => 'required|array',
             'area_ids.*' => 'exists:knowledge_areas,id',
-            'user_uuid'  => 'required|uuid'
         ];
     }
 }
