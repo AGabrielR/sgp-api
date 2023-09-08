@@ -6,6 +6,7 @@ use Database\Seeders\Production\EventSeeder;
 use Database\Seeders\Production\KnowledgeAreaSeeder;
 use Database\Seeders\Production\ModuleSeeder;
 use Database\Seeders\Production\PermissionSeeder;
+use Database\Seeders\Production\ProjectCategorySeeder;
 use Database\Seeders\Production\RolePermissionSeeder;
 use Database\Seeders\Production\RoleSeeder;
 use Database\Seeders\Production\UserSeeder;
@@ -21,6 +22,7 @@ class ProductionSeeder extends Seeder
         EventSeeder::class,
         RolePermissionSeeder::class,
         KnowledgeAreaSeeder::class,
+        ProjectCategorySeeder::class,
     ];
 
     public function run()

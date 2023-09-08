@@ -2,8 +2,12 @@
 
 namespace App\Domain\Enum;
 
+use App\Domain\Traits\EnumArrayTrait;
+
 enum RoleEnum: int
 {
+    use EnumArrayTrait;
+
     case ADMINISTRATOR     = 1;
     case TEACHER           = 2;
     case EVALUATOR         = 3;

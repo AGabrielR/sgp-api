@@ -2,8 +2,12 @@
 
 namespace App\Domain\Enum;
 
+use App\Domain\Traits\EnumArrayTrait;
+
 enum KnowledgeAreasEnum: int
 {
+    use EnumArrayTrait;
+
     case BIOLOGICAL_HEALTH        = 1;
     case EXACT_EARTH              = 2;
     case HUMAN                    = 3;
