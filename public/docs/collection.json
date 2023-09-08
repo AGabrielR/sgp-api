@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel",
-        "_postman_id": "b20c459f-2513-4328-9184-2d1ba741dfc1",
+        "_postman_id": "207920b5-31fc-4576-b8f6-cd1148180b6f",
         "description": "Documenta\u00e7\u00e3o da API de Avalia\u00e7\u00e3o de Projetos e Gerenciamento de Feiras de Ci\u00eancias",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -85,7 +85,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"event_uuid\":\"61419d09-45d8-33b7-bad1-d380243d6c8d\",\"eventUuid\":\"e9ca8ce3-3676-3821-ad35-f839ded34080\"}"
+                            "raw": "{\"event_uuid\":\"9de7eeed-56f2-36c0-9114-5b58e9d72c39\",\"eventUuid\":\"550f4fa2-0083-3f01-b80b-f63b7d9305f9\"}"
                         },
                         "description": ""
                     },
@@ -329,7 +329,7 @@
                     ]
                 },
                 {
-                    "name": "Sync on Event (Apenas adiciona ao evento, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no evento, apenas ignora)",
+                    "name": "Sync on Event",
                     "request": {
                         "url": {
                             "host": "{{baseUrl}}",
@@ -350,9 +350,9 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[13],\"event_uuid\":\"0df7f6b6-b03f-38f3-a2fd-32735d11e7f8\"}"
+                            "raw": "{\"area_ids\":[2],\"event_uuid\":\"6eabfc20-e9bb-3368-8c25-62dd0106ad3d\"}"
                         },
-                        "description": ""
+                        "description": "Apenas adiciona ao evento, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no evento, apenas ignora"
                     },
                     "response": [
                         {
@@ -364,7 +364,7 @@
                     ]
                 },
                 {
-                    "name": "Sync on Online User (Apenas adiciona ao usu\u00e1rio logado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora)",
+                    "name": "Sync on Online User",
                     "request": {
                         "url": {
                             "host": "{{baseUrl}}",
@@ -385,9 +385,9 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[1]}"
+                            "raw": "{\"area_ids\":[7]}"
                         },
-                        "description": ""
+                        "description": "Apenas adiciona ao usu\u00e1rio logado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
                     "response": [
                         {
@@ -410,7 +410,7 @@
                                 {
                                     "id": "user_uuid",
                                     "key": "user_uuid",
-                                    "value": "865b976f-30d5-39ac-b752-dec5236282a8",
+                                    "value": "f3b2d5ad-cc77-3d14-889f-e3db5bb646d0",
                                     "description": ""
                                 }
                             ]
@@ -428,7 +428,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[16],\"user_uuid\":\"dad40422-8814-3bcc-a589-8b475a191826\"}"
+                            "raw": "{\"area_ids\":[20]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio especificado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },

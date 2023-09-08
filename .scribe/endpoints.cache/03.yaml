@@ -68,7 +68,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer gV656Zcehk8vdbEf4a1DP3a'
+      - 'Bearer f3g68a4kEPcVv5Dh1bd6Zae'
     controller: null
     method: null
     route: null
@@ -142,7 +142,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer fDa84h3VEbadg6Pv61kZe5c'
+      - 'Bearer 1kvVb6a5Ea3cZh86dePgfD4'
     controller: null
     method: null
     route: null
@@ -156,8 +156,8 @@ endpoints:
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'Sync on Event (Apenas adiciona ao evento, não remove as que já estão atreladas. Se já está no evento, apenas ignora)'
-      description: ''
+      title: 'Sync on Event'
+      description: 'Apenas adiciona ao evento, não remove as que já estão atreladas. Se já está no evento, apenas ignora'
       authenticated: true
       custom: []
     headers:
@@ -174,20 +174,20 @@ endpoints:
         description: 'Array com os ids das áreas a serem adicionadas. Example 1'
         required: true
         example:
-          - 13
+          - 2
         type: 'integer[]'
         custom: []
       event_uuid:
         name: event_uuid
         description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
         required: false
-        example: 0df7f6b6-b03f-38f3-a2fd-32735d11e7f8
+        example: 6eabfc20-e9bb-3368-8c25-62dd0106ad3d
         type: string
         custom: []
     cleanBodyParameters:
       area_ids:
-        - 13
-      event_uuid: 0df7f6b6-b03f-38f3-a2fd-32735d11e7f8
+        - 2
+      event_uuid: 6eabfc20-e9bb-3368-8c25-62dd0106ad3d
     fileParameters: []
     responses:
       -
@@ -204,7 +204,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer k6eaDaZb3c581Ev6dfhV4gP'
+      - 'Bearer 6h8Ek34ZfDecV5gdava6b1P'
     controller: null
     method: null
     route: null
@@ -218,8 +218,8 @@ endpoints:
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'Sync on Online User (Apenas adiciona ao usuário logado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora)'
-      description: ''
+      title: 'Sync on Online User'
+      description: 'Apenas adiciona ao usuário logado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora'
       authenticated: true
       custom: []
     headers:
@@ -236,12 +236,12 @@ endpoints:
         description: 'Array com os ids das áreas a serem adicionadas. Example 1'
         required: true
         example:
-          - 1
+          - 7
         type: 'integer[]'
         custom: []
     cleanBodyParameters:
       area_ids:
-        - 1
+        - 7
     fileParameters: []
     responses:
       -
@@ -258,7 +258,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 361EZfvagc5h6Pe8d4aVDkb'
+      - 'Bearer aZV4dkv56achP3g8e1fbED6'
     controller: null
     method: null
     route: null
@@ -285,11 +285,11 @@ endpoints:
         name: user_uuid
         description: ''
         required: true
-        example: 865b976f-30d5-39ac-b752-dec5236282a8
+        example: f3b2d5ad-cc77-3d14-889f-e3db5bb646d0
         type: string
         custom: []
     cleanUrlParameters:
-      user_uuid: 865b976f-30d5-39ac-b752-dec5236282a8
+      user_uuid: f3b2d5ad-cc77-3d14-889f-e3db5bb646d0
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -298,20 +298,12 @@ endpoints:
         description: 'Array com os ids das áreas a serem adicionadas. Example 1'
         required: true
         example:
-          - 16
+          - 20
         type: 'integer[]'
-        custom: []
-      user_uuid:
-        name: user_uuid
-        description: validation.uuid.
-        required: true
-        example: dad40422-8814-3bcc-a589-8b475a191826
-        type: string
         custom: []
     cleanBodyParameters:
       area_ids:
-        - 16
-      user_uuid: dad40422-8814-3bcc-a589-8b475a191826
+        - 20
     fileParameters: []
     responses:
       -
@@ -328,7 +320,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer d5EPfak316cVZe4va6bghD8'
+      - 'Bearer Pg8ec66E13fk5ZdaVDbv4ah'
     controller: null
     method: null
     route: null

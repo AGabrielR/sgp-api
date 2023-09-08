@@ -157,11 +157,11 @@ paths:
                 event_uuid:
                   type: string
                   description: validation.uuid.
-                  example: 61419d09-45d8-33b7-bad1-d380243d6c8d
+                  example: 9de7eeed-56f2-36c0-9114-5b58e9d72c39
                 eventUuid:
                   type: string
                   description: 'Uuid do evento selecionado.'
-                  example: e9ca8ce3-3676-3821-ad35-f839ded34080
+                  example: 550f4fa2-0083-3f01-b80b-f63b7d9305f9
               required:
                 - event_uuid
   /api/ping:
@@ -501,9 +501,9 @@ paths:
                 - description
   /api/knowledgeArea/syncEvent:
     post:
-      summary: 'Sync on Event (Apenas adiciona ao evento, não remove as que já estão atreladas. Se já está no evento, apenas ignora)'
-      operationId: syncOnEventApenasAdicionaAoEventoNoRemoveAsQueJEstoAtreladasSeJEstNoEventoApenasIgnora
-      description: ''
+      summary: 'Sync on Event'
+      operationId: syncOnEvent
+      description: 'Apenas adiciona ao evento, não remove as que já estão atreladas. Se já está no evento, apenas ignora'
       parameters:
         -
           in: header
@@ -542,20 +542,20 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 13
+                    - 2
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 0df7f6b6-b03f-38f3-a2fd-32735d11e7f8
+                  example: 6eabfc20-e9bb-3368-8c25-62dd0106ad3d
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
     post:
-      summary: 'Sync on Online User (Apenas adiciona ao usuário logado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora)'
-      operationId: syncOnOnlineUserApenasAdicionaAoUsurioLogadoNoRemoveAsQueJEstoAtreladasSeJEstNoUsurioApenasIgnora
-      description: ''
+      summary: 'Sync on Online User'
+      operationId: syncOnOnlineUser
+      description: 'Apenas adiciona ao usuário logado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora'
       parameters:
         -
           in: header
@@ -594,7 +594,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 1
+                    - 7
                   items:
                     type: integer
               required:
@@ -642,22 +642,17 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 16
+                    - 20
                   items:
                     type: integer
-                user_uuid:
-                  type: string
-                  description: validation.uuid.
-                  example: dad40422-8814-3bcc-a589-8b475a191826
               required:
                 - area_ids
-                - user_uuid
     parameters:
       -
         in: path
         name: user_uuid
         description: ''
-        example: 865b976f-30d5-39ac-b752-dec5236282a8
+        example: f3b2d5ad-cc77-3d14-889f-e3db5bb646d0
         required: true
         schema:
           type: string

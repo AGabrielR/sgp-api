@@ -114,10 +114,10 @@
                                 <a href="#knowledgearea-POSTapi-knowledgeArea">Create</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="knowledgearea-POSTapi-knowledgeArea-syncEvent">
-                                <a href="#knowledgearea-POSTapi-knowledgeArea-syncEvent">Sync on Event (Apenas adiciona ao evento, não remove as que já estão atreladas. Se já está no evento, apenas ignora)</a>
+                                <a href="#knowledgearea-POSTapi-knowledgeArea-syncEvent">Sync on Event</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="knowledgearea-POSTapi-knowledgeArea-syncUser">
-                                <a href="#knowledgearea-POSTapi-knowledgeArea-syncUser">Sync on Online User (Apenas adiciona ao usuário logado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora)</a>
+                                <a href="#knowledgearea-POSTapi-knowledgeArea-syncUser">Sync on Online User</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="knowledgearea-PUTapi-knowledgeArea-syncUser--user_uuid-">
                                 <a href="#knowledgearea-PUTapi-knowledgeArea-syncUser--user_uuid-">Sync on Other User</a>
@@ -348,8 +348,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"event_uuid\": \"61419d09-45d8-33b7-bad1-d380243d6c8d\",
-    \"eventUuid\": \"e9ca8ce3-3676-3821-ad35-f839ded34080\"
+    \"event_uuid\": \"9de7eeed-56f2-36c0-9114-5b58e9d72c39\",
+    \"eventUuid\": \"550f4fa2-0083-3f01-b80b-f63b7d9305f9\"
 }"
 </code></pre></div>
 
@@ -366,8 +366,8 @@ const headers = {
 };
 
 let body = {
-    "event_uuid": "61419d09-45d8-33b7-bad1-d380243d6c8d",
-    "eventUuid": "e9ca8ce3-3676-3821-ad35-f839ded34080"
+    "event_uuid": "9de7eeed-56f2-36c0-9114-5b58e9d72c39",
+    "eventUuid": "550f4fa2-0083-3f01-b80b-f63b7d9305f9"
 };
 
 fetch(url, {
@@ -491,10 +491,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-event-savePermissions"
-               value="61419d09-45d8-33b7-bad1-d380243d6c8d"
+               value="9de7eeed-56f2-36c0-9114-5b58e9d72c39"
                data-component="body">
     <br>
-<p>validation.uuid. Example: <code>61419d09-45d8-33b7-bad1-d380243d6c8d</code></p>
+<p>validation.uuid. Example: <code>9de7eeed-56f2-36c0-9114-5b58e9d72c39</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>eventUuid</code></b>&nbsp;&nbsp;
@@ -502,10 +502,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="eventUuid"                data-endpoint="POSTapi-event-savePermissions"
-               value="e9ca8ce3-3676-3821-ad35-f839ded34080"
+               value="550f4fa2-0083-3f01-b80b-f63b7d9305f9"
                data-component="body">
     <br>
-<p>Uuid do evento selecionado. Example: <code>e9ca8ce3-3676-3821-ad35-f839ded34080</code></p>
+<p>Uuid do evento selecionado. Example: <code>550f4fa2-0083-3f01-b80b-f63b7d9305f9</code></p>
         </div>
         </form>
 
@@ -1350,13 +1350,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
-                    <h2 id="knowledgearea-POSTapi-knowledgeArea-syncEvent">Sync on Event (Apenas adiciona ao evento, não remove as que já estão atreladas. Se já está no evento, apenas ignora)</h2>
+                    <h2 id="knowledgearea-POSTapi-knowledgeArea-syncEvent">Sync on Event</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-
+<p>Apenas adiciona ao evento, não remove as que já estão atreladas. Se já está no evento, apenas ignora</p>
 
 <span id="example-requests-POSTapi-knowledgeArea-syncEvent">
 <blockquote>Example request:</blockquote>
@@ -1370,9 +1370,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        13
+        2
     ],
-    \"event_uuid\": \"0df7f6b6-b03f-38f3-a2fd-32735d11e7f8\"
+    \"event_uuid\": \"6eabfc20-e9bb-3368-8c25-62dd0106ad3d\"
 }"
 </code></pre></div>
 
@@ -1390,9 +1390,9 @@ const headers = {
 
 let body = {
     "area_ids": [
-        13
+        2
     ],
-    "event_uuid": "0df7f6b6-b03f-38f3-a2fd-32735d11e7f8"
+    "event_uuid": "6eabfc20-e9bb-3368-8c25-62dd0106ad3d"
 };
 
 fetch(url, {
@@ -1515,20 +1515,20 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
-               value="0df7f6b6-b03f-38f3-a2fd-32735d11e7f8"
+               value="6eabfc20-e9bb-3368-8c25-62dd0106ad3d"
                data-component="body">
     <br>
-<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>0df7f6b6-b03f-38f3-a2fd-32735d11e7f8</code></p>
+<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>6eabfc20-e9bb-3368-8c25-62dd0106ad3d</code></p>
         </div>
         </form>
 
-                    <h2 id="knowledgearea-POSTapi-knowledgeArea-syncUser">Sync on Online User (Apenas adiciona ao usuário logado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora)</h2>
+                    <h2 id="knowledgearea-POSTapi-knowledgeArea-syncUser">Sync on Online User</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-
+<p>Apenas adiciona ao usuário logado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora</p>
 
 <span id="example-requests-POSTapi-knowledgeArea-syncUser">
 <blockquote>Example request:</blockquote>
@@ -1542,7 +1542,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        1
+        7
     ]
 }"
 </code></pre></div>
@@ -1561,7 +1561,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        1
+        7
     ]
 };
 
@@ -1695,22 +1695,21 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/knowledgeArea/syncUser/865b976f-30d5-39ac-b752-dec5236282a8" \
+    "http://localhost/api/knowledgeArea/syncUser/f3b2d5ad-cc77-3d14-889f-e3db5bb646d0" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        16
-    ],
-    \"user_uuid\": \"dad40422-8814-3bcc-a589-8b475a191826\"
+        20
+    ]
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/knowledgeArea/syncUser/865b976f-30d5-39ac-b752-dec5236282a8"
+    "http://localhost/api/knowledgeArea/syncUser/f3b2d5ad-cc77-3d14-889f-e3db5bb646d0"
 );
 
 const headers = {
@@ -1721,9 +1720,8 @@ const headers = {
 
 let body = {
     "area_ids": [
-        16
-    ],
-    "user_uuid": "dad40422-8814-3bcc-a589-8b475a191826"
+        20
+    ]
 };
 
 fetch(url, {
@@ -1833,10 +1831,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
-               value="865b976f-30d5-39ac-b752-dec5236282a8"
+               value="f3b2d5ad-cc77-3d14-889f-e3db5bb646d0"
                data-component="url">
     <br>
-<p>Example: <code>865b976f-30d5-39ac-b752-dec5236282a8</code></p>
+<p>Example: <code>f3b2d5ad-cc77-3d14-889f-e3db5bb646d0</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -1851,17 +1849,6 @@ You can check the Dev Tools console for debugging information.</code></pre>
                data-component="body">
     <br>
 <p>Array com os ids das áreas a serem adicionadas. Example 1</p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>user_uuid</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
-               value="dad40422-8814-3bcc-a589-8b475a191826"
-               data-component="body">
-    <br>
-<p>validation.uuid. Example: <code>dad40422-8814-3bcc-a589-8b475a191826</code></p>
         </div>
         </form>
 
