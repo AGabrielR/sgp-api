@@ -35,6 +35,12 @@ Caso ache que seja necessário refazer o banco, é só rodar:
 sail artisan migrate:fresh
 ```
 
+Lembrando que ao atualizar ou refazer o banco até mesmo ao dar um pull, 
+sempre deve executar os seeders para inserir as informações novas no banco
+```bash
+sail artisan db:seed --class=ProductionSeeder
+```
+
 Caso queira rodar os testes unitários:
 ```bash
 sail test
@@ -43,4 +49,6 @@ sail test
 Para gerar documentação:
 ```bash
 sail artisan scribe:generate
-``````
+```
+
+A documentação fica em http://localhost:80/docs
