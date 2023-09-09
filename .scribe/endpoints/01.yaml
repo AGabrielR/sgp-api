@@ -97,21 +97,13 @@ endpoints:
     bodyParameters:
       event_uuid:
         name: event_uuid
-        description: validation.uuid.
-        required: true
-        example: 9de7eeed-56f2-36c0-9114-5b58e9d72c39
-        type: string
-        custom: []
-      eventUuid:
-        name: eventUuid
         description: 'Uuid do evento selecionado.'
-        required: false
-        example: 550f4fa2-0083-3f01-b80b-f63b7d9305f9
+        required: true
+        example: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
         type: string
         custom: []
     cleanBodyParameters:
-      event_uuid: 9de7eeed-56f2-36c0-9114-5b58e9d72c39
-      eventUuid: 550f4fa2-0083-3f01-b80b-f63b7d9305f9
+      event_uuid: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
     fileParameters: []
     responses:
       -
@@ -120,10 +112,34 @@ endpoints:
           {
                "message": "Permissões salvas com sucesso!",
                "data": {
-                   "projetos": [
-                       "visualizar"
+                   "evaluations": [
+                       "create",
+                       "inactivate",
+                       "show"
                    ],
-                   "teste": []
+                   "events": [
+                       "create",
+                       "update"
+                   ],
+                   "knowledge-areas": [
+                       "create",
+                       "inactivate",
+                       "list",
+                       "update"
+                   ],
+                   "projects": [
+                       "create",
+                       "inactivate",
+                       "update"
+                   ],
+                   "reports": [
+                       "access"
+                   ],
+                   "users": [
+                       "create",
+                       "inactivate",
+                       "update"
+                   ]
                }
            }
         headers: []
@@ -139,7 +155,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ef8ZE46vkchg1Vd5ba3P6aD'
+      - 'Bearer E3Vv61gP5ehD8Zaf4acd6bk'
     controller: null
     method: null
     route: null

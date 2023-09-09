@@ -87,15 +87,39 @@ class AuthController extends Controller
      *
      * Save Permissions and Role by Event
      *
-     * @bodyParam eventUuid string Uuid do evento selecionado.
+     * @bodyParam event_uuid string required Uuid do evento selecionado. Example: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
      *
      * @response 200 {
      *      "message": "Permissões salvas com sucesso!",
      *      "data": {
-     *          "projetos": [
-     *              "visualizar"
+     *          "evaluations": [
+     *              "create",
+     *              "inactivate",
+     *              "show"
      *          ],
-     *          "teste": []
+     *          "events": [
+     *              "create",
+     *              "update"
+     *          ],
+     *          "knowledge-areas": [
+     *              "create",
+     *              "inactivate",
+     *              "list",
+     *              "update"
+     *          ],
+     *          "projects": [
+     *              "create",
+     *              "inactivate",
+     *              "update"
+     *          ],
+     *          "reports": [
+     *              "access"
+     *          ],
+     *          "users": [
+     *              "create",
+     *              "inactivate",
+     *              "update"
+     *          ]
      *      }
      *  }
      *

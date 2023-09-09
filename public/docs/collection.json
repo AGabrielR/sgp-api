@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel",
-        "_postman_id": "207920b5-31fc-4576-b8f6-cd1148180b6f",
+        "_postman_id": "ba9079f1-88f5-4265-8745-4a0ff779623e",
         "description": "Documenta\u00e7\u00e3o da API de Avalia\u00e7\u00e3o de Projetos e Gerenciamento de Feiras de Ci\u00eancias",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -85,7 +85,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"event_uuid\":\"9de7eeed-56f2-36c0-9114-5b58e9d72c39\",\"eventUuid\":\"550f4fa2-0083-3f01-b80b-f63b7d9305f9\"}"
+                            "raw": "{\"event_uuid\":\"6e54a1a8-99ec-45a1-9c9e-61c01f89117b\"}"
                         },
                         "description": ""
                     },
@@ -93,7 +93,7 @@
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\n     \"message\": \"Permiss\u00f5es salvas com sucesso!\",\n     \"data\": {\n         \"projetos\": [\n             \"visualizar\"\n         ],\n         \"teste\": []\n     }\n }",
+                            "body": "{\n     \"message\": \"Permiss\u00f5es salvas com sucesso!\",\n     \"data\": {\n         \"evaluations\": [\n             \"create\",\n             \"inactivate\",\n             \"show\"\n         ],\n         \"events\": [\n             \"create\",\n             \"update\"\n         ],\n         \"knowledge-areas\": [\n             \"create\",\n             \"inactivate\",\n             \"list\",\n             \"update\"\n         ],\n         \"projects\": [\n             \"create\",\n             \"inactivate\",\n             \"update\"\n         ],\n         \"reports\": [\n             \"access\"\n         ],\n         \"users\": [\n             \"create\",\n             \"inactivate\",\n             \"update\"\n         ]\n     }\n }",
                             "name": ""
                         },
                         {
@@ -162,6 +162,34 @@
                             "name": ""
                         }
                     ]
+                },
+                {
+                    "name": "POST api\/project",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/project",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/project"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"project_code\":\"CBSatff\",\"title\":\"ex\",\"advisor_professor\":{\"name\":\"necessitatibus\",\"email\":\"tremblay.sabrina@example.com\"},\"co_advisor_professor\":{\"name\":\"qui\",\"email\":\"pierre.keebler@example.org\"},\"institution\":\"voluptatem\",\"project_category_id\":\"1\",\"students_name\":[],\"event_uuid\":\"8a2cd40a-8791-35e6-a073-b3e7874a321c\",\"knowledge_area_id\":\"2\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
                 }
             ]
         },
@@ -350,7 +378,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[2],\"event_uuid\":\"6eabfc20-e9bb-3368-8c25-62dd0106ad3d\"}"
+                            "raw": "{\"area_ids\":[4],\"event_uuid\":\"8a78a05c-ab1f-3799-a8fc-a2136cdb2241\"}"
                         },
                         "description": "Apenas adiciona ao evento, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no evento, apenas ignora"
                     },
@@ -385,7 +413,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[7]}"
+                            "raw": "{\"area_ids\":[13]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio logado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -410,7 +438,7 @@
                                 {
                                     "id": "user_uuid",
                                     "key": "user_uuid",
-                                    "value": "f3b2d5ad-cc77-3d14-889f-e3db5bb646d0",
+                                    "value": "9cc4ff45-4677-3828-a447-19b76fc067ab",
                                     "description": ""
                                 }
                             ]
@@ -428,7 +456,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[20]}"
+                            "raw": "{\"area_ids\":[15]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio especificado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
