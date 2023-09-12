@@ -37,7 +37,7 @@ class RepositoryAbstract implements RepositoryInterface
             return $instance->whereIn($key, $value);
         }
 
-        return $instance->where($key, $value, $operator);
+        return $instance->where($key, $value, $operator)->get();
     }
 
     public function update(Model $instance, array $attributes = []): Model

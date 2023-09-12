@@ -8,14 +8,14 @@ enum ProjectCategoryEnum: int
 {
     use EnumArrayTrait;
 
-    case ELEMENTARY_SCHOOL = 1;
-    case HIGH_SCHOOL       = 2;
+    case SCIENTIFIC_RESEARCH    = 1;
+    case TECHNOLOGICAL_RESEARCH = 2;
 
     public function name(): string
     {
         return match ($this) {
-            self::ELEMENTARY_SCHOOL => 'Ensino Fundamental',
-            self::HIGH_SCHOOL       => 'Ensino Médio',
+            self::SCIENTIFIC_RESEARCH    => 'Pesquisa Científica',
+            self::TECHNOLOGICAL_RESEARCH => 'Pesquisa Tecnológica',
         };
     }
 }

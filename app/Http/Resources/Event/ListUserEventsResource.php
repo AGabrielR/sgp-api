@@ -10,7 +10,7 @@ class ListUserEventsResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'text'  => strtoupper("$this->event_description - $this->role_name"),
+            'text'  => strtoupper($this->event_description),
             'value' => $this->event_uuid,
         ];
     }

@@ -3,6 +3,9 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\KnowledgeAreaController;
+use App\Http\Controllers\ProjectCategoryController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectTeachingLevelController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/ping', function () {
@@ -26,5 +29,15 @@ Route::middleware('auth:api')->group(function () {
         Route::post('/syncEvent', [KnowledgeAreaController::class, 'syncForEvent'])->name('knowledge-area.sync-event')->middleware('permission:events.update');
         Route::post('/syncUser', [KnowledgeAreaController::class, 'syncForOnlineUser'])->name('knowledge-area.sync-online-user');
         Route::put('/syncUser/{user_uuid}', [KnowledgeAreaController::class, 'syncForUser'])->name('knowledge-area.sync-user')->middleware('permission:users.update');
+    });
+
+    Route::prefix('/project')->group(function () {
+        Route::post('/', [ProjectController::class, 'create'])->name('project.create')->middleware('permission:projects.create');
+        Route::prefix('/teachingLevel')->group(function () {
+            Route::get('/', [ProjectTeachingLevelController::class, 'list'])->name('project-teaching-level.list');
+        });
+        Route::prefix('/category')->group(function () {
+            Route::get('/', [ProjectCategoryController::class, 'list'])->name('project-category.list');
+        });
     });
 });

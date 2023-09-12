@@ -93,8 +93,8 @@ paths:
       security: []
   /api/event/savePermissions:
     post:
-      summary: ''
-      operationId: postApiEventSavePermissions
+      summary: 'Save Permissions and Role by Event'
+      operationId: savePermissionsAndRoleByEvent
       description: ''
       parameters:
         -
@@ -114,28 +114,34 @@ paths:
                 example:
                   message: 'Permissões salvas com sucesso!'
                   data:
-                    evaluations:
-                      - create
-                      - inactivate
-                      - show
-                    events:
-                      - create
-                      - update
-                    knowledge-areas:
-                      - create
-                      - inactivate
-                      - list
-                      - update
-                    projects:
-                      - create
-                      - inactivate
-                      - update
-                    reports:
-                      - access
-                    users:
-                      - create
-                      - inactivate
-                      - update
+                    role:
+                      uuid: 4ace9486-e99e-4768-beaf-c4372ad1d3df
+                      name: Administrador
+                      is_admin: true
+                      is_evaluator: false
+                    permissions:
+                      evaluations:
+                        - create
+                        - inactivate
+                        - show
+                      events:
+                        - create
+                        - update
+                      knowledge-areas:
+                        - create
+                        - inactivate
+                        - list
+                        - update
+                      projects:
+                        - create
+                        - inactivate
+                        - update
+                      reports:
+                        - access
+                      users:
+                        - create
+                        - inactivate
+                        - update
                 properties:
                   message:
                     type: string
@@ -143,52 +149,70 @@ paths:
                   data:
                     type: object
                     properties:
-                      evaluations:
-                        type: array
-                        example:
-                          - create
-                          - inactivate
-                          - show
-                        items:
-                          type: string
-                      events:
-                        type: array
-                        example:
-                          - create
-                          - update
-                        items:
-                          type: string
-                      knowledge-areas:
-                        type: array
-                        example:
-                          - create
-                          - inactivate
-                          - list
-                          - update
-                        items:
-                          type: string
-                      projects:
-                        type: array
-                        example:
-                          - create
-                          - inactivate
-                          - update
-                        items:
-                          type: string
-                      reports:
-                        type: array
-                        example:
-                          - access
-                        items:
-                          type: string
-                      users:
-                        type: array
-                        example:
-                          - create
-                          - inactivate
-                          - update
-                        items:
-                          type: string
+                      role:
+                        type: object
+                        properties:
+                          uuid:
+                            type: string
+                            example: 4ace9486-e99e-4768-beaf-c4372ad1d3df
+                          name:
+                            type: string
+                            example: Administrador
+                          is_admin:
+                            type: boolean
+                            example: true
+                          is_evaluator:
+                            type: boolean
+                            example: false
+                      permissions:
+                        type: object
+                        properties:
+                          evaluations:
+                            type: array
+                            example:
+                              - create
+                              - inactivate
+                              - show
+                            items:
+                              type: string
+                          events:
+                            type: array
+                            example:
+                              - create
+                              - update
+                            items:
+                              type: string
+                          knowledge-areas:
+                            type: array
+                            example:
+                              - create
+                              - inactivate
+                              - list
+                              - update
+                            items:
+                              type: string
+                          projects:
+                            type: array
+                            example:
+                              - create
+                              - inactivate
+                              - update
+                            items:
+                              type: string
+                          reports:
+                            type: array
+                            example:
+                              - access
+                            items:
+                              type: string
+                          users:
+                            type: array
+                            example:
+                              - create
+                              - inactivate
+                              - update
+                            items:
+                              type: string
         401:
           description: 'Sem acesso ao evento'
           content:
@@ -239,92 +263,6 @@ paths:
                 example: pong
       tags:
         - Endpoints
-  /api/project:
-    post:
-      summary: ''
-      operationId: postApiProject
-      description: ''
-      parameters:
-        -
-          in: header
-          name: Authorization
-          description: ''
-          example: 'Bearer {YOUR_AUTH_KEY}'
-          schema:
-            type: string
-      responses: {  }
-      tags:
-        - Endpoints
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                project_code:
-                  type: string
-                  description: 'Must start with one of <code>CBS</code>, <code>CET</code>, <code>CHSAL</code>, <code>CAE</code>, or <code>MDIS</code>.'
-                  example: CBSatff
-                title:
-                  type: string
-                  description: ''
-                  example: ex
-                advisor_professor:
-                  type: object
-                  description: ''
-                  example: []
-                  properties:
-                    name:
-                      type: string
-                      description: ''
-                      example: necessitatibus
-                    email:
-                      type: string
-                      description: 'value deve ser um endereço de e-mail válido.'
-                      example: tremblay.sabrina@example.com
-                co_advisor_professor:
-                  type: object
-                  description: ''
-                  example: null
-                  properties:
-                    name:
-                      type: string
-                      description: 'This field is required when <code>co_advisor_professor</code> is present.'
-                      example: qui
-                    email:
-                      type: string
-                      description: 'This field is required when <code>co_advisor_professor</code> is present.  value deve ser um endereço de e-mail válido.'
-                      example: pierre.keebler@example.org
-                institution:
-                  type: string
-                  description: ''
-                  example: voluptatem
-                project_category_id:
-                  type: integer
-                  description: 'Must be one of <code>1</code> or <code>2</code>.'
-                  example: '1'
-                students_name:
-                  type: object
-                  description: 'value não pode ter mais que 5 itens.'
-                  example: []
-                  properties: []
-                event_uuid:
-                  type: string
-                  description: validation.uuid.
-                  example: 8a2cd40a-8791-35e6-a073-b3e7874a321c
-                knowledge_area_id:
-                  type: integer
-                  description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
-                  example: '2'
-              required:
-                - project_code
-                - title
-                - advisor_professor
-                - institution
-                - project_category_id
-                - students_name
-                - knowledge_area_id
   /api/event:
     post:
       summary: Create
@@ -680,13 +618,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 4
+                    - 11
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 8a78a05c-ab1f-3799-a8fc-a2136cdb2241
+                  example: f205d9ca-840e-35ca-8521-7c57826a2e45
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -732,7 +670,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 13
+                    - 7
                   items:
                     type: integer
               required:
@@ -780,7 +718,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 15
+                    - 14
                   items:
                     type: integer
               required:
@@ -790,10 +728,326 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: 9cc4ff45-4677-3828-a447-19b76fc067ab
+        example: 2990365d-354a-3793-88a3-03ea5940a014
         required: true
         schema:
           type: string
+  /api/project:
+    post:
+      summary: Create
+      operationId: create
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Projeto inserido no sistema!'
+                  data:
+                    uuid: 9a1cd24f-2ac3-4b94-b42d-7586e683a40d
+                    code: MDIS-1
+                    title: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+                    institution: 'FEC - Fundação Educacional de Coxim'
+                    advisor_professor:
+                      uuid: 9a1cd1bc-dcb6-4404-a7c4-c75bf9a062d2
+                      name: 'Kauana Santos de Lima Cipriano'
+                      email: kauana@teste.com
+                    students:
+                      - 'Aluno de teste primeiro'
+                      - 'Aluno de teste segundo'
+                      - 'Aluno de teste terceiro'
+                      - 'Aluno de teste quarto'
+                      - 'Aluno de teste quinto'
+                    event:
+                      uuid: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
+                      description: 'Fecitecx 2023'
+                    category:
+                      id: 1
+                      description: 'Pesquisa Científica'
+                    teaching_level:
+                      id: 1
+                      description: 'Ensino Fundamental'
+                    knowledge_area:
+                      id: 5
+                      description: Multidisciplinar
+                properties:
+                  message:
+                    type: string
+                    example: 'Projeto inserido no sistema!'
+                  data:
+                    type: object
+                    properties:
+                      uuid:
+                        type: string
+                        example: 9a1cd24f-2ac3-4b94-b42d-7586e683a40d
+                      code:
+                        type: string
+                        example: MDIS-1
+                      title:
+                        type: string
+                        example: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+                      institution:
+                        type: string
+                        example: 'FEC - Fundação Educacional de Coxim'
+                      advisor_professor:
+                        type: object
+                        properties:
+                          uuid:
+                            type: string
+                            example: 9a1cd1bc-dcb6-4404-a7c4-c75bf9a062d2
+                          name:
+                            type: string
+                            example: 'Kauana Santos de Lima Cipriano'
+                          email:
+                            type: string
+                            example: kauana@teste.com
+                      students:
+                        type: array
+                        example:
+                          - 'Aluno de teste primeiro'
+                          - 'Aluno de teste segundo'
+                          - 'Aluno de teste terceiro'
+                          - 'Aluno de teste quarto'
+                          - 'Aluno de teste quinto'
+                        items:
+                          type: string
+                      event:
+                        type: object
+                        properties:
+                          uuid:
+                            type: string
+                            example: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
+                          description:
+                            type: string
+                            example: 'Fecitecx 2023'
+                      category:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          description:
+                            type: string
+                            example: 'Pesquisa Científica'
+                      teaching_level:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          description:
+                            type: string
+                            example: 'Ensino Fundamental'
+                      knowledge_area:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 5
+                          description:
+                            type: string
+                            example: Multidisciplinar
+      tags:
+        - Project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                project_code:
+                  type: string
+                  description: 'Código do projeto.'
+                  example: MDIS-1
+                title:
+                  type: string
+                  description: 'Título do Projeto.'
+                  example: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+                advisor_professor:
+                  type: object
+                  description: 'Informações do professor orientador'
+                  example: []
+                  properties:
+                    name:
+                      type: string
+                      description: 'Nome do professor orientador.'
+                      example: 'Kauana Santos de Lima Cipriano'
+                    email:
+                      type: string
+                      description: 'Email do professor orientador.'
+                      example: kauana@teste.com
+                co_advisor_professor:
+                  type: object
+                  description: 'optional Informações do professor co-orientador (caso haja, se não, não precisa enviar)'
+                  example: []
+                  properties:
+                    name:
+                      type: string
+                      description: 'Nome do professor co-orientador.'
+                      example: 'Antonio Gabriel'
+                    email:
+                      type: string
+                      description: 'Email do professor co-orientador.'
+                      example: antonio@teste.com
+                institution:
+                  type: string
+                  description: 'Nome da instituição dos alunos e professor do projeto.'
+                  example: 'FEC - Fundação Educacional de Coxim'
+                project_teaching_level_id:
+                  type: integer
+                  description: 'Nível de ensino do projeto.'
+                  example: 1
+                students_name:
+                  type: array
+                  description: 'Array com os nomes dos estudantes.'
+                  example:
+                    - 'Aluno de teste primeiro'
+                    - 'Aluno de teste segundo'
+                    - 'Aluno de teste terceiro'
+                    - 'Aluno de teste quarto'
+                    - 'Aluno de teste quinto'
+                  items:
+                    type: string
+                event_uuid:
+                  type: string
+                  description: 'Uuid do evento selecionado.'
+                  example: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
+                knowledge_area_id:
+                  type: integer
+                  description: 'Id da área de conhecimento do projeto.'
+                  example: 1
+                project_category_id:
+                  type: integer
+                  description: 'Id da categoria do projeto.'
+                  example: 1
+              required:
+                - project_code
+                - title
+                - advisor_professor
+                - institution
+                - project_teaching_level_id
+                - students_name
+                - event_uuid
+                - knowledge_area_id
+                - project_category_id
+  /api/project/teachingLevel:
+    get:
+      summary: 'List project teaching level'
+      operationId: listProjectTeachingLevel
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Níveis de conhecimento listados!'
+                  data:
+                    -
+                      id: 1
+                      description: 'Ensino Fundamental'
+                    -
+                      id: 2
+                      description: 'Ensino Médio'
+                properties:
+                  message:
+                    type: string
+                    example: 'Níveis de conhecimento listados!'
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        description: 'Ensino Fundamental'
+                      -
+                        id: 2
+                        description: 'Ensino Médio'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        description:
+                          type: string
+                          example: 'Ensino Fundamental'
+      tags:
+        - Project
+  /api/project/category:
+    get:
+      summary: 'List available project categories'
+      operationId: listAvailableProjectCategories
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Categorias listadas!'
+                  data:
+                    -
+                      id: 1
+                      description: 'Pesquisa Científica'
+                    -
+                      id: 2
+                      description: 'Pesquisa Tecnológica'
+                properties:
+                  message:
+                    type: string
+                    example: 'Categorias listadas!'
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        description: 'Pesquisa Científica'
+                      -
+                        id: 2
+                        description: 'Pesquisa Tecnológica'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        description:
+                          type: string
+                          example: 'Pesquisa Científica'
+      tags:
+        - Project
 tags:
   -
     name: Authentication
@@ -807,6 +1061,9 @@ tags:
   -
     name: KnowledgeArea
     description: ''
+  -
+    name: Project
+    description: "\nAPIs for Projects"
 components:
   securitySchemes:
     default:

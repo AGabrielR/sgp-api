@@ -13,7 +13,7 @@ class EventSeeder extends Seeder
     public function run()
     {
         $initialDate = Carbon::createFromFormat('Y-m-d', '2023-10-02')->startOfDay()->toDateTimeString();
-        $finalDate = Carbon::createFromFormat('Y-m-d', '2023-10-03')->endOfDay()->toDateTimeString();
+        $finalDate   = Carbon::createFromFormat('Y-m-d', '2023-10-03')->endOfDay()->toDateTimeString();
 
         $insertQtd = Event::insertOrIgnore([
             'uuid'         => '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',

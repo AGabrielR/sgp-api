@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel",
-        "_postman_id": "ba9079f1-88f5-4265-8745-4a0ff779623e",
+        "_postman_id": "568b5fde-1e21-4268-92d7-b9f8812876d3",
         "description": "Documenta\u00e7\u00e3o da API de Avalia\u00e7\u00e3o de Projetos e Gerenciamento de Feiras de Ci\u00eancias",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -64,7 +64,7 @@
                     ]
                 },
                 {
-                    "name": "POST api\/event\/savePermissions",
+                    "name": "Save Permissions and Role by Event",
                     "request": {
                         "url": {
                             "host": "{{baseUrl}}",
@@ -93,7 +93,7 @@
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\n     \"message\": \"Permiss\u00f5es salvas com sucesso!\",\n     \"data\": {\n         \"evaluations\": [\n             \"create\",\n             \"inactivate\",\n             \"show\"\n         ],\n         \"events\": [\n             \"create\",\n             \"update\"\n         ],\n         \"knowledge-areas\": [\n             \"create\",\n             \"inactivate\",\n             \"list\",\n             \"update\"\n         ],\n         \"projects\": [\n             \"create\",\n             \"inactivate\",\n             \"update\"\n         ],\n         \"reports\": [\n             \"access\"\n         ],\n         \"users\": [\n             \"create\",\n             \"inactivate\",\n             \"update\"\n         ]\n     }\n }",
+                            "body": "{\n     \"message\": \"Permiss\u00f5es salvas com sucesso!\",\n     \"data\": {\n         \"role\": {\n             \"uuid\": \"4ace9486-e99e-4768-beaf-c4372ad1d3df\",\n             \"name\": \"Administrador\",\n             \"is_admin\": true,\n             \"is_evaluator\": false\n         },\n         \"permissions\": {\n             \"evaluations\": [\n                 \"create\",\n                 \"inactivate\",\n                 \"show\"\n             ],\n             \"events\": [\n                 \"create\",\n                 \"update\"\n             ],\n             \"knowledge-areas\": [\n                 \"create\",\n                 \"inactivate\",\n                 \"list\",\n                 \"update\"\n             ],\n             \"projects\": [\n                 \"create\",\n                 \"inactivate\",\n                 \"update\"\n             ],\n             \"reports\": [\n                 \"access\"\n             ],\n             \"users\": [\n                 \"create\",\n                 \"inactivate\",\n                 \"update\"\n             ]\n         }\n     }\n}",
                             "name": ""
                         },
                         {
@@ -162,34 +162,6 @@
                             "name": ""
                         }
                     ]
-                },
-                {
-                    "name": "POST api\/project",
-                    "request": {
-                        "url": {
-                            "host": "{{baseUrl}}",
-                            "path": "api\/project",
-                            "query": [],
-                            "raw": "{{baseUrl}}\/api\/project"
-                        },
-                        "method": "POST",
-                        "header": [
-                            {
-                                "key": "Content-Type",
-                                "value": "application\/json"
-                            },
-                            {
-                                "key": "Accept",
-                                "value": "application\/json"
-                            }
-                        ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\"project_code\":\"CBSatff\",\"title\":\"ex\",\"advisor_professor\":{\"name\":\"necessitatibus\",\"email\":\"tremblay.sabrina@example.com\"},\"co_advisor_professor\":{\"name\":\"qui\",\"email\":\"pierre.keebler@example.org\"},\"institution\":\"voluptatem\",\"project_category_id\":\"1\",\"students_name\":[],\"event_uuid\":\"8a2cd40a-8791-35e6-a073-b3e7874a321c\",\"knowledge_area_id\":\"2\"}"
-                        },
-                        "description": ""
-                    },
-                    "response": []
                 }
             ]
         },
@@ -378,7 +350,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[4],\"event_uuid\":\"8a78a05c-ab1f-3799-a8fc-a2136cdb2241\"}"
+                            "raw": "{\"area_ids\":[11],\"event_uuid\":\"f205d9ca-840e-35ca-8521-7c57826a2e45\"}"
                         },
                         "description": "Apenas adiciona ao evento, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no evento, apenas ignora"
                     },
@@ -413,7 +385,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[13]}"
+                            "raw": "{\"area_ids\":[7]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio logado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -438,7 +410,7 @@
                                 {
                                     "id": "user_uuid",
                                     "key": "user_uuid",
-                                    "value": "9cc4ff45-4677-3828-a447-19b76fc067ab",
+                                    "value": "2990365d-354a-3793-88a3-03ea5940a014",
                                     "description": ""
                                 }
                             ]
@@ -456,7 +428,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[15]}"
+                            "raw": "{\"area_ids\":[14]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio especificado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -465,6 +437,111 @@
                             "header": [],
                             "code": 200,
                             "body": "{\n     \"message\": \"\u00c1reas de conhecimento adicionadas!\",\n     \"data\": []\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Project",
+            "description": "\nAPIs for Projects",
+            "item": [
+                {
+                    "name": "Create",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/project",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/project"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"project_code\":\"MDIS-1\",\"title\":\"DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA C\u00c1LCULOS TOPOGR\u00c1FICOS\",\"advisor_professor\":{\"name\":\"Kauana Santos de Lima Cipriano\",\"email\":\"kauana@teste.com\"},\"co_advisor_professor\":{\"name\":\"Antonio Gabriel\",\"email\":\"antonio@teste.com\"},\"institution\":\"FEC - Funda\u00e7\u00e3o Educacional de Coxim\",\"project_teaching_level_id\":1,\"students_name\":[\"Aluno de teste primeiro\",\"Aluno de teste segundo\",\"Aluno de teste terceiro\",\"Aluno de teste quarto\",\"Aluno de teste quinto\"],\"event_uuid\":\"6e54a1a8-99ec-45a1-9c9e-61c01f89117b\",\"knowledge_area_id\":1,\"project_category_id\":1}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"Projeto inserido no sistema!\",\n     \"data\": {\n         \"uuid\": \"9a1cd24f-2ac3-4b94-b42d-7586e683a40d\",\n         \"code\": \"MDIS-1\",\n         \"title\": \"DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA C\u00c1LCULOS TOPOGR\u00c1FICOS\",\n         \"institution\": \"FEC - Funda\u00e7\u00e3o Educacional de Coxim\",\n         \"advisor_professor\": {\n             \"uuid\": \"9a1cd1bc-dcb6-4404-a7c4-c75bf9a062d2\",\n             \"name\": \"Kauana Santos de Lima Cipriano\",\n             \"email\": \"kauana@teste.com\"\n         },\n         \"students\": [\n             \"Aluno de teste primeiro\",\n             \"Aluno de teste segundo\",\n             \"Aluno de teste terceiro\",\n             \"Aluno de teste quarto\",\n             \"Aluno de teste quinto\"\n         ],\n         \"event\": {\n             \"uuid\": \"6e54a1a8-99ec-45a1-9c9e-61c01f89117b\",\n             \"description\": \"Fecitecx 2023\"\n         },\n         \"category\": {\n             \"id\": 1,\n             \"description\": \"Pesquisa Cient\u00edfica\"\n         },\n         \"teaching_level\": {\n             \"id\": 1,\n             \"description\": \"Ensino Fundamental\"\n         },\n         \"knowledge_area\": {\n             \"id\": 5,\n             \"description\": \"Multidisciplinar\"\n         }\n     }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "List project teaching level",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/project\/teachingLevel",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/project\/teachingLevel"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"N\u00edveis de conhecimento listados!\",\n     \"data\": [\n         {\n             \"id\": 1,\n             \"description\": \"Ensino Fundamental\"\n         },\n         {\n             \"id\": 2,\n             \"description\": \"Ensino M\u00e9dio\"\n         }\n     ]\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "List available project categories",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/project\/category",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/project\/category"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"Categorias listadas!\",\n     \"data\": [\n         {\n             \"id\": 1,\n             \"description\": \"Pesquisa Cient\u00edfica\"\n         },\n         {\n             \"id\": 2,\n             \"description\": \"Pesquisa Tecnol\u00f3gica\"\n         }\n     ]\n}",
                             "name": ""
                         }
                     ]

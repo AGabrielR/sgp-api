@@ -17,4 +17,7 @@ return [
     'event'      => [
         'not_found' => 'Evento não encontrado!',
     ],
+    'project'    => [
+        'already_exists_code' => 'Neste evento já existe um projeto com o código :code',
+    ],
 ];

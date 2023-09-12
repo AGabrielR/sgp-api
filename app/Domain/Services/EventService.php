@@ -13,13 +13,12 @@ class EventService
 {
     public function __construct(
         private EventRepository $eventRepository,
-    ){
-    }
+    ) {}
 
     public function create(array $attributes): Model
     {
         $attributes['initial_date'] = Carbon::createFromFormat('Y-m-d', $attributes['initial_date'])->startOfDay()->toDateTimeString();
-        $attributes['final_date'] = Carbon::createFromFormat('Y-m-d', $attributes['final_date'])->endOfDay()->toDateTimeString();
+        $attributes['final_date']   = Carbon::createFromFormat('Y-m-d', $attributes['final_date'])->endOfDay()->toDateTimeString();
 
         $event = $this->eventRepository->create($attributes);
 

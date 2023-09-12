@@ -79,6 +79,7 @@ return [
         'string'  => ':attribute deve ter :size caracteres.',
         'array'   => ':attribute deve conter :size itens.',
     ],
+    'starts_with'          => ':attribute deve começar com :values',
     'string'               => ':attribute deve ser uma string',
     'timezone'             => ':attribute deve ser uma timezone válida.',
     'unique'               => ':attribute já está em uso.',

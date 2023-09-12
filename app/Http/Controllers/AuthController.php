@@ -10,6 +10,7 @@ use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\SavePermissionsByEventRequest;
 use App\Http\Resources\Auth\LoginResource;
 use App\Http\Resources\Auth\PermissionsByEventResource;
+use App\Http\Resources\Auth\RoleAndPermissionsResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Redis;
 use Symfony\Component\HttpFoundation\Response;
@@ -31,8 +32,7 @@ class AuthController extends Controller
         private EventService      $eventService,
         private PermissionService $permissionService,
         private RoleService       $roleService,
-    ) {
-    }
+    ) {}
 
     /**
      * Sign-in
@@ -61,11 +61,11 @@ class AuthController extends Controller
     public function login(LoginRequest $request): JsonResponse
     {
         try {
-            $email = $request->get('email');
+            $email    = $request->get('email');
             $password = $request->get('password');
 
             $token = $this->userService->findForLogin($email, $password);
-            $user = new LoginResource(auth()->user());
+            $user  = new LoginResource(auth()->user());
 
             setRedisSession($user->jsonSerialize());
 
@@ -82,46 +82,53 @@ class AuthController extends Controller
     }
 
     /**
+     * Save Permissions and Role by Event
      *
      * @authenticated
-     *
-     * Save Permissions and Role by Event
      *
      * @bodyParam event_uuid string required Uuid do evento selecionado. Example: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
      *
      * @response 200 {
      *      "message": "Permissões salvas com sucesso!",
      *      "data": {
-     *          "evaluations": [
-     *              "create",
-     *              "inactivate",
-     *              "show"
-     *          ],
-     *          "events": [
-     *              "create",
-     *              "update"
-     *          ],
-     *          "knowledge-areas": [
-     *              "create",
-     *              "inactivate",
-     *              "list",
-     *              "update"
-     *          ],
-     *          "projects": [
-     *              "create",
-     *              "inactivate",
-     *              "update"
-     *          ],
-     *          "reports": [
-     *              "access"
-     *          ],
-     *          "users": [
-     *              "create",
-     *              "inactivate",
-     *              "update"
-     *          ]
+     *          "role": {
+     *              "uuid": "4ace9486-e99e-4768-beaf-c4372ad1d3df",
+     *              "name": "Administrador",
+     *              "is_admin": true,
+     *              "is_evaluator": false
+     *          },
+     *          "permissions": {
+     *              "evaluations": [
+     *                  "create",
+     *                  "inactivate",
+     *                  "show"
+     *              ],
+     *              "events": [
+     *                  "create",
+     *                  "update"
+     *              ],
+     *              "knowledge-areas": [
+     *                  "create",
+     *                  "inactivate",
+     *                  "list",
+     *                  "update"
+     *              ],
+     *              "projects": [
+     *                  "create",
+     *                  "inactivate",
+     *                  "update"
+     *              ],
+     *              "reports": [
+     *                  "access"
+     *              ],
+     *              "users": [
+     *                  "create",
+     *                  "inactivate",
+     *                  "update"
+     *              ]
+     *          }
      *      }
-     *  }
+     * }
      *
      * @response 401 scenario="Sem acesso ao evento" {"message": "Usuário sem permissão para isso!"}
      */
@@ -133,7 +140,7 @@ class AuthController extends Controller
             $session = getRedisSession();
 
             $eventUuid = $session['event']['event_uuid'];
-            $role = $this->roleService->findRoleByEventUuid($eventUuid);
+            $role      = $this->roleService->findRoleByEventUuid($eventUuid);
 
             addToRedisSession('role', $role);
 
@@ -150,7 +157,12 @@ class AuthController extends Controller
 
             addToRedisSession('permissions', $permissionsArrayFormatted);
 
-            return $this->buildSuccessResponse(__('message.auth.permissions_success'), $permissionsArrayFormatted);
+            $rolePermissions = [
+                'role'        => $role,
+                'permissions' => $permissionsArrayFormatted,
+            ];
+
+            return $this->buildSuccessResponse(__('message.auth.permissions_success'), new RoleAndPermissionsResource($rolePermissions));
         } catch (NotFoundHttpException $exception) {
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_NOT_FOUND);
         } catch (UnauthorizedHttpException $exception) {

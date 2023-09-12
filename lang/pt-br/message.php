@@ -13,5 +13,14 @@ return [
         'created' => 'Área de conhecimento criada!',
         'synced'  => 'Áreas de conhecimento adicionadas!',
         'listed'  => 'Áreas de conhecimento listadas!',
-    ]
+    ],
+    'project'        => [
+        'created' => 'Projeto inserido no sistema!',
+        'teaching_level' => [
+            'listed' => 'Níveis de conhecimento listados!',
+        ],
+        'category' => [
+            'listed' => 'Categorias listadas!'
+        ]
+    ],
 ];

@@ -82,7 +82,7 @@ endpoints:
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: ''
+      title: 'Save Permissions and Role by Event'
       description: ''
       authenticated: true
       custom: []
@@ -112,36 +112,44 @@ endpoints:
           {
                "message": "Permissões salvas com sucesso!",
                "data": {
-                   "evaluations": [
-                       "create",
-                       "inactivate",
-                       "show"
-                   ],
-                   "events": [
-                       "create",
-                       "update"
-                   ],
-                   "knowledge-areas": [
-                       "create",
-                       "inactivate",
-                       "list",
-                       "update"
-                   ],
-                   "projects": [
-                       "create",
-                       "inactivate",
-                       "update"
-                   ],
-                   "reports": [
-                       "access"
-                   ],
-                   "users": [
-                       "create",
-                       "inactivate",
-                       "update"
-                   ]
+                   "role": {
+                       "uuid": "4ace9486-e99e-4768-beaf-c4372ad1d3df",
+                       "name": "Administrador",
+                       "is_admin": true,
+                       "is_evaluator": false
+                   },
+                   "permissions": {
+                       "evaluations": [
+                           "create",
+                           "inactivate",
+                           "show"
+                       ],
+                       "events": [
+                           "create",
+                           "update"
+                       ],
+                       "knowledge-areas": [
+                           "create",
+                           "inactivate",
+                           "list",
+                           "update"
+                       ],
+                       "projects": [
+                           "create",
+                           "inactivate",
+                           "update"
+                       ],
+                       "reports": [
+                           "access"
+                       ],
+                       "users": [
+                           "create",
+                           "inactivate",
+                           "update"
+                       ]
+                   }
                }
-           }
+          }
         headers: []
         description: ''
         custom: []
@@ -155,7 +163,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer E3Vv61gP5ehD8Zaf4acd6bk'
+      - 'Bearer b46aP1he8aVZgv3d6Eck5fD'
     controller: null
     method: null
     route: null

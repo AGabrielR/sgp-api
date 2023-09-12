@@ -50,7 +50,7 @@ class KnowledgeAreaController extends Controller
             $knowledgeArea = $this->knowledgeAreaService->create($request->toArray());
             return $this->buildSuccessResponse(__('message.knowledge_area.created'), $knowledgeArea);
         } catch (\Exception $exception) {
-            return $this->buildErrorResponse($exception);
+            return $this->buildErrorResponse($exception->getMessage());
         }
     }
 
@@ -94,7 +94,7 @@ class KnowledgeAreaController extends Controller
             $knowledgeAreas = $this->knowledgeAreaService->list();
             return $this->buildSuccessResponse(__('message.knowledge_area.listed'), $knowledgeAreas);
         } catch (\Exception $exception) {
-            return $this->buildErrorResponse($exception);
+            return $this->buildErrorResponse($exception->getMessage());
         }
     }
 
@@ -121,7 +121,7 @@ class KnowledgeAreaController extends Controller
             $this->knowledgeAreaService->syncAreasToEvent($areas, $event);
             return $this->buildSuccessResponse(__('message.knowledge_area.synced'), []);
         } catch (\Exception $exception) {
-            return $this->buildErrorResponse($exception);
+            return $this->buildErrorResponse($exception->getMessage());
         }
     }
 
@@ -149,7 +149,7 @@ class KnowledgeAreaController extends Controller
 
             return $this->buildSuccessResponse(__('message.knowledge_area.synced'), []);
         } catch (\Exception $exception) {
-            return $this->buildErrorResponse($exception);
+            return $this->buildErrorResponse($exception->getMessage());
         }
     }
 
@@ -177,7 +177,7 @@ class KnowledgeAreaController extends Controller
 
             return $this->buildSuccessResponse(__('message.knowledge_area.synced'), []);
         } catch (\Exception $exception) {
-            return $this->buildErrorResponse($exception);
+            return $this->buildErrorResponse($exception->getMessage());
         }
     }
 }

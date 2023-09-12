@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\JsonResponse;
+use \Exception;
 use Illuminate\Routing\Controller as BaseController;
 
 class Controller extends BaseController
@@ -33,8 +34,12 @@ class Controller extends BaseController
         return JsonResponse::fromJsonString($response, $statusCode, $headers);
     }
 
-    protected function buildErrorResponse(string $message, int $statusCode = 500, array $headers = []): JsonResponse
+    protected function buildErrorResponse(string|Exception $message, int $statusCode = 500, array $headers = []): JsonResponse
     {
+        if ($message instanceof Exception) {
+            $message = $message->getMessage();
+        }
+
         $headers = array_merge($headers, self::DEFAULT_HEADERS);
 
         $response = [
