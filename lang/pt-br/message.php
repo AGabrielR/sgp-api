@@ -21,6 +21,9 @@ return [
         ],
         'category' => [
             'listed' => 'Categorias listadas!'
-        ]
+        ],
+        'evaluation' => [
+            'started' => 'Avaliação do projeto iniciada!',
+        ],
     ],
 ];

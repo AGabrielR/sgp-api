@@ -201,7 +201,97 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer Pf6Dg6eah8d34Vb15ZcEavk'
+      - 'Bearer ha1d63fP645Eb8gVvZaeckD'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: api/project/startsEvaluation
+    metadata:
+      groupName: Project
+      groupDescription: |-
+
+        APIs for Projects
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Start Evaluation'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      project_code:
+        name: project_code
+        description: ''
+        required: true
+        example: MDIS-1
+        type: string
+        custom: []
+      project_uuid:
+        name: project_uuid
+        description: validation.uuid.
+        required: true
+        example: 9a1ec6c3-8a89-4825-bff2-69793af9a621
+        type: string
+        custom: []
+    cleanBodyParameters:
+      project_code: MDIS-1
+      project_uuid: 9a1ec6c3-8a89-4825-bff2-69793af9a621
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Avaliação do projeto iniciada!",
+               "data": [
+                   {
+                       "id": 1,
+                       "title": "Outros",
+                       "sub_criteria": [
+                           {
+                               "id": 1,
+                               "question": "Banner",
+                               "required": true
+                           },
+                           {
+                               "id": 2,
+                               "question": "Relatório do trabalho",
+                               "required": true
+                           },
+                           {
+                               "id": 3,
+                               "question": "Inovação Tecnológica",
+                               "required": false
+                           }
+                       ]
+                   }
+               ]
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 401
+        content: '{ "message": "Você possui um projeto na área Multidisciplinar, portanto não pode avaliar projetos nessa área!" }'
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer hkdabVe6D8cfPgvE5Z641a3'
     controller: null
     method: null
     route: null
@@ -256,7 +346,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer dkcvZ8653bf6EaPV1Dg4hae'
+      - 'Bearer 64ga3e5bDE6dkVhZ1vPafc8'
     controller: null
     method: null
     route: null
@@ -311,7 +401,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer eg35ac6DvE4VZf6adP1kh8b'
+      - 'Bearer adgvhVPek3Eb5c861a6fZD4'
     controller: null
     method: null
     route: null

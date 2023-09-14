@@ -15,4 +15,13 @@ class ProjectRepository extends RepositoryAbstract
             ->where('event_uuid', $eventUuid)
             ->exists();
     }
+
+    public function findProjectByCodeUuidAndEvent(string $code, string $projectUuid, string $eventUuid): ?Project
+    {
+        return $this->createModel()
+            ->where('project_code', $code)
+            ->where('uuid', $projectUuid)
+            ->where('event_uuid', $eventUuid)
+            ->first();
+    }
 }

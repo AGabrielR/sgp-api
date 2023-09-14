@@ -18,6 +18,8 @@ return [
         'not_found' => 'Evento não encontrado!',
     ],
     'project'    => [
-        'already_exists_code' => 'Neste evento já existe um projeto com o código :code',
+        'already_exists_code'  => 'Neste evento já existe um projeto com o código :code',
+        'not_found'            => 'Projeto não encontrado!',
+        'cannot_evaluate_area' => 'Você possui um projeto na área :knowledgeArea, portanto não pode avaliar projetos nessa área!'
     ],
 ];

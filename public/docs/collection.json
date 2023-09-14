@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel",
-        "_postman_id": "568b5fde-1e21-4268-92d7-b9f8812876d3",
+        "_postman_id": "c18581ce-5d2e-4aa0-8387-598d357ce4ca",
         "description": "Documenta\u00e7\u00e3o da API de Avalia\u00e7\u00e3o de Projetos e Gerenciamento de Feiras de Ci\u00eancias",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -350,7 +350,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[11],\"event_uuid\":\"f205d9ca-840e-35ca-8521-7c57826a2e45\"}"
+                            "raw": "{\"area_ids\":[19],\"event_uuid\":\"12c04611-aee9-3614-ba79-6be0a6aa9832\"}"
                         },
                         "description": "Apenas adiciona ao evento, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no evento, apenas ignora"
                     },
@@ -385,7 +385,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[7]}"
+                            "raw": "{\"area_ids\":[6]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio logado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -410,7 +410,7 @@
                                 {
                                     "id": "user_uuid",
                                     "key": "user_uuid",
-                                    "value": "2990365d-354a-3793-88a3-03ea5940a014",
+                                    "value": "b802e78b-3410-333a-a27f-ab5aa0b896e1",
                                     "description": ""
                                 }
                             ]
@@ -478,6 +478,47 @@
                             "header": [],
                             "code": 200,
                             "body": "{\n     \"message\": \"Projeto inserido no sistema!\",\n     \"data\": {\n         \"uuid\": \"9a1cd24f-2ac3-4b94-b42d-7586e683a40d\",\n         \"code\": \"MDIS-1\",\n         \"title\": \"DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA C\u00c1LCULOS TOPOGR\u00c1FICOS\",\n         \"institution\": \"FEC - Funda\u00e7\u00e3o Educacional de Coxim\",\n         \"advisor_professor\": {\n             \"uuid\": \"9a1cd1bc-dcb6-4404-a7c4-c75bf9a062d2\",\n             \"name\": \"Kauana Santos de Lima Cipriano\",\n             \"email\": \"kauana@teste.com\"\n         },\n         \"students\": [\n             \"Aluno de teste primeiro\",\n             \"Aluno de teste segundo\",\n             \"Aluno de teste terceiro\",\n             \"Aluno de teste quarto\",\n             \"Aluno de teste quinto\"\n         ],\n         \"event\": {\n             \"uuid\": \"6e54a1a8-99ec-45a1-9c9e-61c01f89117b\",\n             \"description\": \"Fecitecx 2023\"\n         },\n         \"category\": {\n             \"id\": 1,\n             \"description\": \"Pesquisa Cient\u00edfica\"\n         },\n         \"teaching_level\": {\n             \"id\": 1,\n             \"description\": \"Ensino Fundamental\"\n         },\n         \"knowledge_area\": {\n             \"id\": 5,\n             \"description\": \"Multidisciplinar\"\n         }\n     }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Start Evaluation",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/project\/startsEvaluation",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/project\/startsEvaluation"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"project_code\":\"MDIS-1\",\"project_uuid\":\"9a1ec6c3-8a89-4825-bff2-69793af9a621\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"Avalia\u00e7\u00e3o do projeto iniciada!\",\n     \"data\": [\n         {\n             \"id\": 1,\n             \"title\": \"Outros\",\n             \"sub_criteria\": [\n                 {\n                     \"id\": 1,\n                     \"question\": \"Banner\",\n                     \"required\": true\n                 },\n                 {\n                     \"id\": 2,\n                     \"question\": \"Relat\u00f3rio do trabalho\",\n                     \"required\": true\n                 },\n                 {\n                     \"id\": 3,\n                     \"question\": \"Inova\u00e7\u00e3o Tecnol\u00f3gica\",\n                     \"required\": false\n                 }\n             ]\n         }\n     ]\n}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{ \"message\": \"Voc\u00ea possui um projeto na \u00e1rea Multidisciplinar, portanto n\u00e3o pode avaliar projetos nessa \u00e1rea!\" }",
                             "name": ""
                         }
                     ]

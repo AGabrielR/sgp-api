@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Domain\Services\ProjectService;
 use App\Http\Requests\Project\CreateProjectRequest;
+use App\Http\Requests\Project\StartsEvaluationRequest;
 use App\Http\Resources\Project\CreateProjectResource;
+use App\Http\Resources\Project\StartProjectEvaluationResource;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
@@ -95,6 +98,60 @@ class ProjectController extends Controller
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
         } catch (UnprocessableEntityHttpException $exception) {
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
+        } catch (\Exception $exception) {
+            return $this->buildErrorResponse($exception->getMessage());
+        }
+    }
+
+    /**
+     * Start Evaluation
+     *
+     * @response 200 {
+     *      "message": "Avaliação do projeto iniciada!",
+     *      "data": [
+     *          {
+     *              "id": 1,
+     *              "title": "Outros",
+     *              "sub_criteria": [
+     *                  {
+     *                      "id": 1,
+     *                      "question": "Banner",
+     *                      "required": true
+     *                  },
+     *                  {
+     *                      "id": 2,
+     *                      "question": "Relatório do trabalho",
+     *                      "required": true
+     *                  },
+     *                  {
+     *                      "id": 3,
+     *                      "question": "Inovação Tecnológica",
+     *                      "required": false
+     *                  }
+     *              ]
+     *          }
+     *      ]
+     * }
+     *
+     * @response 401 { "message": "Você possui um projeto na área Multidisciplinar, portanto não pode avaliar projetos nessa área!" }
+     */
+    public function startsEvaluation(StartsEvaluationRequest $request): JsonResponse
+    {
+        try {
+            $data = $request->validated();
+
+            $questions = $this->projectService->startProjectEvaluation(
+                $data['project_code'],
+                $data['project_uuid'],
+            );
+            return $this->buildSuccessResponse(
+                __('message.project.evaluation.started'),
+                StartProjectEvaluationResource::collection($questions)
+            );
+        } catch (UnauthorizedHttpException $exception) {
+            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
+        } catch (NotFoundHttpException $exception) {
+            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_NOT_FOUND);
         } catch (\Exception $exception) {
             return $this->buildErrorResponse($exception->getMessage());
         }

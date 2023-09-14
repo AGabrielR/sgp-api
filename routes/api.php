@@ -33,6 +33,7 @@ Route::middleware('auth:api')->group(function () {
 
     Route::prefix('/project')->group(function () {
         Route::post('/', [ProjectController::class, 'create'])->name('project.create')->middleware('permission:projects.create');
+        Route::post('/startsEvaluation', [ProjectController::class, 'startsEvaluation'])->name('project.starts-evaluation')->middleware('permission:evaluations.create');
         Route::prefix('/teachingLevel')->group(function () {
             Route::get('/', [ProjectTeachingLevelController::class, 'list'])->name('project-teaching-level.list');
         });

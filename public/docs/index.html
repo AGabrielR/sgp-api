@@ -132,6 +132,9 @@
                                                     <li class="tocify-item level-2" data-unique="project-POSTapi-project">
                                 <a href="#project-POSTapi-project">Create</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="project-POSTapi-project-startsEvaluation">
+                                <a href="#project-POSTapi-project-startsEvaluation">Start Evaluation</a>
+                            </li>
                                                                                 <li class="tocify-item level-2" data-unique="project-GETapi-project-teachingLevel">
                                 <a href="#project-GETapi-project-teachingLevel">List project teaching level</a>
                             </li>
@@ -149,7 +152,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: September 12, 2023</li>
+        <li>Last updated: September 14, 2023</li>
     </ul>
 </div>
 
@@ -1405,9 +1408,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        11
+        19
     ],
-    \"event_uuid\": \"f205d9ca-840e-35ca-8521-7c57826a2e45\"
+    \"event_uuid\": \"12c04611-aee9-3614-ba79-6be0a6aa9832\"
 }"
 </code></pre></div>
 
@@ -1425,9 +1428,9 @@ const headers = {
 
 let body = {
     "area_ids": [
-        11
+        19
     ],
-    "event_uuid": "f205d9ca-840e-35ca-8521-7c57826a2e45"
+    "event_uuid": "12c04611-aee9-3614-ba79-6be0a6aa9832"
 };
 
 fetch(url, {
@@ -1550,10 +1553,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
-               value="f205d9ca-840e-35ca-8521-7c57826a2e45"
+               value="12c04611-aee9-3614-ba79-6be0a6aa9832"
                data-component="body">
     <br>
-<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>f205d9ca-840e-35ca-8521-7c57826a2e45</code></p>
+<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>12c04611-aee9-3614-ba79-6be0a6aa9832</code></p>
         </div>
         </form>
 
@@ -1577,7 +1580,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        7
+        6
     ]
 }"
 </code></pre></div>
@@ -1596,7 +1599,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        7
+        6
     ]
 };
 
@@ -1730,7 +1733,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/knowledgeArea/syncUser/2990365d-354a-3793-88a3-03ea5940a014" \
+    "http://localhost/api/knowledgeArea/syncUser/b802e78b-3410-333a-a27f-ab5aa0b896e1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -1744,7 +1747,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/knowledgeArea/syncUser/2990365d-354a-3793-88a3-03ea5940a014"
+    "http://localhost/api/knowledgeArea/syncUser/b802e78b-3410-333a-a27f-ab5aa0b896e1"
 );
 
 const headers = {
@@ -1866,10 +1869,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
-               value="2990365d-354a-3793-88a3-03ea5940a014"
+               value="b802e78b-3410-333a-a27f-ab5aa0b896e1"
                data-component="url">
     <br>
-<p>Example: <code>2990365d-354a-3793-88a3-03ea5940a014</code></p>
+<p>Example: <code>b802e78b-3410-333a-a27f-ab5aa0b896e1</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -2261,6 +2264,203 @@ You can check the Dev Tools console for debugging information.</code></pre>
                data-component="body">
     <br>
 <p>Id da categoria do projeto. Example: <code>1</code></p>
+        </div>
+        </form>
+
+                    <h2 id="project-POSTapi-project-startsEvaluation">Start Evaluation</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-project-startsEvaluation">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/project/startsEvaluation" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"project_code\": \"MDIS-1\",
+    \"project_uuid\": \"9a1ec6c3-8a89-4825-bff2-69793af9a621\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/project/startsEvaluation"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "project_code": "MDIS-1",
+    "project_uuid": "9a1ec6c3-8a89-4825-bff2-69793af9a621"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-project-startsEvaluation">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Avalia&ccedil;&atilde;o do projeto iniciada!&quot;,
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 1,
+            &quot;title&quot;: &quot;Outros&quot;,
+            &quot;sub_criteria&quot;: [
+                {
+                    &quot;id&quot;: 1,
+                    &quot;question&quot;: &quot;Banner&quot;,
+                    &quot;required&quot;: true
+                },
+                {
+                    &quot;id&quot;: 2,
+                    &quot;question&quot;: &quot;Relat&oacute;rio do trabalho&quot;,
+                    &quot;required&quot;: true
+                },
+                {
+                    &quot;id&quot;: 3,
+                    &quot;question&quot;: &quot;Inova&ccedil;&atilde;o Tecnol&oacute;gica&quot;,
+                    &quot;required&quot;: false
+                }
+            ]
+        }
+    ]
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Voc&ecirc; possui um projeto na &aacute;rea Multidisciplinar, portanto n&atilde;o pode avaliar projetos nessa &aacute;rea!&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-POSTapi-project-startsEvaluation" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-project-startsEvaluation"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-project-startsEvaluation"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-project-startsEvaluation" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-project-startsEvaluation">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-project-startsEvaluation" data-method="POST"
+      data-path="api/project/startsEvaluation"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-project-startsEvaluation', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-project-startsEvaluation"
+                    onclick="tryItOut('POSTapi-project-startsEvaluation');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-project-startsEvaluation"
+                    onclick="cancelTryOut('POSTapi-project-startsEvaluation');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-project-startsEvaluation"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/project/startsEvaluation</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-project-startsEvaluation"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-project-startsEvaluation"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-project-startsEvaluation"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>project_code</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="project_code"                data-endpoint="POSTapi-project-startsEvaluation"
+               value="MDIS-1"
+               data-component="body">
+    <br>
+<p>Example: <code>MDIS-1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>project_uuid</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="project_uuid"                data-endpoint="POSTapi-project-startsEvaluation"
+               value="9a1ec6c3-8a89-4825-bff2-69793af9a621"
+               data-component="body">
+    <br>
+<p>validation.uuid. Example: <code>9a1ec6c3-8a89-4825-bff2-69793af9a621</code></p>
         </div>
         </form>
 

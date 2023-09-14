@@ -4,19 +4,23 @@ namespace App\Domain\Services;
 
 use App\Domain\Enum\KnowledgeAreasEnum;
 use App\Domain\Enum\RoleEnum;
+use App\Domain\Repositories\CriterionRepository;
 use App\Domain\Repositories\ProjectRepository;
 use App\Domain\Repositories\UserRepository;
 use App\Models\Project;
 use Carbon\Carbon;
 use Hash;
+use Illuminate\Database\Eloquent\Collection;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
 class ProjectService
 {
     public function __construct(
-        private ProjectRepository $projectRepository,
-        private UserRepository    $userRepository,
+        private ProjectRepository   $projectRepository,
+        private UserRepository      $userRepository,
+        private CriterionRepository $criterionRepository,
     ) {}
 
     public function create(array $attributes): Project
@@ -78,10 +82,23 @@ class ProjectService
             $advisorProfessorModel->uuid,
             $knowledgeArea);
 
+        $this->userRepository->setUserRoleOnEvent(
+            $attributes['event_uuid'],
+            $advisorProfessorModel->uuid,
+            RoleEnum::ADVISOR_PROFESSOR,
+        );
+
         if ($advisorProfessor != $coAdvisorProfessor) {
             $this->userRepository->removeKnowledgeArea(
                 $coAdvisorProfessorModel->uuid,
                 $knowledgeArea);
+
+
+            $this->userRepository->setUserRoleOnEvent(
+                $attributes['event_uuid'],
+                $coAdvisorProfessorModel->uuid,
+                RoleEnum::ADVISOR_PROFESSOR,
+            );
         }
 
         return $this->projectRepository->create([
@@ -96,5 +113,24 @@ class ProjectService
             'project_category_id'       => $attributes['project_category_id'],
             'project_teaching_level_id' => $attributes['project_teaching_level_id'],
         ]);
+    }
+
+    public function startProjectEvaluation(string $code, string $projectUuid): Collection
+    {
+        $userSession = getRedisSession();
+        $eventUuid   = $userSession['event']['event_uuid'];
+        $project     = $this->projectRepository->findProjectByCodeUuidAndEvent($code, $projectUuid, $eventUuid);
+
+        if (!$project) {
+            throw new NotFoundHttpException(__('exception.project.not_found'));
+        }
+
+        if (!in_array($project->knowledgeArea->id, $userSession['knowledgeAreas'])) {
+            throw new UnauthorizedHttpException('', __('exception.project.cannot_evaluate_area', [
+                'knowledgeArea' => $project->knowledgeArea->description
+            ]));
+        }
+
+        return $this->criterionRepository->listQuestions($project->project_category_id, $eventUuid);
     }
 }

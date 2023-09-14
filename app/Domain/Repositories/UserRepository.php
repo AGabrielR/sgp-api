@@ -11,7 +11,7 @@ class UserRepository extends RepositoryAbstract
 {
     protected $model = User::class;
 
-    public function alterUserRoleOnEvent(string $eventUuid, string $userUuid, RoleEnum $role): void
+    public function setUserRoleOnEvent(string $eventUuid, string $userUuid, RoleEnum $role): void
     {
         DB::table('user_role_event')
             ->upsert([
