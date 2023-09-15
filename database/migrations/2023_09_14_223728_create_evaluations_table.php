@@ -26,6 +26,8 @@ return new class extends Migration
 
             $table->timestamps();
             $table->softDeletes();
+
+            $table->unique(['created_by', 'sub_criterion_id']);
         });
     }
 
