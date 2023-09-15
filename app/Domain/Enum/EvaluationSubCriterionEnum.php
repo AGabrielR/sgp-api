@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Domain\Enum;
+
+use App\Domain\Traits\EnumArrayTrait;
+
+enum EvaluationSubCriterionEnum: int
+{
+    use EnumArrayTrait;
+
+    case PROBLEM_DEFINITION                            = 1;
+    case SOLUTION_ALTERNATIVES_THEORY_CONCEPT          = 2;
+    case ORIGINALITY_PROBLEM                           = 3;
+    case SOCIAL_RELEVANCY_PROBLEM                      = 4;
+    case SCIENTIFIC_TECHNOLOGICAL_KNOWLEDGE            = 5;
+    case MATERIALS_METHODS                             = 6;
+    case DATA_ANALYSIS_INTERPRETATIONS                 = 7;
+    case PRODUCT_DEFINITION_PROCESS                    = 8;
+    case PROTOTYPE_CONSTRUCTION_PROCESS_MANAGEMENT     = 9;
+    case INITIAL_NECESSITY_RESPONSE                    = 10;
+    case TECHNICAL_VIABILITY_COST_BENEFIT              = 11;
+    case INNOVATION_LEVEL_SCIENTIFIC_TECHNICIAN_IMPACT = 12;
+    case BANNER                                        = 13;
+    case WORK_REPORT                                   = 14;
+    case LOGBOOK                                       = 15;
+    case AMBIENTAL_IMPACT                              = 16;
+    case TECHNOLOGICAL_INNOVATION                      = 17;
+    case THEME_DELIMITATION                            = 18;
+    case HYPOTHESIS_PROBLEM_OBJECTIVE_RELATION         = 19;
+    case FORMULATION_CLARITY                           = 20;
+    case ORIGINALITY_PROBLEM_HYPOTHESIS                = 21;
+    case SOCIAL_RELEVANCY_PROBLEM_HYPOTHESIS           = 22;
+    case METHODOLOGY                                   = 23;
+    case COLLECTION_INSTRUMENTS_SELECTION              = 24;
+    case SAMPLE_SELECTION                              = 25;
+    case DATA_ANALYSIS_INTERPRETATION                  = 26;
+    case PROBLEM_RELATION_OBJECTIVES                   = 27;
+    case RESULTS_PERTINENCE                            = 28;
+    case HYPOTHESIS_ANALYSIS                           = 29;
+
+    public function name(): string
+    {
+        return match ($this) {
+            self::PROBLEM_DEFINITION                            => 'Definição clara do problema',
+            self::SOLUTION_ALTERNATIVES_THEORY_CONCEPT          => 'Alternativas de solução relacionando com teorias e conceitos tecnológicos',
+            self::ORIGINALITY_PROBLEM_HYPOTHESIS,
+            self::ORIGINALITY_PROBLEM                           => 'Originalidade',
+            self::SOCIAL_RELEVANCY_PROBLEM_HYPOTHESIS,
+            self::SOCIAL_RELEVANCY_PROBLEM                      => 'Relevância Social',
+            self::SCIENTIFIC_TECHNOLOGICAL_KNOWLEDGE            => 'Conhecimento Científico e Tecnológico',
+            self::MATERIALS_METHODS                             => 'Materiais e Métodos',
+            self::DATA_ANALYSIS_INTERPRETATIONS                 => 'Análises e Interpretações de Dados',
+            self::PRODUCT_DEFINITION_PROCESS                    => 'Definição do Produto e/ou Processo',
+            self::PROTOTYPE_CONSTRUCTION_PROCESS_MANAGEMENT     => 'Construção do Protótipo e/ou Gestão de Processo',
+            self::INITIAL_NECESSITY_RESPONSE                    => 'Resposta à Necessidade Inicial',
+            self::TECHNICAL_VIABILITY_COST_BENEFIT              => 'Viabilidade Técnica do Projeto/Custo-Benefício',
+            self::INNOVATION_LEVEL_SCIENTIFIC_TECHNICIAN_IMPACT => 'Nível de Inovação/Impacto Técnico-Científico',
+            self::BANNER                                        => 'Banner',
+            self::WORK_REPORT                                   => 'Relatório do trabalho',
+            self::LOGBOOK                                       => 'Caderno de campo (diário de bordo)',
+            self::AMBIENTAL_IMPACT                              => 'Impacto ambiental (caso se aplique)',
+            self::TECHNOLOGICAL_INNOVATION                      => 'Inovação tecnológica (caso se aplique)',
+            self::THEME_DELIMITATION                            => 'Delimitação do Tema',
+            self::HYPOTHESIS_PROBLEM_OBJECTIVE_RELATION         => 'Relação Hipótese/Problema/Objetivo',
+            self::FORMULATION_CLARITY                           => 'Clareza na Formulação',
+            self::METHODOLOGY                                   => 'Metodologia Utilizada',
+            self::COLLECTION_INSTRUMENTS_SELECTION              => 'Seleção/Aplicação de Instrumentos de Coleta',
+            self::SAMPLE_SELECTION                              => 'Seleção da Amostra (Amostragem)',
+            self::DATA_ANALYSIS_INTERPRETATION                  => 'Análise e Interpretação dos Dados',
+            self::PROBLEM_RELATION_OBJECTIVES                   => 'Relação com o Problema e Objetivos',
+            self::RESULTS_PERTINENCE                            => 'Pertinência com os Resultados',
+            self::HYPOTHESIS_ANALYSIS                           => 'Análise a Partir das Hipóteses Elaboradas',
+
+        };
+    }
+
+    public function criterion(): EvaluationCriterionEnum
+    {
+        return match ($this) {
+            self::PROBLEM_DEFINITION,
+            self::SOLUTION_ALTERNATIVES_THEORY_CONCEPT,
+            self::ORIGINALITY_PROBLEM,
+            self::SOCIAL_RELEVANCY_PROBLEM                      => EvaluationCriterionEnum::PROBLEM,
+            self::SCIENTIFIC_TECHNOLOGICAL_KNOWLEDGE,
+            self::MATERIALS_METHODS,
+            self::DATA_ANALYSIS_INTERPRETATIONS                 => EvaluationCriterionEnum::PROJECT_PREPARATION_METHODOLOGY,
+            self::PRODUCT_DEFINITION_PROCESS,
+            self::PROTOTYPE_CONSTRUCTION_PROCESS_MANAGEMENT,
+            self::INITIAL_NECESSITY_RESPONSE,
+            self::TECHNICAL_VIABILITY_COST_BENEFIT,
+            self::INNOVATION_LEVEL_SCIENTIFIC_TECHNICIAN_IMPACT => EvaluationCriterionEnum::PRODUCT_PROCESS,
+            self::THEME_DELIMITATION,
+            self::HYPOTHESIS_PROBLEM_OBJECTIVE_RELATION,
+            self::FORMULATION_CLARITY,
+            self::ORIGINALITY_PROBLEM_HYPOTHESIS,
+            self::SOCIAL_RELEVANCY_PROBLEM_HYPOTHESIS           => EvaluationCriterionEnum::PROBLEM_HYPOTHESIS,
+            self::METHODOLOGY,
+            self::COLLECTION_INSTRUMENTS_SELECTION,
+            self::SAMPLE_SELECTION,
+            self::DATA_ANALYSIS_INTERPRETATION                  => EvaluationCriterionEnum::DATA_COLLECTION_METHODOLOGY,
+            self::PROBLEM_RELATION_OBJECTIVES,
+            self::RESULTS_PERTINENCE,
+            self::HYPOTHESIS_ANALYSIS                           => EvaluationCriterionEnum::FINAL_CONSIDERATIONS,
+            self::BANNER,
+            self::WORK_REPORT,
+            self::LOGBOOK,
+            self::AMBIENTAL_IMPACT,
+            self::TECHNOLOGICAL_INNOVATION                      => EvaluationCriterionEnum::OTHER,
+        };
+    }
+
+    public function required(): bool
+    {
+        return match ($this) {
+            self::AMBIENTAL_IMPACT,
+            self::TECHNOLOGICAL_INNOVATION => false,
+            default                        => true,
+        };
+    }
+}

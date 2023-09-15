@@ -22,7 +22,7 @@ class RolePermissionSeeder extends Seeder
 
                 foreach ($permissions as &$permission) {
                     DB::table('role_permission')
-                        ->insert([
+                        ->insertOrIgnore([
                             'role_uuid'       => $role->uuid(),
                             'permission_uuid' => $permission->uuid,
                         ]);

@@ -22,10 +22,12 @@ class Project extends BaseModelWithUuid
         'knowledge_area_id',
         'project_teaching_level_id',
         'project_category_id',
+        'average_score',
     ];
 
     protected $casts = [
         'students_name'             => 'json',
+        'average_score'             => 'decimal',
         'knowledge_area_id'         => KnowledgeAreasEnum::class,
         'project_teaching_level_id' => ProjectTeachingLevelEnum::class,
     ];
