@@ -263,6 +263,55 @@ paths:
                 example: pong
       tags:
         - Endpoints
+  /api/evaluation:
+    post:
+      summary: 'Create Evaluation'
+      operationId: createEvaluation
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - Evaluation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                project_uuid:
+                  type: string
+                  description: 'Uuid do projeto o qual vai ser avaliado.'
+                  example: 9a24b77b-3915-421a-9a38-64e6c87debf2
+                evaluations:
+                  type: array
+                  description: 'Array com os objetos das avaliações.'
+                  example:
+                    - []
+                  items:
+                    type: object
+                    properties:
+                      sub_criterion_id:
+                        type: integer
+                        description: 'Id do sub critério que está sendo avaliado.'
+                        example: 1
+                      score:
+                        type: number
+                        description: 'Valor da avaliação com 0 até duas casas decimais.'
+                        example: 9.75
+                    required:
+                      - sub_criterion_id
+                      - score
+              required:
+                - project_uuid
+                - evaluations
   /api/event:
     post:
       summary: Create
@@ -618,13 +667,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 19
+                    - 13
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 12c04611-aee9-3614-ba79-6be0a6aa9832
+                  example: cd539b37-9447-33c2-b179-7db68fb01ed1
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -670,7 +719,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 6
+                    - 16
                   items:
                     type: integer
               required:
@@ -718,7 +767,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 14
+                    - 8
                   items:
                     type: integer
               required:
@@ -728,7 +777,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: b802e78b-3410-333a-a27f-ab5aa0b896e1
+        example: 50ce1fa5-1c18-3daa-a494-f1879a0f846e
         required: true
         schema:
           type: string
@@ -1185,6 +1234,9 @@ tags:
   -
     name: Endpoints
     description: ''
+  -
+    name: Evaluation
+    description: 'APIs for Evaluation'
   -
     name: Event
     description: "\nAPIs for Events"

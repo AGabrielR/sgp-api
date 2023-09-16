@@ -2,11 +2,104 @@
 
 namespace App\Domain\Services;
 
+use App\Domain\Enum\EvaluationSubCriterionEnum;
+use App\Domain\Enum\ProjectCategoryEnum;
 use App\Domain\Repositories\EvaluationRepository;
+use App\Domain\Repositories\ProjectRepository;
+use Illuminate\Support\Arr;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
+use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
 class EvaluationService
 {
     public function __construct(
         private EvaluationRepository $evaluationRepository,
+        private ProjectRepository    $projectRepository,
     ) {}
+
+    public function createEvaluations(array $data): void
+    {
+        $userSession = getRedisSession();
+        $eventUuid   = $userSession['event']['event_uuid'];
+        $projectUuid = $data['project_uuid'];
+        $evaluations = $data['evaluations'];
+
+        $project = $this->projectRepository->findProjectByUuidAndEvent($projectUuid, $eventUuid);
+
+        if (!$project) {
+            throw new NotFoundHttpException(__('exception.project.not_found'));
+        }
+
+        if ($userSession['role']['is_evaluator'] && !in_array($project->knowledgeArea->id, $userSession['knowledgeAreas'])) {
+            throw new UnauthorizedHttpException('', __('exception.project.cannot_evaluate_area', [
+                'knowledgeArea' => $project->knowledgeArea->description,
+            ]));
+        }
+
+        if ($this->evaluationRepository->verifyUserEvaluatedProject($userSession['uuid'], $projectUuid)) {
+            throw new UnauthorizedHttpException('', __('exception.evaluation.project_already_evaluated'));
+        }
+
+        $subCriteriaEvaluated = [];
+
+        foreach ($evaluations as $evaluation) {
+            $subCriterionId = $evaluation['sub_criterion_id'];
+            if (in_array($subCriterionId, $subCriteriaEvaluated)) {
+                throw new UnprocessableEntityHttpException(__('exception.evaluation.duplicated_sub_criterion', [
+                    'sub_criterion' => EvaluationSubCriterionEnum::from($subCriterionId)->name()
+                ]));
+            }
+
+            $subCriteriaEvaluated[] = $subCriterionId;
+        }
+
+        $category = ProjectCategoryEnum::from($project->projectCategory->id);
+
+        if ($subCriteriaEvaluated != EvaluationSubCriterionEnum::getRequiredIdsByCategory($category)) {
+            $subCriteriaEvaluated = array_map(function ($value) {
+                return EvaluationSubCriterionEnum::from($value)->name();
+            }, $subCriteriaEvaluated);
+
+            throw new UnprocessableEntityHttpException(__('exception.evaluation.required_sub_criterion', [
+                'category'               => $project->projectCategory->description,
+                'sub_criterion_required' => implode(', ', EvaluationSubCriterionEnum::getRequiredNamesByCategory($category)),
+                'sub_criterion_received' => implode(', ', $subCriteriaEvaluated),
+            ]));
+        }
+
+        $scores = [];
+
+        foreach ($evaluations as $evaluation) {
+            $subCriterionId   = $evaluation['sub_criterion_id'];
+            $subCriterionEnum = EvaluationSubCriterionEnum::from($subCriterionId);
+            $criterionId      = $subCriterionEnum->criterion()->value;
+
+           $this->evaluationRepository->create([
+               'criterion_id'     => $criterionId,
+               'sub_criterion_id' => $subCriterionId,
+               'project_uuid'     => $projectUuid,
+               'score'            => $evaluation['score'],
+               'active'           => true,
+           ]);
+
+
+            if ($subCriterionEnum->required()) {
+                $scores[$criterionId][] = [
+                    $evaluation['score'],
+                ];
+            }
+        }
+
+        foreach ($scores as $criterion => $evaluationsFromCriterion) {
+            $evaluationsFromCriterion = collect($evaluationsFromCriterion);
+            $scores[$criterion]       = $evaluationsFromCriterion->avg('0');
+        }
+
+        $scores = collect($scores);
+
+        $average = $scores->avg();
+
+        $this->projectRepository->updateAverage($average, $projectUuid, $eventUuid);
+    }
 }

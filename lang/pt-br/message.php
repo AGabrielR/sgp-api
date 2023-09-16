@@ -24,6 +24,7 @@ return [
         ],
         'evaluation' => [
             'started' => 'Avaliação do projeto iniciada!',
+            'created' => 'Avaliação salva no sistema!',
         ],
     ],
 ];

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\KnowledgeAreaController;
 use App\Http\Controllers\ProjectCategoryController;
@@ -40,5 +41,9 @@ Route::middleware('auth:api')->group(function () {
         Route::prefix('/category')->group(function () {
             Route::get('/', [ProjectCategoryController::class, 'list'])->name('project-category.list');
         });
+    });
+
+    Route::prefix('/evaluation')->group(function () {
+        Route::post('/', [EvaluationController::class, 'create'])->name('evaluation.create')->middleware('permission:evaluations.create');
     });
 });

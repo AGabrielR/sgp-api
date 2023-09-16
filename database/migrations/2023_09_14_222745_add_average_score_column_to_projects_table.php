@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('projects', function (Blueprint $table) {
-            $table->unsignedDecimal('average_score', 5, 2)->after('project_category_id');
+            $table->unsignedDecimal('average_score', 5, 2)->default(0)->after('project_category_id');
+            $table->unsignedInteger('evaluations_quantity')->default(0)->after('average_score');
         });
     }
 

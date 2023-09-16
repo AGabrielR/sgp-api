@@ -26,7 +26,7 @@ class StartsEvaluationRequest extends FormRequestAbstract
     {
         return [
             'project_code' => [
-                'example' => 'MDIS-1'
+                'example' => 'MDIS-1',
             ],
             'project_uuid' => [
                 'example' => '9a1ec6c3-8a89-4825-bff2-69793af9a621',

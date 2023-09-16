@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Domain\Enum\KnowledgeAreasEnum;
 use App\Domain\Enum\ProjectTeachingLevelEnum;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Project extends BaseModelWithUuid
@@ -23,6 +24,7 @@ class Project extends BaseModelWithUuid
         'project_teaching_level_id',
         'project_category_id',
         'average_score',
+        'evaluations_quantity',
     ];
 
     protected $casts = [
@@ -60,5 +62,10 @@ class Project extends BaseModelWithUuid
     public function projectCategory(): BelongsTo
     {
         return $this->belongsTo(ProjectCategory::class, 'project_category_id', 'id');
+    }
+
+    public function evaluations(): HasMany
+    {
+        return $this->hasMany(Evaluation::class, 'project_uuid', 'uuid');
     }
 }

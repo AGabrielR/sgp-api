@@ -117,4 +117,86 @@ enum EvaluationSubCriterionEnum: int
             default                        => true,
         };
     }
+
+    public static function getRequiredIdsByCategory(ProjectCategoryEnum $category): ?array
+    {
+        return match ($category) {
+            ProjectCategoryEnum::SCIENTIFIC_RESEARCH    =>
+            [
+                self::PROBLEM_DEFINITION->value,
+                self::SOLUTION_ALTERNATIVES_THEORY_CONCEPT->value,
+                self::ORIGINALITY_PROBLEM->value,
+                self::SOCIAL_RELEVANCY_PROBLEM->value,
+                self::SCIENTIFIC_TECHNOLOGICAL_KNOWLEDGE->value,
+                self::MATERIALS_METHODS->value,
+                self::DATA_ANALYSIS_INTERPRETATIONS->value,
+                self::PRODUCT_DEFINITION_PROCESS->value,
+                self::PROTOTYPE_CONSTRUCTION_PROCESS_MANAGEMENT->value,
+                self::INITIAL_NECESSITY_RESPONSE->value,
+                self::TECHNICAL_VIABILITY_COST_BENEFIT->value,
+                self::INNOVATION_LEVEL_SCIENTIFIC_TECHNICIAN_IMPACT->value,
+                self::BANNER->value,
+                self::WORK_REPORT->value,
+                self::LOGBOOK->value,
+            ],
+            ProjectCategoryEnum::TECHNOLOGICAL_RESEARCH => [
+                self::THEME_DELIMITATION->value,
+                self::HYPOTHESIS_PROBLEM_OBJECTIVE_RELATION->value,
+                self::FORMULATION_CLARITY->value,
+                self::ORIGINALITY_PROBLEM_HYPOTHESIS->value,
+                self::SOCIAL_RELEVANCY_PROBLEM_HYPOTHESIS->value,
+                self::METHODOLOGY->value,
+                self::COLLECTION_INSTRUMENTS_SELECTION->value,
+                self::SAMPLE_SELECTION->value,
+                self::DATA_ANALYSIS_INTERPRETATION->value,
+                self::PROBLEM_RELATION_OBJECTIVES->value,
+                self::RESULTS_PERTINENCE->value,
+                self::HYPOTHESIS_ANALYSIS->value,
+                self::BANNER->value,
+                self::WORK_REPORT->value,
+                self::LOGBOOK->value,
+            ],
+        };
+    }
+
+    public static function getRequiredNamesByCategory(ProjectCategoryEnum $category): ?array
+    {
+        return match ($category) {
+            ProjectCategoryEnum::SCIENTIFIC_RESEARCH    =>
+            [
+                self::PROBLEM_DEFINITION->name(),
+                self::SOLUTION_ALTERNATIVES_THEORY_CONCEPT->name(),
+                self::ORIGINALITY_PROBLEM->name(),
+                self::SOCIAL_RELEVANCY_PROBLEM->name(),
+                self::SCIENTIFIC_TECHNOLOGICAL_KNOWLEDGE->name(),
+                self::MATERIALS_METHODS->name(),
+                self::DATA_ANALYSIS_INTERPRETATIONS->name(),
+                self::PRODUCT_DEFINITION_PROCESS->name(),
+                self::PROTOTYPE_CONSTRUCTION_PROCESS_MANAGEMENT->name(),
+                self::INITIAL_NECESSITY_RESPONSE->name(),
+                self::TECHNICAL_VIABILITY_COST_BENEFIT->name(),
+                self::INNOVATION_LEVEL_SCIENTIFIC_TECHNICIAN_IMPACT->name(),
+                self::BANNER->name(),
+                self::WORK_REPORT->name(),
+                self::LOGBOOK->name(),
+            ],
+            ProjectCategoryEnum::TECHNOLOGICAL_RESEARCH => [
+                self::THEME_DELIMITATION->name(),
+                self::HYPOTHESIS_PROBLEM_OBJECTIVE_RELATION->name(),
+                self::FORMULATION_CLARITY->name(),
+                self::ORIGINALITY_PROBLEM_HYPOTHESIS->name(),
+                self::SOCIAL_RELEVANCY_PROBLEM_HYPOTHESIS->name(),
+                self::METHODOLOGY->name(),
+                self::COLLECTION_INSTRUMENTS_SELECTION->name(),
+                self::SAMPLE_SELECTION->name(),
+                self::DATA_ANALYSIS_INTERPRETATION->name(),
+                self::PROBLEM_RELATION_OBJECTIVES->name(),
+                self::RESULTS_PERTINENCE->name(),
+                self::HYPOTHESIS_ANALYSIS->name(),
+                self::BANNER->name(),
+                self::WORK_REPORT->name(),
+                self::LOGBOOK->name(),
+            ],
+        };
+    }
 }
