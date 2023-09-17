@@ -61,12 +61,24 @@ endpoints:
           sub_criterion_id: 1
           score: 9.75
     fileParameters: []
-    responses: []
+    responses:
+      -
+        status: 200
+        content: '{ "message": "Avaliação salva no sistema!", "data": [] }'
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 401
+        content: '{ "message": "Você possui um projeto na área Multidisciplinar, portanto não pode avaliar projetos nessa área!" }'
+        headers: []
+        description: ''
+        custom: []
     responseFields: []
     auth:
       - headers
       - Authorization
-      - 'Bearer bE8Ddv63f14Zga5Pcka6hVe'
+      - 'Bearer ahfZ3P6EeD468V5vk1bdagc'
     controller: null
     method: null
     route: null

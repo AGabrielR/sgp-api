@@ -7,6 +7,123 @@ description: |-
 endpoints:
   -
     httpMethods:
+      - GET
+    uri: api/project
+    metadata:
+      groupName: Project
+      groupDescription: |-
+
+        APIs for Projects
+      subgroup: ''
+      subgroupDescription: ''
+      title: ListProjects
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      perPage:
+        name: perPage
+        description: 'Define a quantidade de projetos por página (Usado apenas para usuário ADM).'
+        required: false
+        example: 20
+        type: integer
+        custom: []
+      page:
+        name: page
+        description: 'Define a página da listagem (Usado apenas para usuário ADM).'
+        required: false
+        example: 1
+        type: integer
+        custom: []
+    cleanQueryParameters:
+      perPage: 20
+      page: 1
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Projetos Listados!",
+               "data": [
+                   {
+                       "uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
+                       "code": "MDIS-1",
+                       "title": "DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS",
+                       "teaching_level": "Ensino Fundamental",
+                       "knowledge_area": "Multidisciplinar",
+                       "category": "Pesquisa Científica",
+                       "evaluations_quantity": 2,
+                       "average": 9
+                   },
+                   {
+                       "uuid": "9a269eb5-64f0-4d70-9378-ce4990c1ed5f",
+                       "code": "CBS-1",
+                       "title": "A PRáTICA DE EXERCíCIO OU ATIVIDADE FíSICA REGULAR E A RELAçãO COM O PESO IDEAL DOS ALUNOS DE 9º ANO EM UMA ESCOLA DA REDE MUNICIPAL DE CHAPADãO DO SUL",
+                       "teaching_level": "Ensino Fundamental",
+                       "knowledge_area": "Ciências Biológicas e da Saúde",
+                       "category": "Pesquisa Científica",
+                       "evaluations_quantity": 0,
+                       "average": 0
+                   }
+               ],
+               "meta": {
+                   "pages": 1,
+                   "count": 2,
+                   "per_page": 15,
+                   "current_page": 1,
+                   "first": 1,
+                   "last": 2,
+                   "total": 2
+               },
+               "links": {
+                   "first_page": "http://localhost/api/project?page=1",
+                   "last_page": "http://localhost/api/project?page=1",
+                   "previous": null,
+                   "next": null
+               }
+          }
+        headers: []
+        description: 'Usuário com função de administrador'
+        custom: []
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Projetos Listados!",
+               "data": [
+                   {
+                       "uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
+                       "title": "DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS"
+                   },
+                   {
+                       "uuid": "9a26adb6-e0df-480b-8272-924b7adb19e7",
+                       "title": "A PRÁTICA DE EXERCÍCIO OU ATIVIDADE FÍSICA REGULAR E A RELAÇÃO COM O PESO IDEAL DOS ALUNOS DE 9º ANO EM UMA ESCOLA DA REDE MUNICIPAL DE CHAPADÃO DO SUL"
+                   }
+               ]
+          }
+        headers: []
+        description: 'Usuário com função de avaliador'
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer gV1P85Dvfedkch3Z6a4E6ab'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
       - POST
     uri: api/project
     metadata:
@@ -201,7 +318,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer EaVc5k6bfZ3PdeghvaD6148'
+      - 'Bearer 31hd6a8g5PfbZV46EveakcD'
     controller: null
     method: null
     route: null
@@ -291,7 +408,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer P6Ze85Dhdkaav4VEfb1c63g'
+      - 'Bearer Eh3DVav5c6eaPgf4dZk86b1'
     controller: null
     method: null
     route: null
@@ -346,7 +463,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer cbfkPaD85ehZ461dvE63gaV'
+      - 'Bearer 4c8f6D3gbak65hPVZEadev1'
     controller: null
     method: null
     route: null
@@ -401,7 +518,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer Eh3adgv4ab6cVke5PD8Zf16'
+      - 'Bearer 6ehac6f341dDE5gbv8akVPZ'
     controller: null
     method: null
     route: null

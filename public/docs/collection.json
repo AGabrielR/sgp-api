@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel",
-        "_postman_id": "b029e524-cca2-4c79-a6ad-ab50cd5b07e6",
+        "_postman_id": "9ab3fe3e-d578-44b7-8f31-36d49f782c89",
         "description": "Documenta\u00e7\u00e3o da API de Avalia\u00e7\u00e3o de Projetos e Gerenciamento de Feiras de Ci\u00eancias",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -195,7 +195,20 @@
                         },
                         "description": ""
                     },
-                    "response": []
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{ \"message\": \"Avalia\u00e7\u00e3o salva no sistema!\", \"data\": [] }",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{ \"message\": \"Voc\u00ea possui um projeto na \u00e1rea Multidisciplinar, portanto n\u00e3o pode avaliar projetos nessa \u00e1rea!\" }",
+                            "name": ""
+                        }
+                    ]
                 }
             ]
         },
@@ -384,7 +397,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[13],\"event_uuid\":\"cd539b37-9447-33c2-b179-7db68fb01ed1\"}"
+                            "raw": "{\"area_ids\":[12],\"event_uuid\":\"3e16b03c-cd30-38c5-840f-b75071fcec62\"}"
                         },
                         "description": "Apenas adiciona ao evento, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no evento, apenas ignora"
                     },
@@ -419,7 +432,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[16]}"
+                            "raw": "{\"area_ids\":[15]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio logado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -444,7 +457,7 @@
                                 {
                                     "id": "user_uuid",
                                     "key": "user_uuid",
-                                    "value": "50ce1fa5-1c18-3daa-a494-f1879a0f846e",
+                                    "value": "114037fe-dacd-3770-be37-501a127b6950",
                                     "description": ""
                                 }
                             ]
@@ -462,7 +475,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[8]}"
+                            "raw": "{\"area_ids\":[20]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio especificado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -481,6 +494,57 @@
             "name": "Project",
             "description": "\nAPIs for Projects",
             "item": [
+                {
+                    "name": "ListProjects",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/project",
+                            "query": [
+                                {
+                                    "key": "perPage",
+                                    "value": "20",
+                                    "description": "Define a quantidade de projetos por p\u00e1gina (Usado apenas para usu\u00e1rio ADM).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "Define a p\u00e1gina da listagem (Usado apenas para usu\u00e1rio ADM).",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/project?perPage=20&page=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"Projetos Listados!\",\n     \"data\": [\n         {\n             \"uuid\": \"9a24b77b-3915-421a-9a38-64e6c87debf2\",\n             \"code\": \"MDIS-1\",\n             \"title\": \"DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA C\u00c1LCULOS TOPOGR\u00c1FICOS\",\n             \"teaching_level\": \"Ensino Fundamental\",\n             \"knowledge_area\": \"Multidisciplinar\",\n             \"category\": \"Pesquisa Cient\u00edfica\",\n             \"evaluations_quantity\": 2,\n             \"average\": 9\n         },\n         {\n             \"uuid\": \"9a269eb5-64f0-4d70-9378-ce4990c1ed5f\",\n             \"code\": \"CBS-1\",\n             \"title\": \"A PR\u00e1TICA DE EXERC\u00edCIO OU ATIVIDADE F\u00edSICA REGULAR E A RELA\u00e7\u00e3O COM O PESO IDEAL DOS ALUNOS DE 9\u00ba ANO EM UMA ESCOLA DA REDE MUNICIPAL DE CHAPAD\u00e3O DO SUL\",\n             \"teaching_level\": \"Ensino Fundamental\",\n             \"knowledge_area\": \"Ci\u00eancias Biol\u00f3gicas e da Sa\u00fade\",\n             \"category\": \"Pesquisa Cient\u00edfica\",\n             \"evaluations_quantity\": 0,\n             \"average\": 0\n         }\n     ],\n     \"meta\": {\n         \"pages\": 1,\n         \"count\": 2,\n         \"per_page\": 15,\n         \"current_page\": 1,\n         \"first\": 1,\n         \"last\": 2,\n         \"total\": 2\n     },\n     \"links\": {\n         \"first_page\": \"http:\/\/localhost\/api\/project?page=1\",\n         \"last_page\": \"http:\/\/localhost\/api\/project?page=1\",\n         \"previous\": null,\n         \"next\": null\n     }\n}",
+                            "name": "Usu\u00e1rio com fun\u00e7\u00e3o de administrador"
+                        },
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"Projetos Listados!\",\n     \"data\": [\n         {\n             \"uuid\": \"9a24b77b-3915-421a-9a38-64e6c87debf2\",\n             \"title\": \"DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA C\u00c1LCULOS TOPOGR\u00c1FICOS\"\n         },\n         {\n             \"uuid\": \"9a26adb6-e0df-480b-8272-924b7adb19e7\",\n             \"title\": \"A PR\u00c1TICA DE EXERC\u00cdCIO OU ATIVIDADE F\u00cdSICA REGULAR E A RELA\u00c7\u00c3O COM O PESO IDEAL DOS ALUNOS DE 9\u00ba ANO EM UMA ESCOLA DA REDE MUNICIPAL DE CHAPAD\u00c3O DO SUL\"\n         }\n     ]\n}",
+                            "name": "Usu\u00e1rio com fun\u00e7\u00e3o de avaliador"
+                        }
+                    ]
+                },
                 {
                     "name": "Create",
                     "request": {

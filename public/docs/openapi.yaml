@@ -276,7 +276,35 @@ paths:
           example: 'Bearer {YOUR_AUTH_KEY}'
           schema:
             type: string
-      responses: {  }
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Avaliação salva no sistema!'
+                  data: []
+                properties:
+                  message:
+                    type: string
+                    example: 'Avaliação salva no sistema!'
+                  data:
+                    type: array
+                    example: []
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Você possui um projeto na área Multidisciplinar, portanto não pode avaliar projetos nessa área!'
+                properties:
+                  message:
+                    type: string
+                    example: 'Você possui um projeto na área Multidisciplinar, portanto não pode avaliar projetos nessa área!'
       tags:
         - Evaluation
       requestBody:
@@ -667,13 +695,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 13
+                    - 12
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: cd539b37-9447-33c2-b179-7db68fb01ed1
+                  example: 3e16b03c-cd30-38c5-840f-b75071fcec62
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -719,7 +747,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 16
+                    - 15
                   items:
                     type: integer
               required:
@@ -767,7 +795,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 8
+                    - 20
                   items:
                     type: integer
               required:
@@ -777,11 +805,83 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: 50ce1fa5-1c18-3daa-a494-f1879a0f846e
+        example: 114037fe-dacd-3770-be37-501a127b6950
         required: true
         schema:
           type: string
   /api/project:
+    get:
+      summary: ListProjects
+      operationId: listProjects
+      description: ''
+      parameters:
+        -
+          in: query
+          name: perPage
+          description: 'Define a quantidade de projetos por página (Usado apenas para usuário ADM).'
+          example: 20
+          required: false
+          schema:
+            type: integer
+            description: 'Define a quantidade de projetos por página (Usado apenas para usuário ADM).'
+            example: 20
+        -
+          in: query
+          name: page
+          description: 'Define a página da listagem (Usado apenas para usuário ADM).'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Define a página da listagem (Usado apenas para usuário ADM).'
+            example: 1
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: 'Usuário com função de avaliador'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Projetos Listados!'
+                  data:
+                    -
+                      uuid: 9a24b77b-3915-421a-9a38-64e6c87debf2
+                      title: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+                    -
+                      uuid: 9a26adb6-e0df-480b-8272-924b7adb19e7
+                      title: 'A PRÁTICA DE EXERCÍCIO OU ATIVIDADE FÍSICA REGULAR E A RELAÇÃO COM O PESO IDEAL DOS ALUNOS DE 9º ANO EM UMA ESCOLA DA REDE MUNICIPAL DE CHAPADÃO DO SUL'
+                properties:
+                  message:
+                    type: string
+                    example: 'Projetos Listados!'
+                  data:
+                    type: array
+                    example:
+                      -
+                        uuid: 9a24b77b-3915-421a-9a38-64e6c87debf2
+                        title: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+                      -
+                        uuid: 9a26adb6-e0df-480b-8272-924b7adb19e7
+                        title: 'A PRÁTICA DE EXERCÍCIO OU ATIVIDADE FÍSICA REGULAR E A RELAÇÃO COM O PESO IDEAL DOS ALUNOS DE 9º ANO EM UMA ESCOLA DA REDE MUNICIPAL DE CHAPADÃO DO SUL'
+                    items:
+                      type: object
+                      properties:
+                        uuid:
+                          type: string
+                          example: 9a24b77b-3915-421a-9a38-64e6c87debf2
+                        title:
+                          type: string
+                          example: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+      tags:
+        - Project
     post:
       summary: Create
       operationId: create
