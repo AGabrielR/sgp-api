@@ -56,17 +56,17 @@ class EvaluationService
 
         $category = ProjectCategoryEnum::from($project->projectCategory->id);
 
-        if ($subCriteriaEvaluated != EvaluationSubCriterionEnum::getRequiredIdsByCategory($category)) {
-            $subCriteriaEvaluated = array_map(function ($value) {
-                return EvaluationSubCriterionEnum::from($value)->name();
-            }, $subCriteriaEvaluated);
-
-            throw new UnprocessableEntityHttpException(__('exception.evaluation.required_sub_criterion', [
-                'category'               => $project->projectCategory->description,
-                'sub_criterion_required' => implode(', ', EvaluationSubCriterionEnum::getRequiredNamesByCategory($category)),
-                'sub_criterion_received' => implode(', ', $subCriteriaEvaluated),
-            ]));
-        }
+//        if ($subCriteriaEvaluated != EvaluationSubCriterionEnum::getRequiredIdsByCategory($category)) {
+//            $subCriteriaEvaluated = array_map(function ($value) {
+//                return EvaluationSubCriterionEnum::from($value)->name();
+//            }, $subCriteriaEvaluated);
+//
+//            throw new UnprocessableEntityHttpException(__('exception.evaluation.required_sub_criterion', [
+//                'category'               => $project->projectCategory->description,
+//                'sub_criterion_required' => implode(', ', EvaluationSubCriterionEnum::getRequiredNamesByCategory($category)),
+//                'sub_criterion_received' => implode(', ', $subCriteriaEvaluated),
+//            ]));
+//        }
 
         $scores = [];
 

@@ -6,6 +6,8 @@ use App\Domain\Services\ProjectService;
 use App\Http\Requests\Project\CreateProjectRequest;
 use App\Http\Requests\Project\StartsEvaluationRequest;
 use App\Http\Resources\Project\CreateProjectResource;
+use App\Http\Resources\Project\ListProjectAdminResourceCollection;
+use App\Http\Resources\Project\ListProjectEvaluatorResource;
 use App\Http\Resources\Project\StartProjectEvaluationResource;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -146,7 +148,7 @@ class ProjectController extends Controller
             );
             return $this->buildSuccessResponse(
                 __('message.project.evaluation.started'),
-                StartProjectEvaluationResource::collection($questions)
+                StartProjectEvaluationResource::collection($questions),
             );
         } catch (UnauthorizedHttpException $exception) {
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
@@ -155,5 +157,81 @@ class ProjectController extends Controller
         } catch (\Exception $exception) {
             return $this->buildErrorResponse($exception->getMessage());
         }
+    }
+
+    /**
+     * ListProjects
+     *
+     * @queryParam perPage int Define a quantidade de projetos por página (Usado apenas para usuário ADM). Example: 20
+     * @queryParam page int Define a página da listagem (Usado apenas para usuário ADM). Example: 1
+     *
+     * @response 200 scenario="Usuário com função de administrador"
+     * {
+     *      "message": "Projetos Listados!",
+     *      "data": [
+     *          {
+     *              "uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
+     *              "code": "MDIS-1",
+     *              "title": "DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS",
+     *              "teaching_level": "Ensino Fundamental",
+     *              "knowledge_area": "Multidisciplinar",
+     *              "category": "Pesquisa Científica",
+     *              "evaluations_quantity": 2,
+     *              "average": 9
+     *          },
+     *          {
+     *              "uuid": "9a269eb5-64f0-4d70-9378-ce4990c1ed5f",
+     *              "code": "CBS-1",
+     *              "title": "A PRáTICA DE EXERCíCIO OU ATIVIDADE FíSICA REGULAR E A RELAçãO COM O PESO IDEAL DOS ALUNOS DE 9º ANO EM UMA ESCOLA DA REDE MUNICIPAL DE CHAPADãO DO SUL",
+     *              "teaching_level": "Ensino Fundamental",
+     *              "knowledge_area": "Ciências Biológicas e da Saúde",
+     *              "category": "Pesquisa Científica",
+     *              "evaluations_quantity": 0,
+     *              "average": 0
+     *          }
+     *      ],
+     *      "meta": {
+     *          "pages": 1,
+     *          "count": 2,
+     *          "per_page": 15,
+     *          "current_page": 1,
+     *          "first": 1,
+     *          "last": 2,
+     *          "total": 2
+     *      },
+     *      "links": {
+     *          "first_page": "http://localhost/api/project?page=1",
+     *          "last_page": "http://localhost/api/project?page=1",
+     *          "previous": null,
+     *          "next": null
+     *      }
+     * }
+     *
+     * @response 200 scenario="Usuário com função de avaliador"
+     * {
+     *      "message": "Projetos Listados!",
+     *      "data": [
+     *          {
+     *              "uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
+     *              "title": "DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS"
+     *          },
+     *          {
+     *              "uuid": "9a26adb6-e0df-480b-8272-924b7adb19e7",
+     *              "title": "A PRÁTICA DE EXERCÍCIO OU ATIVIDADE FÍSICA REGULAR E A RELAÇÃO COM O PESO IDEAL DOS ALUNOS DE 9º ANO EM UMA ESCOLA DA REDE MUNICIPAL DE CHAPADÃO DO SUL"
+     *          }
+     *      ]
+     * }
+     */
+    public function listProjects(): JsonResponse
+    {
+        $perPage  = request()->query('perPage');
+        $page     = request()->query('page');
+        $projects = $this->projectService->list($perPage, $page);
+        $isAdmin = getRedisSession()['role']['is_admin'];
+
+        $projects = $isAdmin ? new ListProjectAdminResourceCollection($projects) : ListProjectEvaluatorResource::collection($projects);
+
+        return $this->buildSuccessResponse(__('message.project.listed'), $projects);
+
     }
 }

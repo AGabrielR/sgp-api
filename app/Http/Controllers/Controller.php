@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\ResourceCollectionAbstract;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\JsonResponse;
@@ -20,7 +21,7 @@ class Controller extends BaseController
 
     use AuthorizesRequests, ValidatesRequests;
 
-    protected function buildSuccessResponse(string $message, mixed $data, int $statusCode = 200, array $headers = []): JsonResponse
+    protected function buildSuccessResponse(string $message, mixed $data = [], int $statusCode = 200, array $headers = []): JsonResponse
     {
         $headers = array_merge($headers, self::DEFAULT_HEADERS);
 
@@ -28,6 +29,13 @@ class Controller extends BaseController
             'message' => $message,
             'data'    => $data,
         ];
+
+        if ($data instanceof ResourceCollectionAbstract) {
+            $data->additional([
+                'message' => $message,
+            ]);
+            $response = $data;
+        }
 
         $response = json_encode($response);
 

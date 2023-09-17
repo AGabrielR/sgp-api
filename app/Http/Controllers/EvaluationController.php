@@ -27,7 +27,7 @@ class EvaluationController extends Controller
      * @bodyParam evaluations[].sub_criterion_id integer required Id do sub critério que está sendo avaliado. Example: 1
      * @bodyParam evaluations[].score number required Valor da avaliação com 0 até duas casas decimais. Example: 9.75
      *
-     * @response 200 { "message": "message.evaluation.created", "data": [] }
+     * @response 200 { "message": "Avaliação salva no sistema!", "data": [] }
      *
      * @response 401 { "message": "Você possui um projeto na área Multidisciplinar, portanto não pode avaliar projetos nessa área!" }
      *
@@ -39,7 +39,7 @@ class EvaluationController extends Controller
             $data = $request->validated();
 
             $this->evaluationService->createEvaluations($data);
-            return $this->buildSuccessResponse(__('message.evaluation.created'), []);
+            return $this->buildSuccessResponse(__('message.project.evaluation.created'), []);
         } catch (NotFoundHttpException $exception) {
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_NOT_FOUND);
         } catch (UnauthorizedHttpException $exception) {

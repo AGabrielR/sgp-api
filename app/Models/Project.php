@@ -29,7 +29,6 @@ class Project extends BaseModelWithUuid
 
     protected $casts = [
         'students_name'             => 'json',
-        'average_score'             => 'decimal',
         'knowledge_area_id'         => KnowledgeAreasEnum::class,
         'project_teaching_level_id' => ProjectTeachingLevelEnum::class,
     ];

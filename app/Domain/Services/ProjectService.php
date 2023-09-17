@@ -10,7 +10,9 @@ use App\Domain\Repositories\UserRepository;
 use App\Models\Project;
 use Carbon\Carbon;
 use Hash;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\Paginator;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
@@ -103,7 +105,7 @@ class ProjectService
 
         return $this->projectRepository->create([
             'project_code'              => $attributes['project_code'],
-            'title'                     => strtoupper($attributes['title']),
+            'title'                     => mb_strtoupper($attributes['title'], 'UTF-8'),
             'institution'               => $attributes['institution'],
             'advisor_professor_uuid'    => $advisorProfessorModel->uuid,
             'co_advisor_professor_uuid' => $coAdvisorProfessorModel->uuid,
@@ -132,5 +134,32 @@ class ProjectService
         }
 
         return $this->criterionRepository->listQuestions($project->project_category_id, $eventUuid);
+    }
+
+    public function list(?int $perPage = 15, ?int $page = 1): LengthAwarePaginator|Collection
+    {
+        $userSession = getRedisSession();
+        $eventUuid   = $userSession['event']['event_uuid'];
+        $knowledgeAreas = $userSession['knowledgeAreas'];
+
+        $knowledgeAreas = array_map(function ($value) {
+            return $value['id'];
+        }, $knowledgeAreas);
+
+
+        if ($userSession['role']['is_admin']) {
+            return $this->projectRepository
+                ->listForAdmins(
+                    $eventUuid,
+                )
+                ->paginate($perPage, $page);
+        }
+
+        return $this->projectRepository
+            ->listForEvaluator(
+                $userSession['uuid'],
+                $knowledgeAreas,
+                $eventUuid
+            );
     }
 }

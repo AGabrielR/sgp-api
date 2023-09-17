@@ -2,8 +2,10 @@
 
 namespace App\Domain\Repositories;
 
+use App\Models\Evaluation;
 use App\Models\Project;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
 class ProjectRepository extends RepositoryAbstract
@@ -57,5 +59,44 @@ class ProjectRepository extends RepositoryAbstract
                 'average_score'        => $newAverage,
                 'evaluations_quantity' => $project->evaluations_quantity + 1,
             ]);
+    }
+
+    public function listForEvaluator(string $userUuid, array $knowledgeAreas, string $eventUuid): Collection
+    {
+        return $this->createModel()
+            ->select([
+                'projects.uuid as project_uuid',
+                'title',
+            ])
+            ->whereIn('knowledge_area_id', $knowledgeAreas)
+            ->whereRelation('event', 'uuid', $eventUuid)
+            ->leftJoin('evaluations', 'evaluations.project_uuid', 'projects.uuid')
+            ->whereNotExists(
+                Evaluation::query()
+                    ->select(DB::raw(1))
+                    ->where([
+                        'created_by'   => $userUuid,
+                        'project_uuid' => DB::raw('projects.uuid'),
+                    ])
+                    ->groupBy('project_uuid'),
+            )
+            ->orderBy('evaluations_quantity', 'DESC')
+            ->get();
+    }
+
+    public function listForAdmins(string $eventUuid): Builder
+    {
+        return $this->createModel()
+            ->select([
+                'projects.*',
+                'project_categories.description as category_description',
+                'project_teaching_level.description as teaching_level_description',
+                'knowledge_areas.description as knowledge_area_description',
+            ])
+            ->join('project_categories', 'projects.project_category_id', 'project_categories.id')
+            ->join('project_teaching_level', 'projects.project_teaching_level_id', 'project_teaching_level.id')
+            ->join('knowledge_areas', 'projects.knowledge_area_id', 'knowledge_areas.id')
+            ->whereRelation('event', 'uuid', $eventUuid)
+            ->orderBy('evaluations_quantity', 'DESC');
     }
 }
