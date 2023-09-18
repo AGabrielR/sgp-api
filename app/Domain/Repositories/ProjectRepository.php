@@ -81,7 +81,8 @@ class ProjectRepository extends RepositoryAbstract
                     ->groupBy('project_uuid'),
             )
             ->orderBy('evaluations_quantity', 'DESC')
-            ->get();
+            ->get()
+            ->count(5);
     }
 
     public function listForAdmins(string $eventUuid): Builder

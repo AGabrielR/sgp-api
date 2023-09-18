@@ -63,8 +63,7 @@ class EvaluationService
 
             throw new UnprocessableEntityHttpException(__('exception.evaluation.required_sub_criterion', [
                 'category'               => $project->projectCategory->description,
-                'sub_criterion_required' => implode(', ', EvaluationSubCriterionEnum::getRequiredNamesByCategory($category)),
-                'sub_criterion_received' => implode(', ', $subCriteriaEvaluated),
+                'sub_criterion_required' => implode(', ', array_diff(EvaluationSubCriterionEnum::getRequiredNamesByCategory($category), $subCriteriaEvaluated)),
             ]));
         }
 

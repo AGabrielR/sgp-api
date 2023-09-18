@@ -24,7 +24,7 @@ return [
     ],
     'evaluation' => [
         'duplicated_sub_criterion'  => 'Você está tentando avaliar o sub critério :sub_criterion mais de uma vez!',
-        'required_sub_criterion'    => 'Para a categoria :category, são obrigatórios os sub critérios :sub_criterion_required, você mandou apenas esses :sub_criterion_received',
+        'required_sub_criterion'    => 'Para a categoria :category, são obrigatórios os sub critérios :sub_criterion_required',
         'project_already_evaluated' => 'Você já avaliou esse projeto!',
     ],
 ];

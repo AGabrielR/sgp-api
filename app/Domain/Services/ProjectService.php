@@ -127,7 +127,7 @@ class ProjectService
             throw new NotFoundHttpException(__('exception.project.not_found'));
         }
 
-        if (!in_array($project->knowledgeArea->id, $userSession['knowledgeAreas'])) {
+        if ($userSession['role']['is_evaluator'] && !in_array($project->knowledgeArea->id, $userSession['knowledgeAreas'])) {
             throw new UnauthorizedHttpException('', __('exception.project.cannot_evaluate_area', [
                 'knowledgeArea' => $project->knowledgeArea->description
             ]));
