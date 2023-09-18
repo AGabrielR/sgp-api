@@ -2,6 +2,7 @@
 
 namespace App\Domain\Repositories;
 
+use App\Domain\Enum\ProjectCategoryEnum;
 use App\Models\Criterion;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -9,8 +10,12 @@ class CriterionRepository extends RepositoryAbstract
 {
     protected $model = Criterion::class;
 
-    public function listQuestions(int $categoryId, string $eventUuid): Collection
+    public function listQuestions(int|ProjectCategoryEnum $categoryId, string $eventUuid): Collection
     {
+        if ($categoryId instanceof ProjectCategoryEnum) {
+            $categoryId  = $categoryId->value;
+        }
+
         return $this->createModel()
             ->select([
                 'criteria.*'
