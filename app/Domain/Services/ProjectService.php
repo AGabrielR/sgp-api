@@ -12,7 +12,7 @@ use Carbon\Carbon;
 use Hash;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Arr;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
@@ -127,7 +127,11 @@ class ProjectService
             throw new NotFoundHttpException(__('exception.project.not_found'));
         }
 
-        if ($userSession['role']['is_evaluator'] && !in_array($project->knowledgeArea->id, $userSession['knowledgeAreas'])) {
+        $knowledgeAreas = Arr::map($userSession['knowledgeAreas'], function ($value) {
+            return $value['id'];
+        });
+
+        if ($userSession['role']['is_evaluator'] && !in_array($project->knowledgeArea->id, $knowledgeAreas)) {
             throw new UnauthorizedHttpException('', __('exception.project.cannot_evaluate_area', [
                 'knowledgeArea' => $project->knowledgeArea->description
             ]));

@@ -20,7 +20,7 @@ return [
     'project'    => [
         'already_exists_code'  => 'Neste evento já existe um projeto com o código :code',
         'not_found'            => 'Projeto não encontrado!',
-        'cannot_evaluate_area' => 'Você possui um projeto na área :knowledgeArea, portanto não pode avaliar projetos nessa área!',
+        'cannot_evaluate_area' => 'Você não possui permissão para avaliar projetos nessa área :knowledgeArea!',
     ],
     'evaluation' => [
         'duplicated_sub_criterion'  => 'Você está tentando avaliar o sub critério :sub_criterion mais de uma vez!',

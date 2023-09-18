@@ -31,7 +31,11 @@ class EvaluationService
             throw new NotFoundHttpException(__('exception.project.not_found'));
         }
 
-        if ($userSession['role']['is_evaluator'] && !in_array($project->knowledgeArea->id, $userSession['knowledgeAreas'])) {
+        $knowledgeAreas = Arr::map($userSession['knowledgeAreas'], function ($value) {
+            return $value['id'];
+        });
+
+        if ($userSession['role']['is_evaluator'] && !in_array($project->knowledgeArea->id, $knowledgeAreas)) {
             throw new UnauthorizedHttpException('', __('exception.project.cannot_evaluate_area', [
                 'knowledgeArea' => $project->knowledgeArea->description,
             ]));
@@ -56,16 +60,16 @@ class EvaluationService
 
         $category = ProjectCategoryEnum::from($project->projectCategory->id);
 
-//        if ($subCriteriaEvaluated != EvaluationSubCriterionEnum::getRequiredIdsByCategory($category)) {
-//            $subCriteriaEvaluated = array_map(function ($value) {
-//                return EvaluationSubCriterionEnum::from($value)->name();
-//            }, $subCriteriaEvaluated);
-//
-//            throw new UnprocessableEntityHttpException(__('exception.evaluation.required_sub_criterion', [
-//                'category'               => $project->projectCategory->description,
-//                'sub_criterion_required' => implode(', ', array_diff(EvaluationSubCriterionEnum::getRequiredNamesByCategory($category), $subCriteriaEvaluated)),
-//            ]));
-//        }
+        if ($subCriteriaEvaluated != EvaluationSubCriterionEnum::getRequiredIdsByCategory($category)) {
+            $subCriteriaEvaluated = array_map(function ($value) {
+                return EvaluationSubCriterionEnum::from($value)->name();
+            }, $subCriteriaEvaluated);
+
+            throw new UnprocessableEntityHttpException(__('exception.evaluation.required_sub_criterion', [
+                'category'               => $project->projectCategory->description,
+                'sub_criterion_required' => implode(', ', array_diff(EvaluationSubCriterionEnum::getRequiredNamesByCategory($category), $subCriteriaEvaluated)),
+            ]));
+        }
 
         $scores = [];
 

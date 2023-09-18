@@ -18,7 +18,7 @@ class ShowProjectAdminResource extends ShowProjectResource
         $criterion            = [];
 
         foreach ($this->evaluations as $evaluation) {
-            $criterion[$evaluation->criterion->id][] = [
+            $criterion[$evaluation->userCreated->uuid][$evaluation->criterion->id][] = [
                 'criterion_id'          => $evaluation->criterion->id,
                 'criterion_description' => $evaluation->criterion->description,
                 'sub_criterion_id'      => $evaluation->subCriterion->id,
@@ -40,7 +40,7 @@ class ShowProjectAdminResource extends ShowProjectResource
                     'uuid'       => $evaluation->userCreated->uuid,
                     'active'     => $evaluation->active,
                     'created_by' => $evaluation->userCreated->name,
-                    'criterion'  => $criterion,
+                    'criterion'  => collect($criterion->get($evaluation->userCreated->uuid)),
                 ];
             }
         }
