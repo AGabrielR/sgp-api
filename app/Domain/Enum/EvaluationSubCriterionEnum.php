@@ -121,7 +121,7 @@ enum EvaluationSubCriterionEnum: int
     public static function getRequiredIdsByCategory(ProjectCategoryEnum $category): ?array
     {
         return match ($category) {
-            ProjectCategoryEnum::SCIENTIFIC_RESEARCH    =>
+            ProjectCategoryEnum::TECHNOLOGICAL_RESEARCH    =>
             [
                 self::PROBLEM_DEFINITION->value,
                 self::SOLUTION_ALTERNATIVES_THEORY_CONCEPT->value,
@@ -139,7 +139,7 @@ enum EvaluationSubCriterionEnum: int
                 self::WORK_REPORT->value,
                 self::LOGBOOK->value,
             ],
-            ProjectCategoryEnum::TECHNOLOGICAL_RESEARCH => [
+            ProjectCategoryEnum::SCIENTIFIC_RESEARCH => [
                 self::THEME_DELIMITATION->value,
                 self::HYPOTHESIS_PROBLEM_OBJECTIVE_RELATION->value,
                 self::FORMULATION_CLARITY->value,
@@ -162,7 +162,7 @@ enum EvaluationSubCriterionEnum: int
     public static function getRequiredNamesByCategory(ProjectCategoryEnum $category): ?array
     {
         return match ($category) {
-            ProjectCategoryEnum::SCIENTIFIC_RESEARCH    =>
+            ProjectCategoryEnum::TECHNOLOGICAL_RESEARCH    =>
             [
                 self::PROBLEM_DEFINITION->name(),
                 self::SOLUTION_ALTERNATIVES_THEORY_CONCEPT->name(),
@@ -180,7 +180,7 @@ enum EvaluationSubCriterionEnum: int
                 self::WORK_REPORT->name(),
                 self::LOGBOOK->name(),
             ],
-            ProjectCategoryEnum::TECHNOLOGICAL_RESEARCH => [
+            ProjectCategoryEnum::SCIENTIFIC_RESEARCH => [
                 self::THEME_DELIMITATION->name(),
                 self::HYPOTHESIS_PROBLEM_OBJECTIVE_RELATION->name(),
                 self::FORMULATION_CLARITY->name(),
