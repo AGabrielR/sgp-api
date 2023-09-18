@@ -81,7 +81,7 @@ class ProjectRepository extends RepositoryAbstract
                     ->groupBy('project_uuid'),
             )
             ->groupBy('projects.uuid')
-            ->orderBy('evaluations_quantity', 'DESC')
+            ->orderBy('evaluations_quantity', 'ASC')
             ->limit(5)
             ->get();
     }
