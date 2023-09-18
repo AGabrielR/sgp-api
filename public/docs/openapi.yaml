@@ -695,13 +695,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 12
+                    - 10
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 3e16b03c-cd30-38c5-840f-b75071fcec62
+                  example: 0d0488c6-1e2f-3023-ac4f-67048729825c
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -795,7 +795,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 20
+                    - 1
                   items:
                     type: integer
               required:
@@ -805,7 +805,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: 114037fe-dacd-3770-be37-501a127b6950
+        example: fbbb5c80-31ad-333f-a056-153df4f29e91
         required: true
         schema:
           type: string
@@ -1327,6 +1327,99 @@ paths:
                           example: 'Pesquisa Científica'
       tags:
         - Project
+  '/api/project/{project_uuid}':
+    get:
+      summary: ShowProject
+      operationId: showProject
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: 'Usuário com função de avaliador'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Projeto encontrado!'
+                  data:
+                    uuid: 9a24b77b-3915-421a-9a38-64e6c87debf2
+                    code: MDIS-1
+                    title: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+                    advisor_professor: 'Kauana Santos de Lima Cipriano'
+                    co_advisor_professor: 'Kauana Santos de Lima Cipriano'
+                    institution: 'FEC - Fundação Educacional de Coxim'
+                    teaching_level: 'Ensino Fundamental'
+                    students_name:
+                      - 'Aluno de teste primeiro'
+                      - 'Aluno de teste segundo'
+                      - 'Aluno de teste terceiro'
+                      - 'Aluno de teste quarto'
+                      - 'Aluno de teste quinto'
+                    knowledge_area: Multidisciplinar
+                    category: 'Pesquisa Científica'
+                properties:
+                  message:
+                    type: string
+                    example: 'Projeto encontrado!'
+                  data:
+                    type: object
+                    properties:
+                      uuid:
+                        type: string
+                        example: 9a24b77b-3915-421a-9a38-64e6c87debf2
+                      code:
+                        type: string
+                        example: MDIS-1
+                      title:
+                        type: string
+                        example: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+                      advisor_professor:
+                        type: string
+                        example: 'Kauana Santos de Lima Cipriano'
+                      co_advisor_professor:
+                        type: string
+                        example: 'Kauana Santos de Lima Cipriano'
+                      institution:
+                        type: string
+                        example: 'FEC - Fundação Educacional de Coxim'
+                      teaching_level:
+                        type: string
+                        example: 'Ensino Fundamental'
+                      students_name:
+                        type: array
+                        example:
+                          - 'Aluno de teste primeiro'
+                          - 'Aluno de teste segundo'
+                          - 'Aluno de teste terceiro'
+                          - 'Aluno de teste quarto'
+                          - 'Aluno de teste quinto'
+                        items:
+                          type: string
+                      knowledge_area:
+                        type: string
+                        example: Multidisciplinar
+                      category:
+                        type: string
+                        example: 'Pesquisa Científica'
+      tags:
+        - Project
+    parameters:
+      -
+        in: path
+        name: project_uuid
+        description: 'O projeto a ser detalhado.'
+        example: 9a24b77b-3915-421a-9a38-64e6c87debf2
+        required: true
+        schema:
+          type: string
 tags:
   -
     name: Authentication

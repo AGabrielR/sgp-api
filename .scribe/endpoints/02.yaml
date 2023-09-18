@@ -87,7 +87,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer b546eE36gPh8fD1aavkdcVZ'
+      - 'Bearer Z866kP5DVevdbahaE1f43gc'
     controller: null
     method: null
     route: null
@@ -146,7 +146,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer V6Dd3evbEch6ZPaga54k18f'
+      - 'Bearer 1f4abhDecgV8dk3Z6a65vPE'
     controller: null
     method: null
     route: null

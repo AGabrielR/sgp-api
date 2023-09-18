@@ -235,8 +235,88 @@ class ProjectController extends Controller
         $projects = $isAdmin ? new ListProjectAdminResourceCollection($projects) : ListProjectEvaluatorResource::collection($projects);
 
         return $this->buildSuccessResponse(__('message.project.listed'), $projects);
-
     }
+
+    /**
+     * ShowProject
+     *
+     * @urlParam project_uuid string required O projeto a ser detalhado. Example: 9a24b77b-3915-421a-9a38-64e6c87debf2
+     *
+     * @response 200 scenario="Usuário com função de administrador"
+     * {
+     *      "message": "Projeto encontrado!",
+     *      "data": {
+     *          "uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
+     *          "code": "MDIS-1",
+     *          "title": "DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS",
+     *          "advisor_professor": "Kauana Santos de Lima Cipriano",
+     *          "co_advisor_professor": "Kauana Santos de Lima Cipriano",
+     *          "institution": "FEC - Fundação Educacional de Coxim",
+     *          "teaching_level": "Ensino Fundamental",
+     *          "students_name": [
+     *              "Aluno de teste primeiro",
+     *              "Aluno de teste segundo",
+     *              "Aluno de teste terceiro",
+     *              "Aluno de teste quarto",
+     *              "Aluno de teste quinto"
+     *          ],
+     *          "knowledge_area": "Multidisciplinar",
+     *          "category": "Pesquisa Científica",
+     *          "average": 9,
+     *          "evaluations": [
+     *              {
+     *                  "average": 9,
+     *                  "uuid": "da4d0039-6b0f-4d98-90e6-12f2bbb31765",
+     *                  "active": true,
+     *                  "created_by": "Coordenação de Pesquisa e Inovação",
+     *                  "criterion": {
+     *                      "4": [
+     *                          {
+     *                              "criterion_id": 4,
+     *                              "criterion_description": "Problema",
+     *                              "sub_criterion_id": 1,
+     *                              "question": "Definição clara do problema",
+     *                              "score": 9
+     *                          }
+     *                          ],
+     *                      "1": [
+     *                          {
+     *                              "criterion_id": 1,
+     *                              "criterion_description": "Problema/Hipótese",
+     *                              "sub_criterion_id": 2,
+     *                              "question": "Alternativas de solução relacionando com teorias e conceitos tecnológicos",
+     *                              "score": 9
+     *                          }
+     *                      ]
+     *                  }
+     *              }
+     *          ]
+     *      }
+     * }
+     *
+     * @response 200 scenario="Usuário com função de avaliador"
+     *  {
+     *      "message": "Projeto encontrado!",
+     *      "data": {
+     *          "uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
+     *          "code": "MDIS-1",
+     *          "title": "DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS",
+     *          "advisor_professor": "Kauana Santos de Lima Cipriano",
+     *          "co_advisor_professor": "Kauana Santos de Lima Cipriano",
+     *          "institution": "FEC - Fundação Educacional de Coxim",
+     *          "teaching_level": "Ensino Fundamental",
+     *          "students_name": [
+     *              "Aluno de teste primeiro",
+     *              "Aluno de teste segundo",
+     *              "Aluno de teste terceiro",
+     *              "Aluno de teste quarto",
+     *              "Aluno de teste quinto"
+     *          ],
+     *          "knowledge_area": "Multidisciplinar",
+     *          "category": "Pesquisa Científica"
+     *      }
+     *  }
+     */
 
     public function showProject(string $projectUuid): JsonResponse
     {

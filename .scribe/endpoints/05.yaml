@@ -76,7 +76,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ahfZ3P6EeD468V5vk1bdagc'
+      - 'Bearer Z6V4ea8DPcv3f6b5dgh1Eka'
     controller: null
     method: null
     route: null

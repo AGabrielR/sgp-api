@@ -154,6 +154,9 @@
                                                                                 <li class="tocify-item level-2" data-unique="project-GETapi-project-category">
                                 <a href="#project-GETapi-project-category">List available project categories</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="project-GETapi-project--project_uuid-">
+                                <a href="#project-GETapi-project--project_uuid-">ShowProject</a>
+                            </li>
                                                                         </ul>
                             </ul>
             </div>
@@ -165,7 +168,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: September 17, 2023</li>
+        <li>Last updated: September 18, 2023</li>
     </ul>
 </div>
 
@@ -1632,9 +1635,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        12
+        10
     ],
-    \"event_uuid\": \"3e16b03c-cd30-38c5-840f-b75071fcec62\"
+    \"event_uuid\": \"0d0488c6-1e2f-3023-ac4f-67048729825c\"
 }"
 </code></pre></div>
 
@@ -1652,9 +1655,9 @@ const headers = {
 
 let body = {
     "area_ids": [
-        12
+        10
     ],
-    "event_uuid": "3e16b03c-cd30-38c5-840f-b75071fcec62"
+    "event_uuid": "0d0488c6-1e2f-3023-ac4f-67048729825c"
 };
 
 fetch(url, {
@@ -1777,10 +1780,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
-               value="3e16b03c-cd30-38c5-840f-b75071fcec62"
+               value="0d0488c6-1e2f-3023-ac4f-67048729825c"
                data-component="body">
     <br>
-<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>3e16b03c-cd30-38c5-840f-b75071fcec62</code></p>
+<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>0d0488c6-1e2f-3023-ac4f-67048729825c</code></p>
         </div>
         </form>
 
@@ -1957,13 +1960,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/knowledgeArea/syncUser/114037fe-dacd-3770-be37-501a127b6950" \
+    "http://localhost/api/knowledgeArea/syncUser/fbbb5c80-31ad-333f-a056-153df4f29e91" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        20
+        1
     ]
 }"
 </code></pre></div>
@@ -1971,7 +1974,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/knowledgeArea/syncUser/114037fe-dacd-3770-be37-501a127b6950"
+    "http://localhost/api/knowledgeArea/syncUser/fbbb5c80-31ad-333f-a056-153df4f29e91"
 );
 
 const headers = {
@@ -1982,7 +1985,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        20
+        1
     ]
 };
 
@@ -2093,10 +2096,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
-               value="114037fe-dacd-3770-be37-501a127b6950"
+               value="fbbb5c80-31ad-333f-a056-153df4f29e91"
                data-component="url">
     <br>
-<p>Example: <code>114037fe-dacd-3770-be37-501a127b6950</code></p>
+<p>Example: <code>fbbb5c80-31ad-333f-a056-153df4f29e91</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -3186,6 +3189,223 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <p>Example: <code>application/json</code></p>
             </div>
                         </form>
+
+                    <h2 id="project-GETapi-project--project_uuid-">ShowProject</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-project--project_uuid-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost/api/project/9a24b77b-3915-421a-9a38-64e6c87debf2" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/project/9a24b77b-3915-421a-9a38-64e6c87debf2"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-project--project_uuid-">
+            <blockquote>
+            <p>Example response (200, Usuário com função de administrador):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Projeto encontrado!&quot;,
+    &quot;data&quot;: {
+        &quot;uuid&quot;: &quot;9a24b77b-3915-421a-9a38-64e6c87debf2&quot;,
+        &quot;code&quot;: &quot;MDIS-1&quot;,
+        &quot;title&quot;: &quot;DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA C&Aacute;LCULOS TOPOGR&Aacute;FICOS&quot;,
+        &quot;advisor_professor&quot;: &quot;Kauana Santos de Lima Cipriano&quot;,
+        &quot;co_advisor_professor&quot;: &quot;Kauana Santos de Lima Cipriano&quot;,
+        &quot;institution&quot;: &quot;FEC - Funda&ccedil;&atilde;o Educacional de Coxim&quot;,
+        &quot;teaching_level&quot;: &quot;Ensino Fundamental&quot;,
+        &quot;students_name&quot;: [
+            &quot;Aluno de teste primeiro&quot;,
+            &quot;Aluno de teste segundo&quot;,
+            &quot;Aluno de teste terceiro&quot;,
+            &quot;Aluno de teste quarto&quot;,
+            &quot;Aluno de teste quinto&quot;
+        ],
+        &quot;knowledge_area&quot;: &quot;Multidisciplinar&quot;,
+        &quot;category&quot;: &quot;Pesquisa Cient&iacute;fica&quot;,
+        &quot;average&quot;: 9,
+        &quot;evaluations&quot;: [
+            {
+                &quot;average&quot;: 9,
+                &quot;uuid&quot;: &quot;da4d0039-6b0f-4d98-90e6-12f2bbb31765&quot;,
+                &quot;active&quot;: true,
+                &quot;created_by&quot;: &quot;Coordena&ccedil;&atilde;o de Pesquisa e Inova&ccedil;&atilde;o&quot;,
+                &quot;criterion&quot;: {
+                    &quot;4&quot;: [
+                        {
+                            &quot;criterion_id&quot;: 4,
+                            &quot;criterion_description&quot;: &quot;Problema&quot;,
+                            &quot;sub_criterion_id&quot;: 1,
+                            &quot;question&quot;: &quot;Defini&ccedil;&atilde;o clara do problema&quot;,
+                            &quot;score&quot;: 9
+                        }
+                    ],
+                    &quot;1&quot;: [
+                        {
+                            &quot;criterion_id&quot;: 1,
+                            &quot;criterion_description&quot;: &quot;Problema/Hip&oacute;tese&quot;,
+                            &quot;sub_criterion_id&quot;: 2,
+                            &quot;question&quot;: &quot;Alternativas de solu&ccedil;&atilde;o relacionando com teorias e conceitos tecnol&oacute;gicos&quot;,
+                            &quot;score&quot;: 9
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (200, Usuário com função de avaliador):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Projeto encontrado!&quot;,
+    &quot;data&quot;: {
+        &quot;uuid&quot;: &quot;9a24b77b-3915-421a-9a38-64e6c87debf2&quot;,
+        &quot;code&quot;: &quot;MDIS-1&quot;,
+        &quot;title&quot;: &quot;DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA C&Aacute;LCULOS TOPOGR&Aacute;FICOS&quot;,
+        &quot;advisor_professor&quot;: &quot;Kauana Santos de Lima Cipriano&quot;,
+        &quot;co_advisor_professor&quot;: &quot;Kauana Santos de Lima Cipriano&quot;,
+        &quot;institution&quot;: &quot;FEC - Funda&ccedil;&atilde;o Educacional de Coxim&quot;,
+        &quot;teaching_level&quot;: &quot;Ensino Fundamental&quot;,
+        &quot;students_name&quot;: [
+            &quot;Aluno de teste primeiro&quot;,
+            &quot;Aluno de teste segundo&quot;,
+            &quot;Aluno de teste terceiro&quot;,
+            &quot;Aluno de teste quarto&quot;,
+            &quot;Aluno de teste quinto&quot;
+        ],
+        &quot;knowledge_area&quot;: &quot;Multidisciplinar&quot;,
+        &quot;category&quot;: &quot;Pesquisa Cient&iacute;fica&quot;
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-project--project_uuid-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-project--project_uuid-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-project--project_uuid-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-project--project_uuid-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-project--project_uuid-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-project--project_uuid-" data-method="GET"
+      data-path="api/project/{project_uuid}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-project--project_uuid-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-project--project_uuid-"
+                    onclick="tryItOut('GETapi-project--project_uuid-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-project--project_uuid-"
+                    onclick="cancelTryOut('GETapi-project--project_uuid-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-project--project_uuid-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/project/{project_uuid}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-project--project_uuid-"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-project--project_uuid-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-project--project_uuid-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>project_uuid</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="project_uuid"                data-endpoint="GETapi-project--project_uuid-"
+               value="9a24b77b-3915-421a-9a38-64e6c87debf2"
+               data-component="url">
+    <br>
+<p>O projeto a ser detalhado. Example: <code>9a24b77b-3915-421a-9a38-64e6c87debf2</code></p>
+            </div>
+                    </form>
 
             
 
