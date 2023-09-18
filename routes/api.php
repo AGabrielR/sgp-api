@@ -42,6 +42,7 @@ Route::middleware('auth:api')->group(function () {
         Route::prefix('/category')->group(function () {
             Route::get('/', [ProjectCategoryController::class, 'list'])->name('project-category.list');
         });
+        Route::get('/{project_uuid}', [ProjectController::class, 'showProject'])->name('project.show')->middleware('permission:evaluations.create');
     });
 
     Route::prefix('/evaluation')->group(function () {

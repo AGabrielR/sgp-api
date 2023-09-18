@@ -4,10 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Domain\Services\ProjectService;
 use App\Http\Requests\Project\CreateProjectRequest;
+use App\Http\Requests\Project\ShowProjectRequest;
 use App\Http\Requests\Project\StartsEvaluationRequest;
 use App\Http\Resources\Project\CreateProjectResource;
 use App\Http\Resources\Project\ListProjectAdminResourceCollection;
 use App\Http\Resources\Project\ListProjectEvaluatorResource;
+use App\Http\Resources\Project\ShowProject\ShowProjectAdminResource;
+use App\Http\Resources\Project\ShowProject\ShowProjectResource;
 use App\Http\Resources\Project\StartProjectEvaluationResource;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -232,6 +235,20 @@ class ProjectController extends Controller
         $projects = $isAdmin ? new ListProjectAdminResourceCollection($projects) : ListProjectEvaluatorResource::collection($projects);
 
         return $this->buildSuccessResponse(__('message.project.listed'), $projects);
+
+    }
+
+    public function showProject(string $projectUuid): JsonResponse
+    {
+        try {
+            $project = $this->projectService->show($projectUuid);
+
+            $project = getRedisSession()['role']['is_admin'] ? new ShowProjectAdminResource($project) : new ShowProjectResource($project);
+
+            return $this->buildSuccessResponse(__('message.project.found'), $project);
+        } catch (\Exception $exception) {
+            return $this->buildErrorResponse($exception->getMessage());
+        }
 
     }
 }

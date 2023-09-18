@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Domain\Enum\KnowledgeAreasEnum;
+use App\Domain\Enum\ProjectCategoryEnum;
 use App\Domain\Enum\ProjectTeachingLevelEnum;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -31,6 +32,7 @@ class Project extends BaseModelWithUuid
         'students_name'             => 'json',
         'knowledge_area_id'         => KnowledgeAreasEnum::class,
         'project_teaching_level_id' => ProjectTeachingLevelEnum::class,
+        'project_category_id'       => ProjectCategoryEnum::class,
     ];
 
     public function event(): BelongsTo

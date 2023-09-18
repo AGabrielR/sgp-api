@@ -23,7 +23,6 @@ class Evaluation extends BaseModelWithUuid
 
     protected $casts = [
         'active' => 'boolean',
-        'score'  => 'decimal',
     ];
 
     public function criterion(): BelongsTo

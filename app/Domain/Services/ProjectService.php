@@ -162,4 +162,27 @@ class ProjectService
                 $eventUuid
             );
     }
+
+    public function show(string $projectUuid): ?Project
+    {
+        $userSession = getRedisSession();
+        $eventUuid   = $userSession['event']['event_uuid'];
+        $isAdmin     = $userSession['role']['is_admin'];
+
+        $project = $this->projectRepository
+            ->show(
+                $projectUuid,
+                $eventUuid,
+                $isAdmin
+            )
+            ->first();
+
+        if (!$project) {
+            throw new NotFoundHttpException(__('exception.project.not_found'));
+        }
+
+        return $project;
+    }
+
+
 }

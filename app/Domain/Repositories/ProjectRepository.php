@@ -82,7 +82,7 @@ class ProjectRepository extends RepositoryAbstract
             )
             ->orderBy('evaluations_quantity', 'DESC')
             ->get()
-            ->count(5);
+            ->limit(5);
     }
 
     public function listForAdmins(string $eventUuid): Builder
@@ -99,5 +99,34 @@ class ProjectRepository extends RepositoryAbstract
             ->join('knowledge_areas', 'projects.knowledge_area_id', 'knowledge_areas.id')
             ->whereRelation('event', 'uuid', $eventUuid)
             ->orderBy('evaluations_quantity', 'DESC');
+    }
+
+    public function show(string $projectUuid, string $eventUuid, bool $isAdmin = false): Builder
+    {
+        $builder = $this->createModel()
+            ->select([
+                'projects.*',
+                'project_categories.description as category_description',
+                'project_teaching_level.description as teaching_level_description',
+                'knowledge_areas.description as knowledge_area_description',
+            ])
+            ->join('project_categories', 'projects.project_category_id', 'project_categories.id')
+            ->join('project_teaching_level', 'projects.project_teaching_level_id', 'project_teaching_level.id')
+            ->join('knowledge_areas', 'projects.knowledge_area_id', 'knowledge_areas.id')
+            ->whereRelation('event', 'uuid', $eventUuid)
+            ->where('projects.uuid', $projectUuid);
+
+        if ($isAdmin) {
+            $builder = $builder->with([
+                'advisorProfessor',
+                'coAdvisorProfessor',
+                'evaluations',
+                'evaluations.userCreated',
+                'evaluations.subCriterion',
+                'evaluations.subCriterion.criterion',
+            ]);
+        }
+
+        return $builder;
     }
 }

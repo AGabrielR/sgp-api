@@ -19,7 +19,6 @@ class Criterion extends BaseModel
 
     protected $casts = [
         'required'            => 'boolean',
-        'project_category_id' => ProjectCategoryEnum::class,
     ];
 
     public function events(): BelongsToMany
