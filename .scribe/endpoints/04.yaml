@@ -115,7 +115,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 5ZkgaEv63hd8Pf6Deca41bV'
+      - 'Bearer D3g4dPe1aE8fhkV6cvb56Za'
     controller: null
     method: null
     route: null
@@ -147,7 +147,7 @@ endpoints:
       project_code:
         name: project_code
         description: 'Código do projeto.'
-        required: true
+        required: false
         example: MDIS-1
         type: string
         custom: []
@@ -316,7 +316,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ad6D3PVkv5hbf86acZg1eE4'
+      - 'Bearer 81g5aDEbedPV43Zfv66hcka'
     controller: null
     method: null
     route: null
@@ -406,7 +406,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 3gaDhe6dE5c8kPbf6aV4v1Z'
+      - 'Bearer Z6ga8avVb6PfEed345kDh1c'
     controller: null
     method: null
     route: null
@@ -461,7 +461,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 1g6PekcEDbaVdf638hv45aZ'
+      - 'Bearer fabevZdk68h3c6gD51PE4Va'
     controller: null
     method: null
     route: null
@@ -516,7 +516,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer g8vZdD5PbfEka13ahVe466c'
+      - 'Bearer 6bdkVeD85Egfahca41ZvP36'
     controller: null
     method: null
     route: null
@@ -643,7 +643,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer Z1PvaVD8E3gd65kbfce4ah6'
+      - 'Bearer 61kd86Pehbf35vc4DZagaVE'
     controller: null
     method: null
     route: null
