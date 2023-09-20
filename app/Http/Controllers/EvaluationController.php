@@ -33,7 +33,6 @@ class EvaluationController extends Controller
      *
      * @response 401 { "message": "Você possui um projeto na área Multidisciplinar, portanto não pode avaliar projetos nessa área!" }
      *
-     *
      */
     public function create(CreateEvaluationRequest $request): JsonResponse
     {
@@ -49,6 +48,15 @@ class EvaluationController extends Controller
         }
     }
 
+    /**
+     * Change Evaluation Status
+     *
+     * @bodyParam project_uuid string required Uuid do projeto o qual vai ser alterada a avaliação. Example: 9a24b77b-3915-421a-9a38-64e6c87debf2
+     * @bodyParam created_uuid string required Uuid da avaliação que vai ser ativa/inativa. Example: 9a2a2e21-b349-4514-a572-f15d6dbd36b8
+     *
+     * @response 200 { "message": "Status da avaliação alterado!", "data": [] }
+     *
+     */
     public function changeStatus(ChangeEvaluationStatusRequest $request): JsonResponse
     {
         try {

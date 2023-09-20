@@ -340,6 +340,56 @@ paths:
               required:
                 - project_uuid
                 - evaluations
+  /api/evaluation/changeStatus:
+    put:
+      summary: 'Change Evaluation Status'
+      operationId: changeEvaluationStatus
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Status da avaliação alterado!'
+                  data: []
+                properties:
+                  message:
+                    type: string
+                    example: 'Status da avaliação alterado!'
+                  data:
+                    type: array
+                    example: []
+      tags:
+        - Evaluation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                project_uuid:
+                  type: string
+                  description: 'Uuid do projeto o qual vai ser alterada a avaliação.'
+                  example: 9a24b77b-3915-421a-9a38-64e6c87debf2
+                created_uuid:
+                  type: string
+                  description: 'Uuid da avaliação que vai ser ativa/inativa.'
+                  example: 9a2a2e21-b349-4514-a572-f15d6dbd36b8
+              required:
+                - project_uuid
+                - created_uuid
   /api/event:
     post:
       summary: Create
@@ -695,13 +745,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 10
+                    - 16
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 0d0488c6-1e2f-3023-ac4f-67048729825c
+                  example: bb26b671-01bc-3d37-815b-df50b2e37d1a
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -747,7 +797,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 15
+                    - 8
                   items:
                     type: integer
               required:
@@ -795,7 +845,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 1
+                    - 14
                   items:
                     type: integer
               required:
@@ -805,7 +855,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: fbbb5c80-31ad-333f-a056-153df4f29e91
+        example: c5692a67-1eec-3891-a445-cf0959be5f99
         required: true
         schema:
           type: string

@@ -97,6 +97,9 @@
                                                     <li class="tocify-item level-2" data-unique="evaluation-POSTapi-evaluation">
                                 <a href="#evaluation-POSTapi-evaluation">Create Evaluation</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="evaluation-PUTapi-evaluation-changeStatus">
+                                <a href="#evaluation-PUTapi-evaluation-changeStatus">Change Evaluation Status</a>
+                            </li>
                                                                         </ul>
                             </ul>
                     <ul id="tocify-header-event" class="tocify-header">
@@ -168,7 +171,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: September 18, 2023</li>
+        <li>Last updated: September 20, 2023</li>
     </ul>
 </div>
 
@@ -916,6 +919,172 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
+                    <h2 id="evaluation-PUTapi-evaluation-changeStatus">Change Evaluation Status</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-PUTapi-evaluation-changeStatus">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "http://localhost/api/evaluation/changeStatus" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"project_uuid\": \"9a24b77b-3915-421a-9a38-64e6c87debf2\",
+    \"created_uuid\": \"9a2a2e21-b349-4514-a572-f15d6dbd36b8\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/evaluation/changeStatus"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "project_uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
+    "created_uuid": "9a2a2e21-b349-4514-a572-f15d6dbd36b8"
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-evaluation-changeStatus">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Status da avalia&ccedil;&atilde;o alterado!&quot;,
+    &quot;data&quot;: []
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-PUTapi-evaluation-changeStatus" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-evaluation-changeStatus"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-evaluation-changeStatus"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-evaluation-changeStatus" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-evaluation-changeStatus">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-evaluation-changeStatus" data-method="PUT"
+      data-path="api/evaluation/changeStatus"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-evaluation-changeStatus', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-evaluation-changeStatus"
+                    onclick="tryItOut('PUTapi-evaluation-changeStatus');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-evaluation-changeStatus"
+                    onclick="cancelTryOut('PUTapi-evaluation-changeStatus');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-evaluation-changeStatus"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/evaluation/changeStatus</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-evaluation-changeStatus"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-evaluation-changeStatus"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-evaluation-changeStatus"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>project_uuid</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="project_uuid"                data-endpoint="PUTapi-evaluation-changeStatus"
+               value="9a24b77b-3915-421a-9a38-64e6c87debf2"
+               data-component="body">
+    <br>
+<p>Uuid do projeto o qual vai ser alterada a avaliação. Example: <code>9a24b77b-3915-421a-9a38-64e6c87debf2</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>created_uuid</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="created_uuid"                data-endpoint="PUTapi-evaluation-changeStatus"
+               value="9a2a2e21-b349-4514-a572-f15d6dbd36b8"
+               data-component="body">
+    <br>
+<p>Uuid da avaliação que vai ser ativa/inativa. Example: <code>9a2a2e21-b349-4514-a572-f15d6dbd36b8</code></p>
+        </div>
+        </form>
+
                 <h1 id="event">Event</h1>
 
     <p>APIs for Events</p>
@@ -1635,9 +1804,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        10
+        16
     ],
-    \"event_uuid\": \"0d0488c6-1e2f-3023-ac4f-67048729825c\"
+    \"event_uuid\": \"bb26b671-01bc-3d37-815b-df50b2e37d1a\"
 }"
 </code></pre></div>
 
@@ -1655,9 +1824,9 @@ const headers = {
 
 let body = {
     "area_ids": [
-        10
+        16
     ],
-    "event_uuid": "0d0488c6-1e2f-3023-ac4f-67048729825c"
+    "event_uuid": "bb26b671-01bc-3d37-815b-df50b2e37d1a"
 };
 
 fetch(url, {
@@ -1780,10 +1949,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
-               value="0d0488c6-1e2f-3023-ac4f-67048729825c"
+               value="bb26b671-01bc-3d37-815b-df50b2e37d1a"
                data-component="body">
     <br>
-<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>0d0488c6-1e2f-3023-ac4f-67048729825c</code></p>
+<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>bb26b671-01bc-3d37-815b-df50b2e37d1a</code></p>
         </div>
         </form>
 
@@ -1807,7 +1976,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        15
+        8
     ]
 }"
 </code></pre></div>
@@ -1826,7 +1995,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        15
+        8
     ]
 };
 
@@ -1960,13 +2129,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/knowledgeArea/syncUser/fbbb5c80-31ad-333f-a056-153df4f29e91" \
+    "http://localhost/api/knowledgeArea/syncUser/c5692a67-1eec-3891-a445-cf0959be5f99" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        1
+        14
     ]
 }"
 </code></pre></div>
@@ -1974,7 +2143,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/knowledgeArea/syncUser/fbbb5c80-31ad-333f-a056-153df4f29e91"
+    "http://localhost/api/knowledgeArea/syncUser/c5692a67-1eec-3891-a445-cf0959be5f99"
 );
 
 const headers = {
@@ -1985,7 +2154,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        1
+        14
     ]
 };
 
@@ -2096,10 +2265,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
-               value="fbbb5c80-31ad-333f-a056-153df4f29e91"
+               value="c5692a67-1eec-3891-a445-cf0959be5f99"
                data-component="url">
     <br>
-<p>Example: <code>fbbb5c80-31ad-333f-a056-153df4f29e91</code></p>
+<p>Example: <code>c5692a67-1eec-3891-a445-cf0959be5f99</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
