@@ -36,4 +36,16 @@ enum KnowledgeAreasEnum: int
 
         };
     }
+
+    public static function findByPrefix(string $prefix): ?KnowledgeAreasEnum
+    {
+        return match ($prefix) {
+            'CBS'   => self::BIOLOGICAL_HEALTH,
+            'CET'   => self::EXACT_EARTH,
+            'CHSAL' => self::HUMAN,
+            'CAE'   => self::AGRICULTURAL_ENGINEERING,
+            'MDIS'  => self::MULTIDISCIPLINARY,
+            default => null,
+        };
+    }
 }

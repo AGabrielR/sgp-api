@@ -8,6 +8,7 @@ use Database\Seeders\Production\KnowledgeAreaSeeder;
 use Database\Seeders\Production\ModuleSeeder;
 use Database\Seeders\Production\PermissionSeeder;
 use Database\Seeders\Production\ProjectCategorySeeder;
+use Database\Seeders\Production\ProjectSeeder;
 use Database\Seeders\Production\ProjectTeachingLevelSeeder;
 use Database\Seeders\Production\RolePermissionSeeder;
 use Database\Seeders\Production\RoleSeeder;
@@ -29,12 +30,13 @@ class ProductionSeeder extends Seeder
         ProjectCategorySeeder::class,
         CriterionSeeder::class,
         SubCriterionSeeder::class,
+        ProjectSeeder::class,
     ];
 
     public function run()
     {
         $this->call(
-            $this->seeders
+            $this->seeders,
         );
     }
 }

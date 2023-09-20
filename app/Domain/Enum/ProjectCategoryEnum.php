@@ -18,4 +18,13 @@ enum ProjectCategoryEnum: int
             self::TECHNOLOGICAL_RESEARCH => 'Pesquisa Tecnológica',
         };
     }
+
+    public static function findByType(string $type): ?ProjectCategoryEnum
+    {
+        return match ($type) {
+            'cientifico'  => self::SCIENTIFIC_RESEARCH,
+            'tecnologico' => self::TECHNOLOGICAL_RESEARCH,
+            default       => null,
+        };
+    }
 }

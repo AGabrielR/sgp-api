@@ -18,4 +18,14 @@ enum ProjectTeachingLevelEnum: int
             self::HIGH_SCHOOL       => 'Ensino Médio',
         };
     }
+
+    public static function findBySanitizedName(string $nameSanitized): ?ProjectTeachingLevelEnum
+    {
+        return match ($nameSanitized) {
+            'ensino-fundamental' => self::ELEMENTARY_SCHOOL,
+            'ensino-medio',
+            'ensino-tecnico'     => self::HIGH_SCHOOL,
+            default              => null
+        };
+    }
 }
