@@ -47,5 +47,6 @@ Route::middleware('auth:api')->group(function () {
 
     Route::prefix('/evaluation')->group(function () {
         Route::post('/', [EvaluationController::class, 'create'])->name('evaluation.create')->middleware('permission:evaluations.create');
+        Route::put('/changeStatus', [EvaluationController::class, 'changeStatus'])->name('evaluation.change-status')->middleware('permission:evaluations.inactivate');
     });
 });

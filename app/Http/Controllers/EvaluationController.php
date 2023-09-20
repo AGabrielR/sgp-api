@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Domain\Services\EvaluationService;
+use App\Http\Requests\Evaluation\ChangeEvaluationStatusRequest;
 use App\Http\Requests\Evaluation\CreateEvaluationRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
@@ -44,6 +46,23 @@ class EvaluationController extends Controller
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_NOT_FOUND);
         } catch (UnauthorizedHttpException $exception) {
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
+        }
+    }
+
+    public function changeStatus(ChangeEvaluationStatusRequest $request): JsonResponse
+    {
+        try {
+            $data = $request->validated();
+            $data['event_uuid'] = getRedisSession()['event']['event_uuid'];
+
+
+            DB::beginTransaction();
+                $this->evaluationService->changeEvaluationStatus($data);
+            DB::commit();
+            return $this->buildSuccessResponse(__('message.project.evaluation.status_changed'), []);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return $this->buildErrorResponse($exception->getMessage());
         }
     }
 }

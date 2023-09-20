@@ -26,5 +26,6 @@ return [
         'duplicated_sub_criterion'  => 'Você está tentando avaliar o sub critério :sub_criterion mais de uma vez!',
         'required_sub_criterion'    => 'Para a categoria :category, são obrigatórios os sub critérios :sub_criterion_required',
         'project_already_evaluated' => 'Você já avaliou esse projeto!',
+        'project_not_found_or_not_evaluated_by_user' => 'O projeto que você está procurando não existe ou não foi avaliado por esse usuário!',
     ],
 ];

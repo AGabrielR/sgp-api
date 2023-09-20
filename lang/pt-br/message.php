@@ -15,18 +15,19 @@ return [
         'listed'  => 'Áreas de conhecimento listadas!',
     ],
     'project'        => [
-        'created' => 'Projeto inserido no sistema!',
-        'listed'  => 'Projetos Listados!',
-        'found'   => 'Projeto encontrado!',
+        'created'        => 'Projeto inserido no sistema!',
+        'listed'         => 'Projetos Listados!',
+        'found'          => 'Projeto encontrado!',
         'teaching_level' => [
             'listed' => 'Níveis de conhecimento listados!',
         ],
-        'category' => [
-            'listed' => 'Categorias listadas!'
+        'category'       => [
+            'listed' => 'Categorias listadas!',
         ],
-        'evaluation' => [
-            'started' => 'Avaliação do projeto iniciada!',
-            'created' => 'Avaliação salva no sistema!',
+        'evaluation'     => [
+            'started'        => 'Avaliação do projeto iniciada!',
+            'created'        => 'Avaliação salva no sistema!',
+            'status_changed' => 'Status da avaliação alterado!',
         ],
     ],
 ];

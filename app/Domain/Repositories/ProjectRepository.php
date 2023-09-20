@@ -37,7 +37,7 @@ class ProjectRepository extends RepositoryAbstract
             ->first();
     }
 
-    public function updateAverage(float $average, string $projectUuid, string $eventUuid): void
+    public function increaseAverage(float $average, string $projectUuid, string $eventUuid): void
     {
         $project = DB::table('projects')
             ->where([
@@ -58,6 +58,34 @@ class ProjectRepository extends RepositoryAbstract
             ->update([
                 'average_score'        => $newAverage,
                 'evaluations_quantity' => $project->evaluations_quantity + 1,
+            ]);
+    }
+
+    public function decreaseAverage(float $average, string $projectUuid, string $eventUuid): void
+    {
+        $project = DB::table('projects')
+            ->where([
+                'uuid'       => $projectUuid,
+                'event_uuid' => $eventUuid,
+            ])
+            ->first();
+
+        $oldScore = $project->average_score * $project->evaluations_quantity;
+
+        $newAverage = 0;
+
+        if ($project->evaluations_quantity - 1 != 0) {
+            $newAverage = ($oldScore - $average) / ($project->evaluations_quantity - 1);
+        }
+
+        $this->createModel()
+            ->where([
+                'uuid'       => $projectUuid,
+                'event_uuid' => $eventUuid,
+            ])
+            ->update([
+                'average_score'        => $newAverage,
+                'evaluations_quantity' => $project->evaluations_quantity - 1,
             ]);
     }
 

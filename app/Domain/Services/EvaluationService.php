@@ -7,6 +7,7 @@ use App\Domain\Enum\ProjectCategoryEnum;
 use App\Domain\Repositories\EvaluationRepository;
 use App\Domain\Repositories\ProjectRepository;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
@@ -103,6 +104,29 @@ class EvaluationService
 
         $average = $scores->avg();
 
-        $this->projectRepository->updateAverage($average, $projectUuid, $eventUuid);
+        $this->projectRepository->increaseAverage($average, $projectUuid, $eventUuid);
+    }
+
+    public function changeEvaluationStatus(array $data)
+    {
+        $userCreated = $data['created_uuid'];
+        $projectUuid = $data['project_uuid'];
+
+        $oldStatus = $this->evaluationRepository->findEvaluationStatus($userCreated, $projectUuid);
+
+        if ($oldStatus === null) {
+            throw new NotFoundHttpException(__('exception.evaluation.project_not_found_or_not_evaluated_by_user'));
+        }
+
+        $active = $this->evaluationRepository->changeEvaluationStatus($userCreated, $projectUuid, $oldStatus);
+
+        $average = $this->evaluationRepository->getAverageByUser($userCreated, $projectUuid);
+
+        if ($active) {
+            $this->projectRepository->increaseAverage($average, $projectUuid, getRedisSession()['event']['event_uuid']);
+            return;
+        }
+
+        $this->projectRepository->decreaseAverage($average, $projectUuid, getRedisSession()['event']['event_uuid']);
     }
 }
