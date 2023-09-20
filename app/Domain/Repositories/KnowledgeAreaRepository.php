@@ -2,6 +2,7 @@
 
 namespace App\Domain\Repositories;
 
+use App\Domain\Enum\KnowledgeAreasEnum;
 use App\Models\KnowledgeArea;
 use Illuminate\Support\Facades\DB;
 
@@ -37,5 +38,38 @@ class KnowledgeAreaRepository extends RepositoryAbstract
 
         DB::table('user_knowledge_areas')
             ->insertOrIgnore($syncsToInsert);
+    }
+
+    public function getLastInserted(int|KnowledgeAreasEnum $knowledgeArea, string $eventUuid): int
+    {
+        if ($knowledgeArea instanceof KnowledgeAreasEnum) {
+            $knowledgeArea = $knowledgeArea->value;
+        }
+
+        return $this->createModel()
+            ->setTable('event_knowledge_areas')
+            ->select('last_inserted')
+            ->where([
+                'knowledge_area_id' => $knowledgeArea,
+                'event_uuid'        => $eventUuid,
+            ])
+            ->get()
+            ->first()
+            ->last_inserted;
+    }
+
+    public function incrementLastInserted(int|KnowledgeAreasEnum $knowledgeArea, string $eventUuid): int
+    {
+        if ($knowledgeArea instanceof KnowledgeAreasEnum) {
+            $knowledgeArea = $knowledgeArea->value;
+        }
+
+        return $this->createModel()
+            ->setTable('event_knowledge_areas')
+            ->where([
+                'knowledge_area_id' => $knowledgeArea,
+                'event_uuid'        => $eventUuid,
+            ])
+            ->increment('last_inserted', 1);
     }
 }

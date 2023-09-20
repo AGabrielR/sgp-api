@@ -32,7 +32,7 @@ class ProjectController extends Controller
     /**
      * Create
      *
-     * @bodyParam project_code string required Código do projeto. Example: MDIS-1
+     * @bodyParam project_code string Código do projeto. Example: MDIS-1
      * @bodyParam title string required Título do Projeto. Example: DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS
      * @bodyParam advisor_professor object required Informações do professor orientador
      * @bodyParam advisor_professor.name string required Nome do professor orientador. Example: Kauana Santos de Lima Cipriano

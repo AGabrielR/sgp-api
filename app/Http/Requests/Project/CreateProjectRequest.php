@@ -27,7 +27,7 @@ class CreateProjectRequest extends FormRequestAbstract
         ]);
 
         return [
-            'project_code'               => 'required|string|starts_with:' . $codePrefixesString,
+            'project_code'               => 'sometimes|string|starts_with:' . $codePrefixesString,
             'title'                      => 'required|string',
             'advisor_professor'          => 'required|array',
             'advisor_professor.name'     => 'required|string',

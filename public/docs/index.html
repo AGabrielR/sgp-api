@@ -1804,9 +1804,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        16
+        3
     ],
-    \"event_uuid\": \"bb26b671-01bc-3d37-815b-df50b2e37d1a\"
+    \"event_uuid\": \"9c688f94-8a84-3abf-9e74-34b7ac89abc7\"
 }"
 </code></pre></div>
 
@@ -1824,9 +1824,9 @@ const headers = {
 
 let body = {
     "area_ids": [
-        16
+        3
     ],
-    "event_uuid": "bb26b671-01bc-3d37-815b-df50b2e37d1a"
+    "event_uuid": "9c688f94-8a84-3abf-9e74-34b7ac89abc7"
 };
 
 fetch(url, {
@@ -1949,10 +1949,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
-               value="bb26b671-01bc-3d37-815b-df50b2e37d1a"
+               value="9c688f94-8a84-3abf-9e74-34b7ac89abc7"
                data-component="body">
     <br>
-<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>bb26b671-01bc-3d37-815b-df50b2e37d1a</code></p>
+<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>9c688f94-8a84-3abf-9e74-34b7ac89abc7</code></p>
         </div>
         </form>
 
@@ -1976,7 +1976,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        8
+        17
     ]
 }"
 </code></pre></div>
@@ -1995,7 +1995,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        8
+        17
     ]
 };
 
@@ -2129,13 +2129,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/knowledgeArea/syncUser/c5692a67-1eec-3891-a445-cf0959be5f99" \
+    "http://localhost/api/knowledgeArea/syncUser/25675464-3132-36e1-8861-b9052f0627c8" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        14
+        20
     ]
 }"
 </code></pre></div>
@@ -2143,7 +2143,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/knowledgeArea/syncUser/c5692a67-1eec-3891-a445-cf0959be5f99"
+    "http://localhost/api/knowledgeArea/syncUser/25675464-3132-36e1-8861-b9052f0627c8"
 );
 
 const headers = {
@@ -2154,7 +2154,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        14
+        20
     ]
 };
 
@@ -2265,10 +2265,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
-               value="c5692a67-1eec-3891-a445-cf0959be5f99"
+               value="25675464-3132-36e1-8861-b9052f0627c8"
                data-component="url">
     <br>
-<p>Example: <code>c5692a67-1eec-3891-a445-cf0959be5f99</code></p>
+<p>Example: <code>25675464-3132-36e1-8861-b9052f0627c8</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -2725,7 +2725,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
         <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>project_code</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
- &nbsp;
+<i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="project_code"                data-endpoint="POSTapi-project"
                value="MDIS-1"

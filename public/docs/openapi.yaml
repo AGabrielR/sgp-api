@@ -745,13 +745,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 16
+                    - 3
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: bb26b671-01bc-3d37-815b-df50b2e37d1a
+                  example: 9c688f94-8a84-3abf-9e74-34b7ac89abc7
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -797,7 +797,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 8
+                    - 17
                   items:
                     type: integer
               required:
@@ -845,7 +845,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 14
+                    - 20
                   items:
                     type: integer
               required:
@@ -855,7 +855,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: c5692a67-1eec-3891-a445-cf0959be5f99
+        example: 25675464-3132-36e1-8861-b9052f0627c8
         required: true
         schema:
           type: string
@@ -1132,7 +1132,6 @@ paths:
                   description: 'Id da categoria do projeto.'
                   example: 1
               required:
-                - project_code
                 - title
                 - advisor_professor
                 - institution

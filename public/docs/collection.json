@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel",
-        "_postman_id": "16ea21eb-59e3-4e3e-ad5b-820995ba1a60",
+        "_postman_id": "04eff66d-ae4b-431e-b728-8aabbb29286e",
         "description": "Documenta\u00e7\u00e3o da API de Avalia\u00e7\u00e3o de Projetos e Gerenciamento de Feiras de Ci\u00eancias",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -432,7 +432,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[16],\"event_uuid\":\"bb26b671-01bc-3d37-815b-df50b2e37d1a\"}"
+                            "raw": "{\"area_ids\":[3],\"event_uuid\":\"9c688f94-8a84-3abf-9e74-34b7ac89abc7\"}"
                         },
                         "description": "Apenas adiciona ao evento, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no evento, apenas ignora"
                     },
@@ -467,7 +467,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[8]}"
+                            "raw": "{\"area_ids\":[17]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio logado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -492,7 +492,7 @@
                                 {
                                     "id": "user_uuid",
                                     "key": "user_uuid",
-                                    "value": "c5692a67-1eec-3891-a445-cf0959be5f99",
+                                    "value": "25675464-3132-36e1-8861-b9052f0627c8",
                                     "description": ""
                                 }
                             ]
@@ -510,7 +510,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[14]}"
+                            "raw": "{\"area_ids\":[20]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio especificado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },

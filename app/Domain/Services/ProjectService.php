@@ -5,6 +5,7 @@ namespace App\Domain\Services;
 use App\Domain\Enum\KnowledgeAreasEnum;
 use App\Domain\Enum\RoleEnum;
 use App\Domain\Repositories\CriterionRepository;
+use App\Domain\Repositories\KnowledgeAreaRepository;
 use App\Domain\Repositories\ProjectRepository;
 use App\Domain\Repositories\UserRepository;
 use App\Models\Project;
@@ -20,14 +21,23 @@ use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 class ProjectService
 {
     public function __construct(
-        private ProjectRepository   $projectRepository,
-        private UserRepository      $userRepository,
-        private CriterionRepository $criterionRepository,
+        private ProjectRepository       $projectRepository,
+        private UserRepository          $userRepository,
+        private CriterionRepository     $criterionRepository,
+        private KnowledgeAreaRepository $knowledgeAreaRepository,
     ) {}
 
     public function create(array $attributes): Project
     {
         $attributes['event_uuid'] = $attributes['event_uuid'] ?? getRedisSession()['event']['event_uuid'];
+
+        $knowledgeArea = KnowledgeAreasEnum::tryFrom($attributes['knowledge_area_id']);
+
+        if (!array_key_exists('project_code', $attributes)) {
+            $lastInserted = $this->knowledgeAreaRepository->getLastInserted($attributes['knowledge_area_id'], $attributes['event_uuid']) + 1;
+            $attributes['project_code'] = $knowledgeArea->prefix() . '-'. $lastInserted;
+            $this->knowledgeAreaRepository->incrementLastInserted($attributes['knowledge_area_id'], $attributes['event_uuid']);
+        }
 
         if ($this->projectRepository->existsProjectByCodeAndEvent($attributes['project_code'], $attributes['event_uuid'])) {
             throw new UnprocessableEntityHttpException(__('exception.project.already_exists_code', [
@@ -77,8 +87,6 @@ class ProjectService
                 ],
             );
         }
-
-        $knowledgeArea = KnowledgeAreasEnum::tryFrom($attributes['knowledge_area_id']);
 
         $this->userRepository->removeKnowledgeArea(
             $advisorProfessorModel->uuid,
@@ -133,7 +141,7 @@ class ProjectService
 
         if ($userSession['role']['is_evaluator'] && !in_array($project->knowledgeArea->id, $knowledgeAreas)) {
             throw new UnauthorizedHttpException('', __('exception.project.cannot_evaluate_area', [
-                'knowledgeArea' => $project->knowledgeArea->description
+                'knowledgeArea' => $project->knowledgeArea->description,
             ]));
         }
 
@@ -142,8 +150,8 @@ class ProjectService
 
     public function list(?int $perPage = 15, ?int $page = 1): LengthAwarePaginator|Collection
     {
-        $userSession = getRedisSession();
-        $eventUuid   = $userSession['event']['event_uuid'];
+        $userSession    = getRedisSession();
+        $eventUuid      = $userSession['event']['event_uuid'];
         $knowledgeAreas = $userSession['knowledgeAreas'];
 
         $knowledgeAreas = array_map(function ($value) {
@@ -163,7 +171,7 @@ class ProjectService
             ->listForEvaluator(
                 $userSession['uuid'],
                 $knowledgeAreas,
-                $eventUuid
+                $eventUuid,
             );
     }
 
@@ -177,7 +185,7 @@ class ProjectService
             ->show(
                 $projectUuid,
                 $eventUuid,
-                $isAdmin
+                $isAdmin,
             )
             ->first();
 
