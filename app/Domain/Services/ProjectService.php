@@ -88,9 +88,10 @@ class ProjectService
             );
         }
 
-        $this->userRepository->removeKnowledgeArea(
+        $this->knowledgeAreaRepository->syncForUser(
+            [$knowledgeArea?->value],
             $advisorProfessorModel->uuid,
-            $knowledgeArea);
+        );
 
         $this->userRepository->setUserRoleOnEvent(
             $attributes['event_uuid'],
@@ -99,9 +100,10 @@ class ProjectService
         );
 
         if ($advisorProfessor != $coAdvisorProfessor) {
-            $this->userRepository->removeKnowledgeArea(
+            $this->knowledgeAreaRepository->syncForUser(
+                [$knowledgeArea?->value],
                 $coAdvisorProfessorModel->uuid,
-                $knowledgeArea);
+            );
 
 
             $this->userRepository->setUserRoleOnEvent(

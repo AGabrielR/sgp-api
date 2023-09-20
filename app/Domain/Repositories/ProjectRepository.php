@@ -108,6 +108,16 @@ class ProjectRepository extends RepositoryAbstract
                     ])
                     ->groupBy('project_uuid'),
             )
+            ->whereNotExists(
+                Project::query()
+                    ->select(DB::raw(1))
+                    ->where([
+                        'advisor_professor_uuid' => $userUuid
+                    ])
+                    ->orWhere([
+                        'co_advisor_professor_uuid' => $userUuid
+                    ]),
+            )
             ->groupBy('projects.uuid')
             ->orderBy('evaluations_quantity', 'ASC')
             ->limit(5)

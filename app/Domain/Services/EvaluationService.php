@@ -107,7 +107,7 @@ class EvaluationService
         $this->projectRepository->increaseAverage($average, $projectUuid, $eventUuid);
     }
 
-    public function changeEvaluationStatus(array $data)
+    public function changeEvaluationStatus(array $data): void
     {
         $userCreated = $data['created_uuid'];
         $projectUuid = $data['project_uuid'];
