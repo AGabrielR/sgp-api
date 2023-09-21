@@ -56,21 +56,23 @@ class EvaluationService
                 ]));
             }
 
+            $subCriteriaEvaluated[] = $subCriterionId;
+
             if (EvaluationSubCriterionEnum::from($subCriterionId)->required()) {
-                $subCriteriaEvaluated[] = $subCriterionId;
+                $subCriteriaRequired[] = $subCriterionId;
             }
         }
 
         $category = ProjectCategoryEnum::from($project->projectCategory->id);
 
-        if ($subCriteriaEvaluated != EvaluationSubCriterionEnum::getRequiredIdsByCategory($category)) {
-            $subCriteriaEvaluated = array_map(function ($value) {
+        if ($subCriteriaRequired != EvaluationSubCriterionEnum::getRequiredIdsByCategory($category)) {
+            $subCriteriaRequired = array_map(function ($value) {
                 return EvaluationSubCriterionEnum::from($value)->name();
-            }, $subCriteriaEvaluated);
+            }, $subCriteriaRequired);
 
             throw new UnprocessableEntityHttpException(__('exception.evaluation.required_sub_criterion', [
                 'category'               => $project->projectCategory->description,
-                'sub_criterion_required' => implode(', ', array_diff(EvaluationSubCriterionEnum::getRequiredNamesByCategory($category), $subCriteriaEvaluated)),
+                'sub_criterion_required' => implode(', ', array_diff(EvaluationSubCriterionEnum::getRequiredNamesByCategory($category), $subCriteriaRequired)),
             ]));
         }
 
