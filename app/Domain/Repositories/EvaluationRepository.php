@@ -21,24 +21,6 @@ class EvaluationRepository extends RepositoryAbstract
             ->exists();
     }
 
-    public function getEvaluationAverage(string $userUuid, string $projectUuid)
-    {
-        return $this->createModel()
-            ->select([
-                DB::raw('AVG(`score`) as average'),
-            ])
-            ->where([
-                'created_by'   => $userUuid,
-                'project_uuid' => $projectUuid,
-            ])
-            ->groupBy([
-                'project_uuid',
-                'created_by',
-            ])
-            ->first()
-            ->average;
-    }
-
     public function listEvaluations(string $userUuid)
     {
         return Criterion::select([
@@ -91,6 +73,7 @@ class EvaluationRepository extends RepositoryAbstract
                 'created_by',
                 'criterion_id'
             ])
+            ->whereRelation('subCriterion', 'required', true)
             ->where([
                 'created_by'   => $userUuid,
                 'project_uuid' => $projectUuid,

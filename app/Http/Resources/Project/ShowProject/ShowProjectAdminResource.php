@@ -36,7 +36,7 @@ class ShowProjectAdminResource extends ShowProjectResource
 
             if (!in_array($evaluation->userCreated->uuid, $userUuids)) {
                 $evaluationsFormatted[] = [
-                    'average'    => (float)$evaluationRepository->getEvaluationAverage($evaluation->userCreated->uuid, $this->uuid),
+                    'average'    => (float)$evaluationRepository->getAverageByUser($evaluation->userCreated->uuid, $this->uuid),
                     'uuid'       => $evaluation->userCreated->uuid,
                     'active'     => $evaluation->active,
                     'created_by' => $evaluation->userCreated->name,
@@ -45,8 +45,9 @@ class ShowProjectAdminResource extends ShowProjectResource
             }
         }
 
-        $resource['average'    ] = (float)$this->average_score;
-        $resource['evaluations'] = $evaluationsFormatted;
+        $resource['average']              = (float)$this->average_score;
+        $resource['evaluations_quantity'] = (int)$this->evaluations_quantity;
+        $resource['evaluations']          = $evaluationsFormatted;
 
         return $resource;
     }

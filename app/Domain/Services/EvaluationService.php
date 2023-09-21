@@ -56,7 +56,9 @@ class EvaluationService
                 ]));
             }
 
-            $subCriteriaEvaluated[] = $subCriterionId;
+            if (EvaluationSubCriterionEnum::from($subCriterionId)->required()) {
+                $subCriteriaEvaluated[] = $subCriterionId;
+            }
         }
 
         $category = ProjectCategoryEnum::from($project->projectCategory->id);
