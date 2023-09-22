@@ -20,7 +20,10 @@ class UserRepository extends RepositoryAbstract
                     'event_uuid' => $eventUuid,
                     'role_uuid'  => $role->uuid(),
                 ],
-            ], ['user_uuid', 'event_uuid'], ['role_uuid']);
+            ], [
+                'user_uuid',
+                'event_uuid',
+            ], ['role_uuid']);
     }
 
     public function removeKnowledgeArea(string $userUuid, KnowledgeAreasEnum $knowledgeArea): bool
@@ -29,5 +32,30 @@ class UserRepository extends RepositoryAbstract
             ->where('user_uuid', $userUuid)
             ->where('knowledge_area_id', $knowledgeArea->value)
             ->delete();
+    }
+
+    public function importEvaluator(array $attributes): User
+    {
+        return $this->createModel()
+            ->updateOrCreate(
+                [
+                    'email' => $attributes['email'],
+                ]
+                ,
+                [
+                    'name'     => $attributes['name'],
+                    'password' => $attributes['password'],
+                ]);
+    }
+
+    public function verifyUserHasRoleOnEvent(string $eventUuid, string $userUuid): bool
+    {
+        return DB::table('user_role_event')
+            ->where(
+                [
+                    'user_uuid'  => $userUuid,
+                    'event_uuid' => $eventUuid,
+                ],
+            )->exists();
     }
 }

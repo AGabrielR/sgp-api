@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Database\Seeders\Production\CriterionSeeder;
+use Database\Seeders\Production\EvaluatorsSeeder;
 use Database\Seeders\Production\EventSeeder;
 use Database\Seeders\Production\KnowledgeAreaSeeder;
 use Database\Seeders\Production\ModuleSeeder;
@@ -31,6 +32,7 @@ class ProductionSeeder extends Seeder
         CriterionSeeder::class,
         SubCriterionSeeder::class,
         ProjectSeeder::class,
+        EvaluatorsSeeder::class,
     ];
 
     public function run()

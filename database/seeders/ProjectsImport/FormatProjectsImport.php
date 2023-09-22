@@ -11,6 +11,8 @@ class FormatProjectsImport
 {
     public function format(): array
     {
+        /** @var $formatAdvisorsCoAdvisors */
+        $formatAdvisorsCoAdvisors = app(ImportAdvisors::class);
         $formatted = [];
         $data      = Reader::createFromPath(getcwd() . '/database/seeders/ProjectsImport/relatorio_cx_2023.csv');
         $data->setHeaderOffset(0);
@@ -28,30 +30,22 @@ class FormatProjectsImport
             $studentsName    = explode(';', $row['Alunos']);
 
             $advisorProfessorName      = $row['Orientador'];
-            $advisorProfessorFirstName = explode(' ', $advisorProfessorName)[0];
 
             if ($row['Coorientador'] == 'NULL' || is_null($row['Coorientador'])) {
                 $row['Coorientador'] = $row['Orientador'];
             }
 
             $coAdvisorProfessorName      = $row['Coorientador'];
-            $coAdvisorProfessorFirstName = explode(' ', $coAdvisorProfessorName)[0];
 
-            foreach ($studentsName as $key =>$str) {
-                $studentsName[$key] = trim($str);
-            }
+            array_map(function ($value) {
+                return trim($value);
+            }, $studentsName);
 
             $formatted[] = [
                 'title'                     => trim($row['Titulo']),
                 'institution'               => $row['Instituicao'],
-                'advisor_professor'         => [
-                    'name'  => $advisorProfessorName,
-                    'email' => sanitize($advisorProfessorFirstName) . '@teste.com',
-                ],
-                'co_advisor_professor'      => [
-                    'name'  => $coAdvisorProfessorName,
-                    'email' => sanitize($coAdvisorProfessorFirstName) . '@teste.com',
-                ],
+                'advisor_professor'         => $formatAdvisorsCoAdvisors->findImportByProfessorName($advisorProfessorName),
+                'co_advisor_professor'      => $formatAdvisorsCoAdvisors->findImportByProfessorName($coAdvisorProfessorName),
                 'students_name'             => $studentsName,
                 'event_uuid'                => $eventUuid,
                 'knowledge_area_id'         => $knowledgeArea->value,
