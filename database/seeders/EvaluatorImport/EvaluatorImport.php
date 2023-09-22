@@ -9,6 +9,10 @@ class EvaluatorImport
 {
     public function importFromFile(): array
     {
+        if (!file_exists(getcwd() . '/database/seeders/EvaluatorImport/avaliadores.csv')) {
+            return [];
+        }
+
         $data = Reader::createFromPath(getcwd() . '/database/seeders/EvaluatorImport/avaliadores.csv');
         $data->setHeaderOffset(0);
         $data->setDelimiter(',');
