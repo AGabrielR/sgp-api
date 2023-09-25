@@ -2,6 +2,9 @@
 
 namespace App\Domain\Repositories;
 
+use App\Domain\Enum\EvaluationSubCriterionEnum;
+use App\Domain\Enum\KnowledgeAreasEnum;
+use App\Domain\Enum\ProjectTeachingLevelEnum;
 use App\Models\Evaluation;
 use App\Models\Project;
 use Illuminate\Database\Eloquent\Builder;
@@ -10,6 +13,10 @@ use Illuminate\Support\Facades\DB;
 
 class ProjectRepository extends RepositoryAbstract
 {
+    public function __construct(
+        private EvaluationRepository $evaluationRepository,
+    ) {}
+
     protected $model = Project::class;
 
     public function existsProjectByCodeAndEvent(string $projectCode, string $eventUuid): ?bool
@@ -116,7 +123,7 @@ class ProjectRepository extends RepositoryAbstract
                             ->orWhere('co_advisor_professor_uuid', $userUuid);
                     })
                     ->where([
-                        'knowledge_area_id' => DB::raw('projects.knowledge_area_id')
+                        'knowledge_area_id' => DB::raw('projects.knowledge_area_id'),
                     ]),
             )
             ->groupBy('projects.uuid')
@@ -168,5 +175,132 @@ class ProjectRepository extends RepositoryAbstract
         }
 
         return $builder;
+    }
+
+    public function getBestProjectsByTeachingLevelAndKnowledgeArea(int|ProjectTeachingLevelEnum $teachingLevel, string $eventUuid, int|KnowledgeAreasEnum $knowledgeArea, int $quantity = 3): Collection
+    {
+        if ($teachingLevel instanceof ProjectTeachingLevelEnum) {
+            $teachingLevel = $teachingLevel->value;
+        }
+
+        return $this->getBestProjectsByTeachingLevel($teachingLevel, $eventUuid, $quantity)
+            ->where([
+                'knowledge_area_id' => $knowledgeArea
+            ])
+            ->limit($quantity)
+            ->get();
+    }
+
+    public function getBestProjectsByTeachingLevel(int|ProjectTeachingLevelEnum $teachingLevel, string $eventUuid, int $quantity = 3): Builder
+    {
+        if ($teachingLevel instanceof ProjectTeachingLevelEnum) {
+            $teachingLevel = $teachingLevel->value;
+        }
+
+        $builder = $this->bestProjectQuery()
+            ->where([
+                'event_uuid'                => $eventUuid,
+                'project_teaching_level_id' => $teachingLevel,
+            ])
+            ->orderByDesc(
+                'average_score',
+            );
+
+        $builder = $this->appendTiebreakerCriteria($builder);
+
+        return $builder;
+    }
+
+    public function getBestBySubCriterion(string $eventUuid, EvaluationSubCriterionEnum|int $subCriterion): Project
+    {
+        if ($subCriterion instanceof EvaluationSubCriterionEnum) {
+            $subCriterion = $subCriterion->value;
+        }
+
+        $builder = $this->createModel()
+            ->select([
+                'projects.project_code',
+                'projects.title',
+                'projects.institution',
+                'advisor_professor.name as advisor_professor_name',
+                'co_advisor_professor.name as co_advisor_professor_name',
+                'projects.students_name',
+                'knowledge_areas.description as knowledge_area_description',
+                'project_teaching_level.description as teaching_level_description',
+                'project_categories.description as project_category_description',
+                DB::raw('(SELECT AVG(`score`) FROM evaluations WHERE evaluations.project_uuid = `projects`.`uuid` AND `active` = 1 AND sub_criterion_id = ' . $subCriterion . ' GROUP BY project_uuid) as average_score'),
+                'projects.evaluations_quantity',
+            ])
+            ->join('users AS advisor_professor', 'projects.advisor_professor_uuid', 'advisor_professor.uuid')
+            ->join('users AS co_advisor_professor', 'projects.co_advisor_professor_uuid', 'co_advisor_professor.uuid')
+            ->join('knowledge_areas', 'projects.knowledge_area_id', 'knowledge_areas.id')
+            ->join('project_teaching_level', 'projects.project_teaching_level_id', 'project_teaching_level.id')
+            ->join('project_categories', 'projects.project_category_id', 'project_categories.id')
+            ->where([
+                'event_uuid' => $eventUuid,
+            ])
+            ->orderByDesc(function ($query) use ($subCriterion) {
+                $query->select([
+                    DB::raw('AVG(`score`)'),
+                ])
+                    ->from('evaluations')
+                    ->groupBy('project_uuid')
+                    ->where([
+                        'evaluations.project_uuid' => DB::raw('projects.uuid'),
+                        'active'                   => true,
+                        'sub_criterion_id'         => $subCriterion,
+                    ]);
+            });
+
+        $builder = $this->appendTiebreakerCriteria($builder);
+
+        return $builder
+            ->get()
+            ->first();
+    }
+
+    private function appendTiebreakerCriteria(Builder $builder): Builder
+    {
+        return $builder->orderByDesc(
+            $this->evaluationRepository
+                ->getBuilderAverageBySubCriterion(
+                    EvaluationSubCriterionEnum::EXPANDED_SUMMARY,
+                ),
+        )
+            ->orderByDesc(
+                $this->evaluationRepository
+                    ->getBuilderAverageBySubCriterion(
+                        EvaluationSubCriterionEnum::BANNER,
+                    ),
+            )
+            ->orderByDesc(
+                $this->evaluationRepository
+                    ->getBuilderAverageBySubCriterion(
+                        EvaluationSubCriterionEnum::WORK_REPORT,
+                    ),
+            );
+    }
+
+    private function bestProjectQuery(): Builder
+    {
+        return $this->createModel()
+            ->select([
+                'projects.project_code',
+                'projects.title',
+                'projects.institution',
+                'advisor_professor.name as advisor_professor_name',
+                'co_advisor_professor.name as co_advisor_professor_name',
+                'projects.students_name',
+                'knowledge_areas.description as knowledge_area_description',
+                'project_teaching_level.description as teaching_level_description',
+                'project_categories.description as project_category_description',
+                'projects.average_score',
+                'projects.evaluations_quantity',
+            ])
+            ->join('users AS advisor_professor', 'projects.advisor_professor_uuid', 'advisor_professor.uuid')
+            ->join('users AS co_advisor_professor', 'projects.co_advisor_professor_uuid', 'co_advisor_professor.uuid')
+            ->join('knowledge_areas', 'projects.knowledge_area_id', 'knowledge_areas.id')
+            ->join('project_teaching_level', 'projects.project_teaching_level_id', 'project_teaching_level.id')
+            ->join('project_categories', 'projects.project_category_id', 'project_categories.id');
     }
 }

@@ -29,5 +29,6 @@ return [
             'created'        => 'Avaliação salva no sistema!',
             'status_changed' => 'Status da avaliação alterado!',
         ],
+        'exported'       => 'Classificação de projetos exportada!',
     ],
 ];

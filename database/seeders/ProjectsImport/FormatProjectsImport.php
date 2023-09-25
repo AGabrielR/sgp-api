@@ -14,7 +14,19 @@ class FormatProjectsImport
         /** @var $formatAdvisorsCoAdvisors */
         $formatAdvisorsCoAdvisors = app(ImportAdvisors::class);
         $formatted = [];
-        $data      = Reader::createFromPath(getcwd() . '/database/seeders/ProjectsImport/relatorio_cx_2023.csv');
+
+        $filePath = getcwd() . '/database/seeders/ProjectsImport/relatorio_cx_2023.csv';
+
+        if (!file_exists($filePath)) {
+            return $formatted;
+        }
+
+        $data      = Reader::createFromPath($filePath);
+
+        if (!$data->count()) {
+            
+        }
+
         $data->setHeaderOffset(0);
         $data->setDelimiter(',');
 

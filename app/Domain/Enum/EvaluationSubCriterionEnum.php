@@ -20,23 +20,24 @@ enum EvaluationSubCriterionEnum: int
     case INITIAL_NECESSITY_RESPONSE                    = 10;
     case TECHNICAL_VIABILITY_COST_BENEFIT              = 11;
     case INNOVATION_LEVEL_SCIENTIFIC_TECHNICIAN_IMPACT = 12;
-    case BANNER                                        = 13;
-    case WORK_REPORT                                   = 14;
-    case LOGBOOK                                       = 15;
-    case AMBIENTAL_IMPACT                              = 16;
-    case TECHNOLOGICAL_INNOVATION                      = 17;
-    case THEME_DELIMITATION                            = 18;
-    case HYPOTHESIS_PROBLEM_OBJECTIVE_RELATION         = 19;
-    case FORMULATION_CLARITY                           = 20;
-    case ORIGINALITY_PROBLEM_HYPOTHESIS                = 21;
-    case SOCIAL_RELEVANCY_PROBLEM_HYPOTHESIS           = 22;
-    case METHODOLOGY                                   = 23;
-    case COLLECTION_INSTRUMENTS_SELECTION              = 24;
-    case SAMPLE_SELECTION                              = 25;
-    case DATA_ANALYSIS_INTERPRETATION                  = 26;
-    case PROBLEM_RELATION_OBJECTIVES                   = 27;
-    case RESULTS_PERTINENCE                            = 28;
-    case HYPOTHESIS_ANALYSIS                           = 29;
+    case EXPANDED_SUMMARY                              = 13;
+    case BANNER                                        = 14;
+    case WORK_REPORT                                   = 15;
+    case LOGBOOK                                       = 16;
+    case AMBIENTAL_IMPACT                              = 17;
+    case TECHNOLOGICAL_INNOVATION                      = 18;
+    case THEME_DELIMITATION                            = 19;
+    case HYPOTHESIS_PROBLEM_OBJECTIVE_RELATION         = 20;
+    case FORMULATION_CLARITY                           = 21;
+    case ORIGINALITY_PROBLEM_HYPOTHESIS                = 22;
+    case SOCIAL_RELEVANCY_PROBLEM_HYPOTHESIS           = 23;
+    case METHODOLOGY                                   = 24;
+    case COLLECTION_INSTRUMENTS_SELECTION              = 25;
+    case SAMPLE_SELECTION                              = 26;
+    case DATA_ANALYSIS_INTERPRETATION                  = 27;
+    case PROBLEM_RELATION_OBJECTIVES                   = 28;
+    case RESULTS_PERTINENCE                            = 29;
+    case HYPOTHESIS_ANALYSIS                           = 30;
 
     public function name(): string
     {
@@ -55,6 +56,7 @@ enum EvaluationSubCriterionEnum: int
             self::INITIAL_NECESSITY_RESPONSE                    => 'Resposta à Necessidade Inicial',
             self::TECHNICAL_VIABILITY_COST_BENEFIT              => 'Viabilidade Técnica do Projeto/Custo-Benefício',
             self::INNOVATION_LEVEL_SCIENTIFIC_TECHNICIAN_IMPACT => 'Nível de Inovação/Impacto Técnico-Científico',
+            self::EXPANDED_SUMMARY                              => 'Resumo Expandido',
             self::BANNER                                        => 'Banner',
             self::WORK_REPORT                                   => 'Relatório do trabalho',
             self::LOGBOOK                                       => 'Caderno de campo (diário de bordo)',
@@ -101,6 +103,7 @@ enum EvaluationSubCriterionEnum: int
             self::PROBLEM_RELATION_OBJECTIVES,
             self::RESULTS_PERTINENCE,
             self::HYPOTHESIS_ANALYSIS                           => EvaluationCriterionEnum::FINAL_CONSIDERATIONS,
+            self::EXPANDED_SUMMARY,
             self::BANNER,
             self::WORK_REPORT,
             self::LOGBOOK,
@@ -121,7 +124,7 @@ enum EvaluationSubCriterionEnum: int
     public static function getRequiredIdsByCategory(ProjectCategoryEnum $category): ?array
     {
         return match ($category) {
-            ProjectCategoryEnum::TECHNOLOGICAL_RESEARCH    =>
+            ProjectCategoryEnum::TECHNOLOGICAL_RESEARCH =>
             [
                 self::PROBLEM_DEFINITION->value,
                 self::SOLUTION_ALTERNATIVES_THEORY_CONCEPT->value,
@@ -135,11 +138,12 @@ enum EvaluationSubCriterionEnum: int
                 self::INITIAL_NECESSITY_RESPONSE->value,
                 self::TECHNICAL_VIABILITY_COST_BENEFIT->value,
                 self::INNOVATION_LEVEL_SCIENTIFIC_TECHNICIAN_IMPACT->value,
+                self::EXPANDED_SUMMARY->value,
                 self::BANNER->value,
                 self::WORK_REPORT->value,
                 self::LOGBOOK->value,
             ],
-            ProjectCategoryEnum::SCIENTIFIC_RESEARCH => [
+            ProjectCategoryEnum::SCIENTIFIC_RESEARCH    => [
                 self::THEME_DELIMITATION->value,
                 self::HYPOTHESIS_PROBLEM_OBJECTIVE_RELATION->value,
                 self::FORMULATION_CLARITY->value,
@@ -152,6 +156,7 @@ enum EvaluationSubCriterionEnum: int
                 self::PROBLEM_RELATION_OBJECTIVES->value,
                 self::RESULTS_PERTINENCE->value,
                 self::HYPOTHESIS_ANALYSIS->value,
+                self::EXPANDED_SUMMARY->value,
                 self::BANNER->value,
                 self::WORK_REPORT->value,
                 self::LOGBOOK->value,
@@ -162,7 +167,7 @@ enum EvaluationSubCriterionEnum: int
     public static function getRequiredNamesByCategory(ProjectCategoryEnum $category): ?array
     {
         return match ($category) {
-            ProjectCategoryEnum::TECHNOLOGICAL_RESEARCH    =>
+            ProjectCategoryEnum::TECHNOLOGICAL_RESEARCH =>
             [
                 self::PROBLEM_DEFINITION->name(),
                 self::SOLUTION_ALTERNATIVES_THEORY_CONCEPT->name(),
@@ -176,11 +181,12 @@ enum EvaluationSubCriterionEnum: int
                 self::INITIAL_NECESSITY_RESPONSE->name(),
                 self::TECHNICAL_VIABILITY_COST_BENEFIT->name(),
                 self::INNOVATION_LEVEL_SCIENTIFIC_TECHNICIAN_IMPACT->name(),
+                self::EXPANDED_SUMMARY->name(),
                 self::BANNER->name(),
                 self::WORK_REPORT->name(),
                 self::LOGBOOK->name(),
             ],
-            ProjectCategoryEnum::SCIENTIFIC_RESEARCH => [
+            ProjectCategoryEnum::SCIENTIFIC_RESEARCH    => [
                 self::THEME_DELIMITATION->name(),
                 self::HYPOTHESIS_PROBLEM_OBJECTIVE_RELATION->name(),
                 self::FORMULATION_CLARITY->name(),
@@ -193,6 +199,7 @@ enum EvaluationSubCriterionEnum: int
                 self::PROBLEM_RELATION_OBJECTIVES->name(),
                 self::RESULTS_PERTINENCE->name(),
                 self::HYPOTHESIS_ANALYSIS->name(),
+                self::EXPANDED_SUMMARY->name(),
                 self::BANNER->name(),
                 self::WORK_REPORT->name(),
                 self::LOGBOOK->name(),

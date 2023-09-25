@@ -2,8 +2,10 @@
 
 namespace App\Domain\Repositories;
 
+use App\Domain\Enum\EvaluationSubCriterionEnum;
 use App\Models\Criterion;
 use App\Models\Evaluation;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
 class EvaluationRepository extends RepositoryAbstract
@@ -56,7 +58,7 @@ class EvaluationRepository extends RepositoryAbstract
                 'project_uuid' => $projectUuid,
             ])
             ->update([
-                'active' => !$oldStatus
+                'active' => !$oldStatus,
             ]);
 
         return $this->findEvaluationStatus($userUuid, $projectUuid);
@@ -71,7 +73,7 @@ class EvaluationRepository extends RepositoryAbstract
             ->groupBy([
                 'project_uuid',
                 'created_by',
-                'criterion_id'
+                'criterion_id',
             ])
             ->whereRelation('subCriterion', 'required', true)
             ->where([
@@ -80,5 +82,31 @@ class EvaluationRepository extends RepositoryAbstract
             ])
             ->pluck('average')
             ->avg();
+    }
+
+    public function getBuilderAverageBySubCriterion(int|EvaluationSubCriterionEnum $subCriterionId, string $projectUuid = ''): Builder
+    {
+        if ($subCriterionId instanceof EvaluationSubCriterionEnum) {
+            $subCriterionId = $subCriterionId->value;
+        }
+
+        if (!$projectUuid) {
+            $projectUuid = DB::raw('projects.uuid');
+        }
+
+        return $this->createModel()
+            ->select([
+                DB::raw('AVG(`score`) as average'),
+            ])
+            ->groupBy([
+                'project_uuid',
+                'sub_criterion_id',
+            ])
+            ->whereRelation('subCriterion', 'id', $subCriterionId)
+            ->where([
+                'project_uuid' => $projectUuid,
+                'active'       => true,
+            ])
+            ->limit(1);
     }
 }

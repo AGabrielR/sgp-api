@@ -14,6 +14,11 @@ class EvaluatorImport
         }
 
         $data = Reader::createFromPath(getcwd() . '/database/seeders/EvaluatorImport/avaliadores.csv');
+
+        if (!$data->count()) {
+            return [];
+        }
+
         $data->setHeaderOffset(0);
         $data->setDelimiter(',');
 

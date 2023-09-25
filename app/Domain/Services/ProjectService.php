@@ -2,9 +2,13 @@
 
 namespace App\Domain\Services;
 
+use App\Domain\Enum\EvaluationSubCriterionEnum;
 use App\Domain\Enum\KnowledgeAreasEnum;
+use App\Domain\Enum\ProjectCategoryEnum;
+use App\Domain\Enum\ProjectTeachingLevelEnum;
 use App\Domain\Enum\RoleEnum;
 use App\Domain\Repositories\CriterionRepository;
+use App\Domain\Repositories\EventRepository;
 use App\Domain\Repositories\KnowledgeAreaRepository;
 use App\Domain\Repositories\ProjectRepository;
 use App\Domain\Repositories\UserRepository;
@@ -22,6 +26,7 @@ class ProjectService
 {
     public function __construct(
         private ProjectRepository       $projectRepository,
+        private EventRepository         $eventRepository,
         private UserRepository          $userRepository,
         private CriterionRepository     $criterionRepository,
         private KnowledgeAreaRepository $knowledgeAreaRepository,
@@ -34,8 +39,8 @@ class ProjectService
         $knowledgeArea = KnowledgeAreasEnum::tryFrom($attributes['knowledge_area_id']);
 
         if (!array_key_exists('project_code', $attributes)) {
-            $lastInserted = $this->knowledgeAreaRepository->getLastInserted($attributes['knowledge_area_id'], $attributes['event_uuid']) + 1;
-            $attributes['project_code'] = $knowledgeArea->prefix() . '-'. $lastInserted;
+            $lastInserted               = $this->knowledgeAreaRepository->getLastInserted($attributes['knowledge_area_id'], $attributes['event_uuid']) + 1;
+            $attributes['project_code'] = $knowledgeArea->prefix() . '-' . $lastInserted;
             $this->knowledgeAreaRepository->incrementLastInserted($attributes['knowledge_area_id'], $attributes['event_uuid']);
         }
 
@@ -131,6 +136,12 @@ class ProjectService
     {
         $userSession = getRedisSession();
         $eventUuid   = $userSession['event']['event_uuid'];
+        $event       = $this->eventRepository->findOneBy('uuid', $eventUuid);
+
+        if (Carbon::createFromFormat('Y-m-d H:i:s', $event->final_date)->diff(Carbon::now())->s > 0) {
+            throw new UnauthorizedHttpException('', __('exception.event.finished'));
+        }
+
         $project     = $this->projectRepository->findProjectByCodeUuidAndEvent($code, $projectUuid, $eventUuid);
 
         if (!$project) {
@@ -198,5 +209,99 @@ class ProjectService
         return $project;
     }
 
+    public function listBest()
+    {
+        $projects = [];
 
+        foreach (array_reverse(ProjectTeachingLevelEnum::cases()) as $teachingLevel) {
+            $projects[] = [
+                'title' => 'Premiações do ' . $teachingLevel->name(),
+            ];
+            foreach (KnowledgeAreasEnum::cases() as $knowledgeArea) {
+                $projects[] = [
+                    'title' => 'Área de conhecimento ' . $knowledgeArea->name(),
+                ];
+
+                $projects = array_merge($projects, $this->projectRepository
+                    ->getBestProjectsByTeachingLevelAndKnowledgeArea(
+                        $teachingLevel,
+                        '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',
+                        $knowledgeArea)
+                    ->toArray());
+
+                $projects[] = [];
+            }
+        }
+
+        $projects[] = [
+            'title' => 'Melhor Banner:',
+        ];
+
+        $projects[] = $this->projectRepository
+            ->getBestBySubCriterion(
+                '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',
+                EvaluationSubCriterionEnum::BANNER,
+            )
+            ->toArray();
+
+        $projects[] = [];
+
+        $projects[] = [
+            'title' => 'Melhor Relatório de Trabalho:',
+        ];
+
+        $projects[] = $this->projectRepository
+            ->getBestBySubCriterion(
+                '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',
+                EvaluationSubCriterionEnum::WORK_REPORT,
+            )
+            ->toArray();
+
+        $projects[] = [];
+
+        $projects[] = [
+            'title' => 'Melhor projeto nível médio/técnico:',
+        ];
+
+        $projects[] = $this->projectRepository
+            ->getBestProjectsByTeachingLevel(
+                ProjectTeachingLevelEnum::HIGH_SCHOOL,
+                '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',
+            )
+            ->get()
+            ->first()
+            ->toArray();
+
+        $projects[] = [];
+
+        $projects[] = [
+            'title' => 'Melhor projeto de nível fundamental:',
+        ];
+
+        $projects[] = $this->projectRepository
+            ->getBestProjectsByTeachingLevel(
+                ProjectTeachingLevelEnum::ELEMENTARY_SCHOOL,
+                '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',
+            )
+            ->get()
+            ->first()
+            ->toArray();
+
+        $projects[] = [];
+
+        $projects[] = [
+            'title' => 'Projeto de maior Impacto Socioambiental:',
+        ];
+
+        $projects[] = $this->projectRepository
+            ->getBestBySubCriterion(
+                '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',
+                EvaluationSubCriterionEnum::AMBIENTAL_IMPACT,
+            )
+            ->toArray();
+
+        $projects[] = [];
+
+        return $projects;
+    }
 }

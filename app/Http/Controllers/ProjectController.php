@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Export\BestProjectsExport;
 use App\Domain\Services\ProjectService;
 use App\Http\Requests\Project\CreateProjectRequest;
 use App\Http\Requests\Project\ShowProjectRequest;
@@ -330,5 +331,16 @@ class ProjectController extends Controller
             return $this->buildErrorResponse($exception->getMessage());
         }
 
+    }
+
+    public function export(): JsonResponse
+    {
+        try {
+            $projectsExport = app(BestProjectsExport::class);
+            $data = $projectsExport->exportCsv();
+            return $this->buildSuccessResponse(__('message.project.exported'), $data);
+        } catch (\Exception $exception) {
+            return $this->buildErrorResponse($exception->getMessage());
+        }
     }
 }

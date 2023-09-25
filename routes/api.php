@@ -49,4 +49,8 @@ Route::middleware('auth:api')->group(function () {
         Route::post('/', [EvaluationController::class, 'create'])->name('evaluation.create')->middleware('permission:evaluations.create');
         Route::put('/changeStatus', [EvaluationController::class, 'changeStatus'])->name('evaluation.change-status')->middleware('permission:evaluations.inactivate');
     });
+
+    Route::prefix('/report')->group(function () {
+        Route::get('/export', [ProjectController::class, 'export'])->name('report.export')->middleware('permission:reports.access');
+    });
 });
