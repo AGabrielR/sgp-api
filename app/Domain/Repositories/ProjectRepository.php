@@ -128,6 +128,8 @@ class ProjectRepository extends RepositoryAbstract
             )
             ->groupBy('projects.uuid')
             ->orderBy('evaluations_quantity', 'ASC')
+            ->orderBy(DB::raw('length(project_code)'), 'ASC')
+            ->orderBy('project_code', 'ASC')
             ->limit(5)
             ->get();
     }
@@ -145,7 +147,9 @@ class ProjectRepository extends RepositoryAbstract
             ->join('project_teaching_level', 'projects.project_teaching_level_id', 'project_teaching_level.id')
             ->join('knowledge_areas', 'projects.knowledge_area_id', 'knowledge_areas.id')
             ->whereRelation('event', 'uuid', $eventUuid)
-            ->orderBy('evaluations_quantity', 'DESC');
+            ->orderBy('evaluations_quantity', 'DESC')
+            ->orderBy(DB::raw('length(project_code)'), 'ASC')
+            ->orderBy('project_code', 'ASC');
     }
 
     public function show(string $projectUuid, string $eventUuid, bool $isAdmin = false): Builder
@@ -185,7 +189,7 @@ class ProjectRepository extends RepositoryAbstract
 
         return $this->getBestProjectsByTeachingLevel($teachingLevel, $eventUuid, $quantity)
             ->where([
-                'knowledge_area_id' => $knowledgeArea
+                'knowledge_area_id' => $knowledgeArea,
             ])
             ->limit($quantity)
             ->get();
