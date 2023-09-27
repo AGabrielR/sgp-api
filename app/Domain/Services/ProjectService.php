@@ -138,7 +138,7 @@ class ProjectService
         $eventUuid   = $userSession['event']['event_uuid'];
         $event       = $this->eventRepository->findOneBy('uuid', $eventUuid);
 
-        if (Carbon::createFromFormat('Y-m-d H:i:s', $event->final_date)->diff(Carbon::now())->s > 0) {
+        if (Carbon::createFromFormat('Y-m-d H:i:s', $event->final_date)->isPast()) {
             throw new UnauthorizedHttpException('', __('exception.event.finished'));
         }
 
@@ -184,6 +184,14 @@ class ProjectService
             ->listForEvaluator(
                 $userSession['uuid'],
                 $knowledgeAreas,
+                $eventUuid,
+            );
+    }
+
+    public function listForAdmin($eventUuid)
+    {
+        return $this->projectRepository
+            ->listForAdmins(
                 $eventUuid,
             );
     }
