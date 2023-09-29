@@ -19,9 +19,10 @@ return [
         'finished'  => 'Evento já finalizado!',
     ],
     'project'    => [
-        'already_exists_code'  => 'Neste evento já existe um projeto com o código :code',
-        'not_found'            => 'Projeto não encontrado!',
-        'cannot_evaluate_area' => 'Você não possui permissão para avaliar projetos nessa área :knowledgeArea!',
+        'already_exists_code'     => 'Neste evento já existe um projeto com o código :code',
+        'not_found'               => 'Projeto não encontrado!',
+        'cannot_evaluate_area'    => 'Você não possui permissão para avaliar projetos nessa área :knowledgeArea!',
+        'validation_code_invalid' => 'O código de validação informado é inválido!',
     ],
     'evaluation' => [
         'duplicated_sub_criterion'                   => 'Você está tentando avaliar o sub critério :sub_criterion mais de uma vez!',

@@ -45,6 +45,8 @@ class UserRepository extends RepositoryAbstract
                 [
                     'name'     => $attributes['name'],
                     'password' => $attributes['password'],
+                    'contact'  => $attributes['contact'],
+                    'document' => $attributes['document'],
                 ]);
     }
 

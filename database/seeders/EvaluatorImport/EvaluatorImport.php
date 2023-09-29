@@ -9,11 +9,13 @@ class EvaluatorImport
 {
     public function importFromFile(): array
     {
-        if (!file_exists(getcwd() . '/database/seeders/EvaluatorImport/avaliadores.csv')) {
+        $filePath = getcwd() . '/database/seeders/EvaluatorImport/cadastro-avaliador.csv';
+
+        if (!file_exists($filePath)) {
             return [];
         }
 
-        $data = Reader::createFromPath(getcwd() . '/database/seeders/EvaluatorImport/avaliadores.csv');
+        $data = Reader::createFromPath($filePath);
 
         if (!$data->count()) {
             return [];
@@ -22,12 +24,12 @@ class EvaluatorImport
         $data->setHeaderOffset(0);
         $data->setDelimiter(',');
 
-        $eventUuid = '6e54a1a8-99ec-45a1-9c9e-61c01f89117b';
+        $eventUuid = getRedisSession()['event']['event_uuid'];
 
         $formattedToInsert = [];
 
         foreach ($data as $row) {
-            $knowledgeAreasArray = explode(', ', $row['Quais destas áreas de conhecimento você estaria apto a avaliar?']);
+            $knowledgeAreasArray = explode(', ', $row['areas']);
 
             $knowledgeAreas = array_map(function ($value) {
                 return KnowledgeAreasEnum::findByName($value)?->value;
@@ -35,10 +37,12 @@ class EvaluatorImport
 
             $formattedToInsert[] = [
                 'event_uuid'     => $eventUuid,
-                'name'           => $row['Nome completo'],
-                'email'          => $row['Endereço de e-mail'],
-                'password'       => $row['Digite por favor os quatro primeiros dígitos do seu CPF. (sem pontuação. Exemplo: 9999)'],
+                'name'           => mb_strtoupper($row['nome']),
+                'email'          => $row['email'],
+                'password'       => substr(unmask($row['cpf']), 0, 4),
                 'knowledgeAreas' => $knowledgeAreas,
+                'contact'        => unmask($row['telefone']),
+                'document'       => unmask($row['cpf']),
             ];
         }
 

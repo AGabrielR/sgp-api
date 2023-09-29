@@ -7,6 +7,7 @@ use App\Domain\Enum\ProjectCategoryEnum;
 use App\Domain\Repositories\EvaluationRepository;
 use App\Domain\Repositories\ProjectRepository;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
@@ -30,6 +31,15 @@ class EvaluationService
 
         if (!$project) {
             throw new NotFoundHttpException(__('exception.project.not_found'));
+        }
+
+        if (config('app.env', 'production') == 'production') {
+            $validationCode = $data['validationCode'];
+
+            $validationCodeVerify = generateValidationCode($project->project_code);
+            if ($validationCode != $validationCodeVerify) {
+                throw new UnauthorizedHttpException('', __('exception.project.validation_code_invalid'));
+            }
         }
 
         $knowledgeAreas = Arr::map($userSession['knowledgeAreas'], function ($value) {
@@ -132,5 +142,16 @@ class EvaluationService
         }
 
         $this->projectRepository->decreaseAverage($average, $projectUuid, getRedisSession()['event']['event_uuid']);
+    }
+
+    public function exportEvaluators(string $eventUuid = ''): array
+    {
+        if (!$eventUuid) {
+            $eventUuid = getRedisSession()['event']['event_uuid'];
+        }
+
+        return $this->evaluationRepository
+            ->listEvaluatorsToExport($eventUuid)
+            ->toArray();
     }
 }

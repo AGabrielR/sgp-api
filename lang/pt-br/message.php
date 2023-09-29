@@ -31,4 +31,7 @@ return [
         ],
         'exported'       => 'Classificação de projetos exportada!',
     ],
+    'evaluator'      => [
+        'exported' => 'Avaliadores exportados!',
+    ],
 ];

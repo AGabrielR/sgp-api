@@ -20,6 +20,7 @@ class Project extends BaseModelWithUuid
         'advisor_professor_uuid',
         'co_advisor_professor_uuid',
         'students_name',
+        'location',
         'event_uuid',
         'knowledge_area_id',
         'project_teaching_level_id',

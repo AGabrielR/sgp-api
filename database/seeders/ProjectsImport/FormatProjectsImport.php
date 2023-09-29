@@ -24,7 +24,7 @@ class FormatProjectsImport
         $data      = Reader::createFromPath($filePath);
 
         if (!$data->count()) {
-            
+            return $formatted;
         }
 
         $data->setHeaderOffset(0);
@@ -38,7 +38,7 @@ class FormatProjectsImport
             $knowledgeArea   = KnowledgeAreasEnum::findByPrefix($row['Sigla']);
             $projectCategory = ProjectCategoryEnum::findByType(sanitize($row['TrabalhoTipo']));
             $teachingLevel   = ProjectTeachingLevelEnum::findBySanitizedName(sanitize($row['Serie']));
-            $eventUuid       = '6e54a1a8-99ec-45a1-9c9e-61c01f89117b';
+            $eventUuid       = getRedisSession()['event']['event_uuid'];
             $studentsName    = explode(';', $row['Alunos']);
 
             $advisorProfessorName      = $row['Orientador'];
@@ -50,12 +50,12 @@ class FormatProjectsImport
             $coAdvisorProfessorName      = $row['Coorientador'];
 
             array_map(function ($value) {
-                return trim($value);
+                return mb_strtoupper(trim($value));
             }, $studentsName);
 
             $formatted[] = [
-                'title'                     => trim($row['Titulo']),
-                'institution'               => $row['Instituicao'],
+                'title'                     => trim(mb_strtoupper($row['Titulo'])),
+                'institution'               => mb_strtoupper($row['Instituicao']),
                 'advisor_professor'         => $formatAdvisorsCoAdvisors->findImportByProfessorName($advisorProfessorName),
                 'co_advisor_professor'      => $formatAdvisorsCoAdvisors->findImportByProfessorName($coAdvisorProfessorName),
                 'students_name'             => $studentsName,
@@ -63,6 +63,7 @@ class FormatProjectsImport
                 'knowledge_area_id'         => $knowledgeArea->value,
                 'project_category_id'       => $projectCategory->value,
                 'project_teaching_level_id' => $teachingLevel->value,
+                'location'                  => $row['Local'],
             ];
         }
 

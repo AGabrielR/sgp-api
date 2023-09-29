@@ -4,7 +4,6 @@ namespace App\Domain\Services;
 
 use App\Domain\Enum\EvaluationSubCriterionEnum;
 use App\Domain\Enum\KnowledgeAreasEnum;
-use App\Domain\Enum\ProjectCategoryEnum;
 use App\Domain\Enum\ProjectTeachingLevelEnum;
 use App\Domain\Enum\RoleEnum;
 use App\Domain\Repositories\CriterionRepository;
@@ -122,6 +121,7 @@ class ProjectService
             'project_code'              => $attributes['project_code'],
             'title'                     => mb_strtoupper($attributes['title'], 'UTF-8'),
             'institution'               => $attributes['institution'],
+            'location'                  => $attributes['location'] ?? '',
             'advisor_professor_uuid'    => $advisorProfessorModel->uuid,
             'co_advisor_professor_uuid' => $coAdvisorProfessorModel->uuid,
             'students_name'             => $attributes['students_name'],
@@ -219,6 +219,8 @@ class ProjectService
 
     public function listBest()
     {
+        $eventUuid = getRedisSession()['event']['event_uuid'];
+
         $projects = [];
 
         foreach (array_reverse(ProjectTeachingLevelEnum::cases()) as $teachingLevel) {
@@ -233,7 +235,7 @@ class ProjectService
                 $projects = array_merge($projects, $this->projectRepository
                     ->getBestProjectsByTeachingLevelAndKnowledgeArea(
                         $teachingLevel,
-                        '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',
+                        $eventUuid,
                         $knowledgeArea)
                     ->toArray());
 
@@ -245,12 +247,21 @@ class ProjectService
             'title' => 'Melhor Banner:',
         ];
 
-        $projects[] = $this->projectRepository
-            ->getBestBySubCriterion(
-                '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',
-                EvaluationSubCriterionEnum::BANNER,
-            )
-            ->toArray();
+        foreach (array_reverse(ProjectTeachingLevelEnum::cases()) as $teachingLevel) {
+            $projects[] = [
+                'title' => $teachingLevel->name(),
+            ];
+
+            $projects[] = $this->projectRepository
+                ->getBestBySubCriterion(
+                    $eventUuid,
+                    $teachingLevel,
+                    EvaluationSubCriterionEnum::BANNER,
+                )
+                ->toArray();
+
+            $projects[] = [];
+        }
 
         $projects[] = [];
 
@@ -258,13 +269,21 @@ class ProjectService
             'title' => 'Melhor Relatório de Trabalho:',
         ];
 
-        $projects[] = $this->projectRepository
-            ->getBestBySubCriterion(
-                '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',
-                EvaluationSubCriterionEnum::WORK_REPORT,
-            )
-            ->toArray();
+        foreach (array_reverse(ProjectTeachingLevelEnum::cases()) as $teachingLevel) {
+            $projects[] = [
+                'title' => $teachingLevel->name(),
+            ];
 
+            $projects[] = $this->projectRepository
+                ->getBestBySubCriterion(
+                    $eventUuid,
+                    $teachingLevel,
+                    EvaluationSubCriterionEnum::WORK_REPORT,
+                )
+                ->toArray();
+
+            $projects[] = [];
+        }
         $projects[] = [];
 
         $projects[] = [
@@ -274,7 +293,7 @@ class ProjectService
         $projects[] = $this->projectRepository
             ->getBestProjectsByTeachingLevel(
                 ProjectTeachingLevelEnum::HIGH_SCHOOL,
-                '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',
+                $eventUuid,
             )
             ->get()
             ->first()
@@ -289,7 +308,7 @@ class ProjectService
         $projects[] = $this->projectRepository
             ->getBestProjectsByTeachingLevel(
                 ProjectTeachingLevelEnum::ELEMENTARY_SCHOOL,
-                '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',
+                $eventUuid,
             )
             ->get()
             ->first()
@@ -301,14 +320,43 @@ class ProjectService
             'title' => 'Projeto de maior Impacto Socioambiental:',
         ];
 
-        $projects[] = $this->projectRepository
-            ->getBestBySubCriterion(
-                '6e54a1a8-99ec-45a1-9c9e-61c01f89117b',
-                EvaluationSubCriterionEnum::AMBIENTAL_IMPACT,
-            )
-            ->toArray();
+        foreach (array_reverse(ProjectTeachingLevelEnum::cases()) as $teachingLevel) {
+            $projects[] = [
+                'title' => $teachingLevel->name(),
+            ];
+
+            $projects[] = $this->projectRepository
+                ->getBestBySubCriterion(
+                    $eventUuid,
+                    $teachingLevel,
+                    EvaluationSubCriterionEnum::AMBIENTAL_IMPACT,
+                )
+                ->toArray();
+
+            $projects[] = [];
+        }
 
         $projects[] = [];
+
+        $projects[] = [
+            'title' => 'Projeto de maior Inovação Tecnológica:',
+        ];
+
+        foreach (array_reverse(ProjectTeachingLevelEnum::cases()) as $teachingLevel) {
+            $projects[] = [
+                'title' => $teachingLevel->name(),
+            ];
+
+            $projects[] = $this->projectRepository
+                ->getBestBySubCriterion(
+                    $eventUuid,
+                    $teachingLevel,
+                    EvaluationSubCriterionEnum::TECHNOLOGICAL_INNOVATION,
+                )
+                ->toArray();
+
+            $projects[] = [];
+        }
 
         return $projects;
     }

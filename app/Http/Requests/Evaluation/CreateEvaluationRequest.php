@@ -12,6 +12,7 @@ class CreateEvaluationRequest extends FormRequestAbstract
         $subCriteria = implode(',', EvaluationSubCriterionEnum::values());
 
         return [
+            'validationCode'                => 'required|string',
             'project_uuid'                   => 'required|uuid',
             'evaluations'                    => 'required|array',
             'evaluations.*'                  => 'required|array',

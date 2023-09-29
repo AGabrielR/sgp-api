@@ -12,6 +12,7 @@ class ListProjectAdminResource extends JsonResource
         return [
             'uuid'                 => $this->uuid,
             'code'                 => $this->project_code,
+            'location'             => $this->location,
             'title'                => $this->title,
             'teaching_level'       => $this->teaching_level_description,
             'knowledge_area'       => $this->knowledge_area_description,

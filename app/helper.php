@@ -73,3 +73,17 @@ if (!function_exists('uuid')) {
         return Uuid::uuid4()->toString();
     }
 }
+
+if (!function_exists('unmask')) {
+    function unmask(string|int $value): array|string|null
+    {
+        return preg_replace('/[^0-9]/', '', $value);
+    }
+}
+
+if (!function_exists('generateValidationCode')) {
+    function generateValidationCode(string $projectCode): string
+    {
+        return substr(md5($projectCode), 0, 5);
+    }
+}
