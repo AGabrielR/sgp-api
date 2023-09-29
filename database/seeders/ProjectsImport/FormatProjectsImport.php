@@ -38,7 +38,7 @@ class FormatProjectsImport
             $knowledgeArea   = KnowledgeAreasEnum::findByPrefix($row['Sigla']);
             $projectCategory = ProjectCategoryEnum::findByType(sanitize($row['TrabalhoTipo']));
             $teachingLevel   = ProjectTeachingLevelEnum::findBySanitizedName(sanitize($row['Serie']));
-            $eventUuid       = getRedisSession()['event']['event_uuid'];
+            $eventUuid       = '6e54a1a8-99ec-45a1-9c9e-61c01f89117b';
             $studentsName    = explode(';', $row['Alunos']);
 
             $advisorProfessorName      = $row['Orientador'];
