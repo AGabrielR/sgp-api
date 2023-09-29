@@ -46,6 +46,7 @@ class ShowProjectAdminResource extends ShowProjectResource
         }
 
         $resource['average']              = (float)$this->average_score;
+        $resource['location']             = $this->location;
         $resource['evaluations_quantity'] = (int)$this->evaluations_quantity;
         $resource['evaluations']          = $evaluationsFormatted;
 

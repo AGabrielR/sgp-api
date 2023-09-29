@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Domain\Export\BestProjectsExport;
+use App\Domain\Export\EvaluatorsExport;
 use App\Domain\Services\ProjectService;
 use App\Http\Requests\Project\CreateProjectRequest;
-use App\Http\Requests\Project\ShowProjectRequest;
 use App\Http\Requests\Project\StartsEvaluationRequest;
 use App\Http\Resources\Project\CreateProjectResource;
 use App\Http\Resources\Project\ListProjectAdminResourceCollection;
@@ -231,7 +231,7 @@ class ProjectController extends Controller
         $perPage  = request()->query('perPage');
         $page     = request()->query('page');
         $projects = $this->projectService->list($perPage, $page);
-        $isAdmin = getRedisSession()['role']['is_admin'];
+        $isAdmin  = getRedisSession()['role']['is_admin'];
 
         $projects = $isAdmin ? new ListProjectAdminResourceCollection($projects) : ListProjectEvaluatorResource::collection($projects);
 
@@ -333,12 +333,43 @@ class ProjectController extends Controller
 
     }
 
-    public function export(): JsonResponse
+    /**
+     * Export Ranking
+     *
+     * @response 200 {
+     *      "message": "Classificação de projetos exportada!",
+     *      "data": {
+     *          "url": "http://localhost/public/tmp/export/projects_ranking/projects_ranking_1695952183.csv"
+     *      }
+     * }
+     */
+    public function exportRanking(): JsonResponse
     {
         try {
             $projectsExport = app(BestProjectsExport::class);
-            $data = $projectsExport->exportCsv();
+            $data['url']    = $projectsExport->generateDataAndExport();
             return $this->buildSuccessResponse(__('message.project.exported'), $data);
+        } catch (\Exception $exception) {
+            return $this->buildErrorResponse($exception->getMessage());
+        }
+    }
+
+    /**
+     * Export Evaluators
+     *
+     * @response 200 {
+     *      "message": "Classificação de projetos exportada!",
+     *      "data": {
+     *          "url": "http://localhost/public/tmp/export/projects_ranking/projects_ranking_1695952183.csv"
+     *      }
+     * }
+     */
+    public function exportEvaluators(): JsonResponse
+    {
+        try {
+            $evaluatorsExport = app(EvaluatorsExport::class);
+            $data['url']    = $evaluatorsExport->generateDataAndExport();
+            return $this->buildSuccessResponse(__('message.evaluator.exported'), $data);
         } catch (\Exception $exception) {
             return $this->buildErrorResponse($exception->getMessage());
         }

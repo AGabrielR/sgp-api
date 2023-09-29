@@ -10,8 +10,9 @@ class ListProjectEvaluatorResource extends JsonResource
     public function toArray(Request $request)
     {
         return [
-            'uuid'  => $this->project_uuid,
-            'title' => $this->title,
+            'uuid'     => $this->project_uuid,
+            'title'    => $this->title,
+            'location' => $this->location,
         ];
     }
 }

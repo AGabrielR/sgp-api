@@ -6,6 +6,7 @@ use App\Domain\Enum\EvaluationSubCriterionEnum;
 use App\Models\Criterion;
 use App\Models\Evaluation;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
 class EvaluationRepository extends RepositoryAbstract
@@ -108,5 +109,28 @@ class EvaluationRepository extends RepositoryAbstract
                 'active'       => true,
             ])
             ->limit(1);
+    }
+
+    public function listEvaluatorsToExport(string $eventUuid): ?Collection
+    {
+        return $this->createModel()
+            ->setTable('users')
+            ->select([
+                'users.name as name',
+                'users.email as email',
+                'users.document as cpf',
+                DB::raw("GROUP_CONCAT(DISTINCT(p.title) SEPARATOR ';') as projects_evaluated"),
+                'users.contact as telephone',
+            ])
+            ->join('evaluations as e', 'users.uuid', 'e.created_by')
+            ->join('projects  as p', 'e.project_uuid', 'p.uuid')
+            ->join('events', function ($query) use ($eventUuid) {
+                $query->on('events.uuid', 'p.event_uuid')
+                    ->where('events.uuid', $eventUuid);
+            })
+            ->groupBy([
+                'e.created_by',
+            ])
+            ->get();
     }
 }

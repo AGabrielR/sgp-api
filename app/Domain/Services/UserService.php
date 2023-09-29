@@ -41,6 +41,8 @@ class UserService
                     'name'     => $attributes['name'],
                     'email'    => $attributes['email'],
                     'password' => $attributes['password'],
+                    'contact'  => $attributes['contact'],
+                    'document' => $attributes['document'],
                 ],
             );
 

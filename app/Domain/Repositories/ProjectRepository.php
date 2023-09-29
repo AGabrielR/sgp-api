@@ -101,6 +101,7 @@ class ProjectRepository extends RepositoryAbstract
         return $this->createModel()
             ->select([
                 'projects.uuid as project_uuid',
+                'projects.location',
                 'title',
             ])
             ->whereIn('knowledge_area_id', $knowledgeAreas)
@@ -181,21 +182,20 @@ class ProjectRepository extends RepositoryAbstract
         return $builder;
     }
 
-    public function getBestProjectsByTeachingLevelAndKnowledgeArea(int|ProjectTeachingLevelEnum $teachingLevel, string $eventUuid, int|KnowledgeAreasEnum $knowledgeArea, int $quantity = 3): Collection
+    public function getBestProjectsByTeachingLevelAndKnowledgeArea(int|ProjectTeachingLevelEnum $teachingLevel, string $eventUuid, int|KnowledgeAreasEnum $knowledgeArea): Collection
     {
         if ($teachingLevel instanceof ProjectTeachingLevelEnum) {
             $teachingLevel = $teachingLevel->value;
         }
 
-        return $this->getBestProjectsByTeachingLevel($teachingLevel, $eventUuid, $quantity)
+        return $this->getBestProjectsByTeachingLevel($teachingLevel, $eventUuid)
             ->where([
                 'knowledge_area_id' => $knowledgeArea,
             ])
-            ->limit($quantity)
             ->get();
     }
 
-    public function getBestProjectsByTeachingLevel(int|ProjectTeachingLevelEnum $teachingLevel, string $eventUuid, int $quantity = 3): Builder
+    public function getBestProjectsByTeachingLevel(int|ProjectTeachingLevelEnum $teachingLevel, string $eventUuid): Builder
     {
         if ($teachingLevel instanceof ProjectTeachingLevelEnum) {
             $teachingLevel = $teachingLevel->value;
@@ -215,10 +215,14 @@ class ProjectRepository extends RepositoryAbstract
         return $builder;
     }
 
-    public function getBestBySubCriterion(string $eventUuid, EvaluationSubCriterionEnum|int $subCriterion): Project
+    public function getBestBySubCriterion(string $eventUuid, ProjectTeachingLevelEnum|int $teachingLevel, EvaluationSubCriterionEnum|int $subCriterion): Project
     {
         if ($subCriterion instanceof EvaluationSubCriterionEnum) {
             $subCriterion = $subCriterion->value;
+        }
+
+        if ($teachingLevel instanceof ProjectTeachingLevelEnum) {
+            $teachingLevel = $teachingLevel->value;
         }
 
         $builder = $this->createModel()
@@ -241,7 +245,8 @@ class ProjectRepository extends RepositoryAbstract
             ->join('project_teaching_level', 'projects.project_teaching_level_id', 'project_teaching_level.id')
             ->join('project_categories', 'projects.project_category_id', 'project_categories.id')
             ->where([
-                'event_uuid' => $eventUuid,
+                'event_uuid'                => $eventUuid,
+                'project_teaching_level_id' => $teachingLevel,
             ])
             ->orderByDesc(function ($query) use ($subCriterion) {
                 $query->select([

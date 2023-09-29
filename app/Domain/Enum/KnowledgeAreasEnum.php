@@ -52,13 +52,12 @@ enum KnowledgeAreasEnum: int
     public static function findByName(string $name): ?KnowledgeAreasEnum
     {
         return match ($name) {
-            'Ciências Biológicas e da Saúde'                            => self::BIOLOGICAL_HEALTH,
-            'Ciências Exatas e da Terra'                                => self::EXACT_EARTH,
-            'Ciências Humanas Sociais Aplicadas e Linguística e Artes'  => self::HUMAN,
-            'Ciências Agrárias e Engenharias'                           => self::AGRICULTURAL_ENGINEERING,
-            'Multidisciplinar'                                          => self::MULTIDISCIPLINARY,
-            default                                                     => null,
+            'Ciências Biológicas e da Saúde'                           => self::BIOLOGICAL_HEALTH,
+            'Ciências Exatas e da Terra'                               => self::EXACT_EARTH,
+            'Ciências Humanas Sociais Aplicadas e Linguística e Artes' => self::HUMAN,
+            'Ciências Agrárias e Engenharias'                          => self::AGRICULTURAL_ENGINEERING,
+            'Multidisciplinar'                                         => self::MULTIDISCIPLINARY,
+            default                                                    => null,
         };
     }
-
 }

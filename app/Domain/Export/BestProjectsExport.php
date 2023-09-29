@@ -8,15 +8,16 @@ use Illuminate\Support\Facades\Storage;
 use League\Csv\Reader;
 use League\Csv\Writer;
 
-class BestProjectsExport
+class BestProjectsExport extends ExportAbstract
 {
-    private string $filePath;
+    protected string $exportType = 'projects_ranking';
 
     public function __construct(
         private ProjectService $projectService,
-    ) {}
+    ) {
+    }
 
-    private const HEADER = [
+    protected const HEADER = [
         'project_code'                 => 'Código do Projeto',
         'title'                        => 'Título do Projeto',
         'institution'                  => 'Nome da Instituição',
@@ -30,48 +31,15 @@ class BestProjectsExport
         'evaluations_quantity'         => 'Quantidade de avaliações',
     ];
 
-    public function exportCsv()
+    public function generateDataAndExport(): string
     {
-        $this->filePath = '/tmp/export';
-
-        if (!is_dir($this->filePath)) {
-            mkdir($this->filePath);
-        }
-
-        $now        = Carbon::now()->timestamp;
-        $fileName   = "premiacao_projetos_{$now}";
-        $pathExport = "{$this->filePath}/{$fileName}.csv";
-
-        $file = Writer::createFromPath($pathExport, 'w');
-        $file->setOutputBOM(Reader::BOM_UTF8);
-        $file->setDelimiter(';');
-
-        $projects = $this->projectService
+        $data = $this->projectService
             ->listBest();
 
-        $this->writeDataToCSV($file, $projects, self::HEADER);
-
-        $fileSaved = Reader::createFromPath($pathExport);
-
-        Storage::put($pathExport, $fileSaved);
-
-        return Storage::url($pathExport);
+        return $this->exportCsv($data);
     }
 
-    public function writeDataToCsv(Writer $file, array $data, array $header)
-    {
-        $file->insertOne($header);
-
-        foreach ($data as $key => $row) {
-            $data[$key] = $this->formatData($row);
-        }
-
-        if (!empty($data)) {
-            $file->insertAll($data);
-        }
-    }
-
-    private function formatData(array $data): array
+    protected function formatData(array $data): array
     {
         if (array_key_exists('co_advisor_professor_name', $data) && $data['co_advisor_professor_name'] == $data['advisor_professor_name']) {
             $data['co_advisor_professor_name'] = 'Não se aplica';

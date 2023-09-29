@@ -13,6 +13,7 @@ class ShowProjectResource extends JsonResource
             'uuid'                 => $this->uuid,
             'code'                 => $this->project_code,
             'title'                => $this->title,
+            'location'             => $this->location,
             'advisor_professor'    => $this->advisorProfessor->name,
             'co_advisor_professor' => $this->coAdvisorProfessor->name,
             'institution'          => $this->institution,

@@ -24,6 +24,7 @@ class EvaluationController extends Controller
     /**
      * Create Evaluation
      *
+     * @bodyParam validation_code string required Código de validação para o projeto o qual vai ser avaliado (cinco primeiros caracteres do MD5 do código). Example: d2c2e
      * @bodyParam project_uuid string required Uuid do projeto o qual vai ser avaliado. Example: 9a24b77b-3915-421a-9a38-64e6c87debf2
      * @bodyParam evaluations object[] required Array com os objetos das avaliações.
      * @bodyParam evaluations[].sub_criterion_id integer required Id do sub critério que está sendo avaliado. Example: 1

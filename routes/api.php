@@ -51,6 +51,7 @@ Route::middleware('auth:api')->group(function () {
     });
 
     Route::prefix('/report')->group(function () {
-        Route::get('/export', [ProjectController::class, 'export'])->name('report.export')->middleware('permission:reports.access');
+        Route::get('/exportRanking', [ProjectController::class, 'exportRanking'])->name('report.export-ranking')->middleware('permission:reports.access');
+        Route::get('/exportEvaluators', [ProjectController::class, 'exportEvaluators'])->name('report.export-evaluators')->middleware('permission:reports.access');
     });
 });
