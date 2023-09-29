@@ -24,7 +24,7 @@ class EvaluatorImport
         $data->setHeaderOffset(0);
         $data->setDelimiter(',');
 
-        $eventUuid = getRedisSession()['event']['event_uuid'];
+        $eventUuid = '6e54a1a8-99ec-45a1-9c9e-61c01f89117b';
 
         $formattedToInsert = [];
 
