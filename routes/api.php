@@ -7,6 +7,7 @@ use App\Http\Controllers\KnowledgeAreaController;
 use App\Http\Controllers\ProjectCategoryController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectTeachingLevelController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/ping', function () {
@@ -53,5 +54,9 @@ Route::middleware('auth:api')->group(function () {
     Route::prefix('/report')->group(function () {
         Route::get('/exportRanking', [ProjectController::class, 'exportRanking'])->name('report.export-ranking')->middleware('permission:reports.access');
         Route::get('/exportEvaluators', [ProjectController::class, 'exportEvaluators'])->name('report.export-evaluators')->middleware('permission:reports.access');
+    });
+
+    Route::prefix('/user')->group(function () {
+        Route::post('/createEvaluator', [UserController::class, 'createEvaluator'])->name('user.create-evaluator')->middleware('permission:users.create');
     });
 });
