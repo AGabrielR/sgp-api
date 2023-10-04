@@ -215,7 +215,7 @@ class ProjectRepository extends RepositoryAbstract
         return $builder;
     }
 
-    public function getBestBySubCriterion(string $eventUuid, ProjectTeachingLevelEnum|int $teachingLevel, EvaluationSubCriterionEnum|int $subCriterion): Project
+    public function getBestBySubCriterion(string $eventUuid, ProjectTeachingLevelEnum|int $teachingLevel, EvaluationSubCriterionEnum|int $subCriterion): Collection
     {
         if ($subCriterion instanceof EvaluationSubCriterionEnum) {
             $subCriterion = $subCriterion->value;
@@ -264,8 +264,8 @@ class ProjectRepository extends RepositoryAbstract
         $builder = $this->appendTiebreakerCriteria($builder);
 
         return $builder
-            ->get()
-            ->first();
+            ->limit(3)
+            ->get();
     }
 
     private function appendTiebreakerCriteria(Builder $builder): Builder

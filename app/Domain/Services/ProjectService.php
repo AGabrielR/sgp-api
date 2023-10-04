@@ -252,13 +252,13 @@ class ProjectService
                 'title' => $teachingLevel->name(),
             ];
 
-            $projects[] = $this->projectRepository
+            $projects = array_merge($projects, $this->projectRepository
                 ->getBestBySubCriterion(
                     $eventUuid,
                     $teachingLevel,
                     EvaluationSubCriterionEnum::BANNER,
                 )
-                ->toArray();
+                ->toArray());
 
             $projects[] = [];
         }
@@ -274,13 +274,13 @@ class ProjectService
                 'title' => $teachingLevel->name(),
             ];
 
-            $projects[] = $this->projectRepository
+            $projects = array_merge($projects, $this->projectRepository
                 ->getBestBySubCriterion(
                     $eventUuid,
                     $teachingLevel,
                     EvaluationSubCriterionEnum::WORK_REPORT,
                 )
-                ->toArray();
+                ->toArray());
 
             $projects[] = [];
         }
@@ -325,13 +325,13 @@ class ProjectService
                 'title' => $teachingLevel->name(),
             ];
 
-            $projects[] = $this->projectRepository
+            $projects = array_merge($projects, $this->projectRepository
                 ->getBestBySubCriterion(
                     $eventUuid,
                     $teachingLevel,
                     EvaluationSubCriterionEnum::AMBIENTAL_IMPACT,
                 )
-                ->toArray();
+                ->toArray());
 
             $projects[] = [];
         }
@@ -347,13 +347,13 @@ class ProjectService
                 'title' => $teachingLevel->name(),
             ];
 
-            $projects[] = $this->projectRepository
+            $projects = array_merge($projects, $this->projectRepository
                 ->getBestBySubCriterion(
                     $eventUuid,
                     $teachingLevel,
                     EvaluationSubCriterionEnum::TECHNOLOGICAL_INNOVATION,
                 )
-                ->toArray();
+                ->toArray());
 
             $projects[] = [];
         }
