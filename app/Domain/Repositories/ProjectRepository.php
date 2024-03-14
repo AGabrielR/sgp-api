@@ -127,12 +127,15 @@ class ProjectRepository extends RepositoryAbstract
                         'knowledge_area_id' => DB::raw('projects.knowledge_area_id'),
                     ]),
             )
-            ->groupBy('projects.uuid')
-            ->orderBy('evaluations_quantity', 'ASC')
-            ->orderBy(DB::raw('length(project_code)'), 'ASC')
-            ->orderBy('project_code', 'ASC')
+            ->where('evaluations_quantity', '<', 5)
+	    ->groupBy('projects.uuid')
+            ->orderBy('projects.evaluations_quantity', 'ASC')
+	    ->orderBy(DB::raw('length(project_code)'), 'DESC')
             ->limit(5)
             ->get();
+
+//	return $data->shuffle()
+//		->slice(0,5);
     }
 
     public function listForAdmins(string $eventUuid): Builder
@@ -271,12 +274,6 @@ class ProjectRepository extends RepositoryAbstract
     private function appendTiebreakerCriteria(Builder $builder): Builder
     {
         return $builder->orderByDesc(
-            $this->evaluationRepository
-                ->getBuilderAverageBySubCriterion(
-                    EvaluationSubCriterionEnum::EXPANDED_SUMMARY,
-                ),
-        )
-            ->orderByDesc(
                 $this->evaluationRepository
                     ->getBuilderAverageBySubCriterion(
                         EvaluationSubCriterionEnum::BANNER,

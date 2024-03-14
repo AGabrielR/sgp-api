@@ -116,7 +116,8 @@ enum EvaluationSubCriterionEnum: int
     {
         return match ($this) {
             self::AMBIENTAL_IMPACT,
-            self::TECHNOLOGICAL_INNOVATION => false,
+            self::TECHNOLOGICAL_INNOVATION,
+            self::EXPANDED_SUMMARY         => false,
             default                        => true,
         };
     }
@@ -138,7 +139,7 @@ enum EvaluationSubCriterionEnum: int
                 self::INITIAL_NECESSITY_RESPONSE->value,
                 self::TECHNICAL_VIABILITY_COST_BENEFIT->value,
                 self::INNOVATION_LEVEL_SCIENTIFIC_TECHNICIAN_IMPACT->value,
-                self::EXPANDED_SUMMARY->value,
+              //  self::EXPANDED_SUMMARY->value,
                 self::BANNER->value,
                 self::WORK_REPORT->value,
                 self::LOGBOOK->value,
@@ -156,7 +157,7 @@ enum EvaluationSubCriterionEnum: int
                 self::PROBLEM_RELATION_OBJECTIVES->value,
                 self::RESULTS_PERTINENCE->value,
                 self::HYPOTHESIS_ANALYSIS->value,
-                self::EXPANDED_SUMMARY->value,
+              //  self::EXPANDED_SUMMARY->value,
                 self::BANNER->value,
                 self::WORK_REPORT->value,
                 self::LOGBOOK->value,
@@ -181,7 +182,7 @@ enum EvaluationSubCriterionEnum: int
                 self::INITIAL_NECESSITY_RESPONSE->name(),
                 self::TECHNICAL_VIABILITY_COST_BENEFIT->name(),
                 self::INNOVATION_LEVEL_SCIENTIFIC_TECHNICIAN_IMPACT->name(),
-                self::EXPANDED_SUMMARY->name(),
+             //   self::EXPANDED_SUMMARY->name(),
                 self::BANNER->name(),
                 self::WORK_REPORT->name(),
                 self::LOGBOOK->name(),
@@ -199,7 +200,7 @@ enum EvaluationSubCriterionEnum: int
                 self::PROBLEM_RELATION_OBJECTIVES->name(),
                 self::RESULTS_PERTINENCE->name(),
                 self::HYPOTHESIS_ANALYSIS->name(),
-                self::EXPANDED_SUMMARY->name(),
+               // self::EXPANDED_SUMMARY->name(),
                 self::BANNER->name(),
                 self::WORK_REPORT->name(),
                 self::LOGBOOK->name(),

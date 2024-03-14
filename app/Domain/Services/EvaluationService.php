@@ -33,14 +33,14 @@ class EvaluationService
             throw new NotFoundHttpException(__('exception.project.not_found'));
         }
 
-        if (config('app.env', 'production') == 'production') {
-            $validationCode = $data['validationCode'];
-
-            $validationCodeVerify = generateValidationCode($project->project_code);
-            if ($validationCode != $validationCodeVerify) {
-                throw new UnauthorizedHttpException('', __('exception.project.validation_code_invalid'));
-            }
-        }
+//        if (config('app.env', 'production') == 'production') {
+//            $validationCode = $data['validationCode'];
+//
+//            $validationCodeVerify = generateValidationCode($project->project_code);
+//            if ($validationCode != $validationCodeVerify) {
+//                throw new UnauthorizedHttpException('', __('exception.project.validation_code_invalid'));
+//            }
+//        }
 
         $knowledgeAreas = Arr::map($userSession['knowledgeAreas'], function ($value) {
             return $value['id'];
