@@ -1,0 +1,213 @@
+name: User
+description: ''
+endpoints:
+  -
+    httpMethods:
+      - POST
+    uri: api/user/createEvaluator
+    metadata:
+      groupName: User
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      event_uuid:
+        name: event_uuid
+        description: validation.uuid.
+        required: true
+        example: 9c3749ba-3913-3de4-909f-0d282a3875a6
+        type: string
+        custom: []
+      name:
+        name: name
+        description: ''
+        required: true
+        example: in
+        type: string
+        custom: []
+      email:
+        name: email
+        description: ''
+        required: true
+        example: wwest@example.com
+        type: string
+        custom: []
+      contact:
+        name: contact
+        description: 'value deve ter 11 caracteres.'
+        required: true
+        example: mjscjcfmcbs
+        type: string
+        custom: []
+      document:
+        name: document
+        description: ''
+        required: true
+        example: eum
+        type: string
+        custom: []
+      password:
+        name: password
+        description: 'value deve ter 4 caracteres.'
+        required: true
+        example: lrae
+        type: string
+        custom: []
+      knowledgeAreas:
+        name: knowledgeAreas
+        description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
+        required: true
+        example:
+          - '1'
+        type: 'string[]'
+        custom: []
+    cleanBodyParameters:
+      event_uuid: 9c3749ba-3913-3de4-909f-0d282a3875a6
+      name: in
+      email: wwest@example.com
+      contact: mjscjcfmcbs
+      document: eum
+      password: lrae
+      knowledgeAreas:
+        - '1'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer gVh6kE6eDvb41d8P5ac3afZ'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/user/{email}'
+    metadata:
+      groupName: User
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Verify By Email'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      email:
+        name: email
+        description: 'O email que você está buscando um usuário.'
+        required: true
+        example: email@example.com
+        type: string
+        custom: []
+    cleanUrlParameters:
+      email: email@example.com
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          scenario = "Usuário encontrado"
+          {
+              "message": "Usuário encontrado!",
+              "data": {
+                  "uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+                  "name": "Antonio Gabriel",
+                  "email": "gabrielreis130@gmail.com",
+                  "contact": "62983041411",
+                  "document": "04117332066",
+                  "created_at": "2023-10-04 03:02:12",
+                  "updated_at": "2023-10-04 03:02:12",
+                  "events": {
+                      "uuid": "6e54a1a8-99ec-45a1-9c9e-61c01f89117b",
+                      "description": "Fecitecx 2023",
+                      "initial_date": "2023-10-02 00:00:00",
+                      "final_date": "2023-10-03 23:59:59",
+                      "role": {
+                          "uuid": "4ace9486-e99e-4768-beaf-c4372ad1d3df",
+                          "name": "Administrador",
+                          "searchable": "administrator"
+                      }
+                  },
+                  "knowledgeArea": [
+                      {
+                          "id": 1,
+                          "description": "Ciências Biológicas e da Saúde",
+                          "prefix": "CBS"
+                      },
+                      {
+                          "id": 2,
+                          "description": "Ciências Exatas e da Terra",
+                          "prefix": "CET"
+                      },
+                      {
+                          "id": 3,
+                          "description": "Ciências Humanas, Sociais Aplicadas e Linguística e Artes",
+                          "prefix": "CHSAL"
+                      },
+                      {
+                          "id": 4,
+                          "description": "Ciências Agrárias e Engenharias",
+                          "prefix": "CAE"
+                      },
+                      {
+                          "id": 5,
+                          "description": "Multidisciplinar",
+                          "prefix": "MDIS"
+                      }
+                  ]
+              }
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 404
+        content: |-
+          {
+              "message": "Usuário não encontrado!"
+          }
+        headers: []
+        description: 'Usuário não encontrado!'
+        custom: []
+      -
+        status: 422
+        content: |-
+          {
+              "message": "Falha ao validar os campos",
+              "validation_error": "email deve ser um endereço de e-mail válido."
+          }
+        headers: []
+        description: 'Email inválido.'
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer PaeD6k61ZEahcVvg38bd45f'
+    controller: null
+    method: null
+    route: null
+    custom: []

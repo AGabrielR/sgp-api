@@ -117,7 +117,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer D3g4dPe1aE8fhkV6cvb56Za'
+      - 'Bearer 6DakE6a8v1PgZfh3cb54edV'
     controller: null
     method: null
     route: null
@@ -318,7 +318,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 81g5aDEbedPV43Zfv66hcka'
+      - 'Bearer 3adbavgDPhE61Z4Vce6f85k'
     controller: null
     method: null
     route: null
@@ -408,7 +408,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer Z6ga8avVb6PfEed345kDh1c'
+      - 'Bearer Ee6acDafP1VZ853v4g6kdbh'
     controller: null
     method: null
     route: null
@@ -463,7 +463,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer fabevZdk68h3c6gD51PE4Va'
+      - 'Bearer c86EvbkadD165af3ZgePV4h'
     controller: null
     method: null
     route: null
@@ -518,7 +518,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 6bdkVeD85Egfahca41ZvP36'
+      - 'Bearer Za66gkaE5VdDc381b4evPhf'
     controller: null
     method: null
     route: null
@@ -645,7 +645,103 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 61kd86Pehbf35vc4DZagaVE'
+      - 'Bearer k41ae36Zcv8f56EPhbgdaDV'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - GET
+    uri: api/report/exportRanking
+    metadata:
+      groupName: Project
+      groupDescription: |-
+
+        APIs for Projects
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Export Ranking'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Classificação de projetos exportada!",
+               "data": {
+                   "url": "http://localhost/public/tmp/export/projects_ranking/projects_ranking_1695952183.csv"
+               }
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 4akgv6EcDVhfd16e38ZabP5'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - GET
+    uri: api/report/exportEvaluators
+    metadata:
+      groupName: Project
+      groupDescription: |-
+
+        APIs for Projects
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Export Evaluators'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Classificação de projetos exportada!",
+               "data": {
+                   "url": "http://localhost/public/tmp/export/projects_ranking/projects_ranking_1695952183.csv"
+               }
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer g8k4Vbfc1ZadEaDe56v36hP'
     controller: null
     method: null
     route: null

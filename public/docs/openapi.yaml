@@ -314,6 +314,10 @@ paths:
             schema:
               type: object
               properties:
+                validationCode:
+                  type: string
+                  description: ''
+                  example: maxime
                 project_uuid:
                   type: string
                   description: 'Uuid do projeto o qual vai ser avaliado.'
@@ -337,9 +341,15 @@ paths:
                     required:
                       - sub_criterion_id
                       - score
+                validation_code:
+                  type: string
+                  description: 'Código de validação para o projeto o qual vai ser avaliado (cinco primeiros caracteres do MD5 do código).'
+                  example: d2c2e
               required:
+                - validationCode
                 - project_uuid
                 - evaluations
+                - validation_code
   /api/evaluation/changeStatus:
     put:
       summary: 'Change Evaluation Status'
@@ -745,13 +755,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 3
+                    - 8
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 9c688f94-8a84-3abf-9e74-34b7ac89abc7
+                  example: 97ebbef1-ddd0-3600-ac71-d5ecff4052ac
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -797,7 +807,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 17
+                    - 18
                   items:
                     type: integer
               required:
@@ -845,7 +855,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 20
+                    - 11
                   items:
                     type: integer
               required:
@@ -855,7 +865,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: 25675464-3132-36e1-8861-b9052f0627c8
+        example: f87b577c-f1a1-30d0-ac6d-0796617621f8
         required: true
         schema:
           type: string
@@ -1469,6 +1479,200 @@ paths:
         required: true
         schema:
           type: string
+  /api/report/exportRanking:
+    get:
+      summary: 'Export Ranking'
+      operationId: exportRanking
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Classificação de projetos exportada!'
+                  data:
+                    url: 'http://localhost/public/tmp/export/projects_ranking/projects_ranking_1695952183.csv'
+                properties:
+                  message:
+                    type: string
+                    example: 'Classificação de projetos exportada!'
+                  data:
+                    type: object
+                    properties:
+                      url:
+                        type: string
+                        example: 'http://localhost/public/tmp/export/projects_ranking/projects_ranking_1695952183.csv'
+      tags:
+        - Project
+  /api/report/exportEvaluators:
+    get:
+      summary: 'Export Evaluators'
+      operationId: exportEvaluators
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Classificação de projetos exportada!'
+                  data:
+                    url: 'http://localhost/public/tmp/export/projects_ranking/projects_ranking_1695952183.csv'
+                properties:
+                  message:
+                    type: string
+                    example: 'Classificação de projetos exportada!'
+                  data:
+                    type: object
+                    properties:
+                      url:
+                        type: string
+                        example: 'http://localhost/public/tmp/export/projects_ranking/projects_ranking_1695952183.csv'
+      tags:
+        - Project
+  /api/user/createEvaluator:
+    post:
+      summary: ''
+      operationId: postApiUserCreateEvaluator
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                event_uuid:
+                  type: string
+                  description: validation.uuid.
+                  example: 9c3749ba-3913-3de4-909f-0d282a3875a6
+                name:
+                  type: string
+                  description: ''
+                  example: in
+                email:
+                  type: string
+                  description: ''
+                  example: wwest@example.com
+                contact:
+                  type: string
+                  description: 'value deve ter 11 caracteres.'
+                  example: mjscjcfmcbs
+                document:
+                  type: string
+                  description: ''
+                  example: eum
+                password:
+                  type: string
+                  description: 'value deve ter 4 caracteres.'
+                  example: lrae
+                knowledgeAreas:
+                  type: array
+                  description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
+                  example:
+                    - '1'
+                  items:
+                    type: string
+              required:
+                - event_uuid
+                - name
+                - email
+                - contact
+                - document
+                - password
+                - knowledgeAreas
+  '/api/user/{email}':
+    get:
+      summary: 'Verify By Email'
+      operationId: verifyByEmail
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "scenario = \"Usuário encontrado\"\n{\n    \"message\": \"Usuário encontrado!\",\n    \"data\": {\n        \"uuid\": \"9a491f95-f194-44e3-92d0-cd7d51047a80\",\n        \"name\": \"Antonio Gabriel\",\n        \"email\": \"gabrielreis130@gmail.com\",\n        \"contact\": \"62983041411\",\n        \"document\": \"04117332066\",\n        \"created_at\": \"2023-10-04 03:02:12\",\n        \"updated_at\": \"2023-10-04 03:02:12\",\n        \"events\": {\n            \"uuid\": \"6e54a1a8-99ec-45a1-9c9e-61c01f89117b\",\n            \"description\": \"Fecitecx 2023\",\n            \"initial_date\": \"2023-10-02 00:00:00\",\n            \"final_date\": \"2023-10-03 23:59:59\",\n            \"role\": {\n                \"uuid\": \"4ace9486-e99e-4768-beaf-c4372ad1d3df\",\n                \"name\": \"Administrador\",\n                \"searchable\": \"administrator\"\n            }\n        },\n        \"knowledgeArea\": [\n            {\n                \"id\": 1,\n                \"description\": \"Ciências Biológicas e da Saúde\",\n                \"prefix\": \"CBS\"\n            },\n            {\n                \"id\": 2,\n                \"description\": \"Ciências Exatas e da Terra\",\n                \"prefix\": \"CET\"\n            },\n            {\n                \"id\": 3,\n                \"description\": \"Ciências Humanas, Sociais Aplicadas e Linguística e Artes\",\n                \"prefix\": \"CHSAL\"\n            },\n            {\n                \"id\": 4,\n                \"description\": \"Ciências Agrárias e Engenharias\",\n                \"prefix\": \"CAE\"\n            },\n            {\n                \"id\": 5,\n                \"description\": \"Multidisciplinar\",\n                \"prefix\": \"MDIS\"\n            }\n        ]\n    }\n}"
+        404:
+          description: 'Usuário não encontrado!'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Usuário não encontrado!'
+                properties:
+                  message:
+                    type: string
+                    example: 'Usuário não encontrado!'
+        422:
+          description: 'Email inválido.'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Falha ao validar os campos'
+                  validation_error: 'email deve ser um endereço de e-mail válido.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Falha ao validar os campos'
+                  validation_error:
+                    type: string
+                    example: 'email deve ser um endereço de e-mail válido.'
+      tags:
+        - User
+    parameters:
+      -
+        in: path
+        name: email
+        description: 'O email que você está buscando um usuário.'
+        example: email@example.com
+        required: true
+        schema:
+          type: string
 tags:
   -
     name: Authentication
@@ -1488,6 +1692,9 @@ tags:
   -
     name: Project
     description: "\nAPIs for Projects"
+  -
+    name: User
+    description: ''
 components:
   securitySchemes:
     default:

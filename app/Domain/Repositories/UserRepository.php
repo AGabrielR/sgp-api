@@ -60,4 +60,14 @@ class UserRepository extends RepositoryAbstract
                 ],
             )->exists();
     }
+
+    public function getUserDataByEmail(string $email): ?User
+    {
+        return $this->createModel()
+            ->select('*')
+            ->with(['knowledgeArea', 'events'])
+            ->where('email', $email)
+            ->get()
+            ->first();
+    }
 }

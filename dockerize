@@ -1,0 +1,17 @@
+DEPENDENCIES="./vendor"
+
+if [ -d "$DEPENDENCIES" ]; then
+  echo "Sail already installed"
+else
+  ./script/install-sail.sh
+fi
+
+./vendor/bin/sail up -d
+
+./vendor/bin/sail artisan migrate
+
+./vendor/bin/sail artisan db:seed --class=ProductionSeeder
+
+./vendor/bin/sail down
+
+./vendor/bin/sail up

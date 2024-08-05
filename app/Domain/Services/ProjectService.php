@@ -290,14 +290,13 @@ class ProjectService
             'title' => 'Melhor projeto nível médio/técnico:',
         ];
 
-        $projects[] = $this->projectRepository
+        $projects = array_merge($projects, $this->projectRepository
             ->getBestProjectsByTeachingLevel(
                 ProjectTeachingLevelEnum::HIGH_SCHOOL,
                 $eventUuid,
             )
             ->get()
-            ->first()
-            ->toArray();
+            ->toArray());
 
         $projects[] = [];
 
@@ -305,14 +304,13 @@ class ProjectService
             'title' => 'Melhor projeto de nível fundamental:',
         ];
 
-        $projects[] = $this->projectRepository
+        $projects = array_merge($this->projectRepository
             ->getBestProjectsByTeachingLevel(
                 ProjectTeachingLevelEnum::ELEMENTARY_SCHOOL,
                 $eventUuid,
             )
             ->get()
-            ->first()
-            ->toArray();
+            ->toArray());
 
         $projects[] = [];
 

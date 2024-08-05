@@ -30,4 +30,7 @@ return [
         'project_already_evaluated'                  => 'Você já avaliou esse projeto!',
         'project_not_found_or_not_evaluated_by_user' => 'O projeto que você está procurando não existe ou não foi avaliado por esse usuário!',
     ],
+    'user'       => [
+        'not_found' => 'Usuário não encontrado!',
+    ],
 ];

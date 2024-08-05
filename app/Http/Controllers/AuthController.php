@@ -6,12 +6,14 @@ use App\Domain\Services\EventService;
 use App\Domain\Services\PermissionService;
 use App\Domain\Services\RoleService;
 use App\Domain\Services\UserService;
+use App\Http\Requests\Auth\ChangeOnlineUserPasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\SavePermissionsByEventRequest;
 use App\Http\Resources\Auth\LoginResource;
 use App\Http\Resources\Auth\PermissionsByEventResource;
 use App\Http\Resources\Auth\RoleAndPermissionsResource;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -168,5 +170,26 @@ class AuthController extends Controller
         } catch (UnauthorizedHttpException $exception) {
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
         }
+    }
+
+    public function changeOnlineUserPassword(ChangeOnlineUserPasswordRequest $request): JsonResponse
+    {
+        try {
+            DB::beginTransaction();
+                $data     = $request->validated();
+                $newPassword = $data['new_password'];
+
+                $userSession = getRedisSession();
+                $userOnlineUuid = $userSession['uuid'];
+                $userOnlineIsTemporaryPassword = $userSession['temporary_password'];
+
+                $this->userService->changeUserPassword($userOnlineUuid, $newPassword, $userOnlineIsTemporaryPassword);
+            DB::commit();
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return $this->buildErrorResponse($exception->getMessage());
+        }
+
+        return $this->buildSuccessResponse(__('message.user.password_changed'), []);
     }
 }

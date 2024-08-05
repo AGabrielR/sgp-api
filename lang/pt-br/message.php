@@ -34,4 +34,9 @@ return [
     'evaluator'      => [
         'exported' => 'Avaliadores exportados!',
     ],
+    'user'           => [
+        'found'            => 'Usuário encontrado!',
+        'updated'          => 'Usuário alterado!',
+        'password_changed' => 'Senha alterada!',
+    ],
 ];

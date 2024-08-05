@@ -327,6 +327,8 @@ class ProjectController extends Controller
             $project = getRedisSession()['role']['is_admin'] ? new ShowProjectAdminResource($project) : new ShowProjectResource($project);
 
             return $this->buildSuccessResponse(__('message.project.found'), $project);
+        } catch (NotFoundHttpException $exception) {
+            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_NOT_FOUND);
         } catch (\Exception $exception) {
             return $this->buildErrorResponse($exception->getMessage());
         }

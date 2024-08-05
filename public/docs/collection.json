@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel",
-        "_postman_id": "04eff66d-ae4b-431e-b728-8aabbb29286e",
+        "_postman_id": "7d2e399d-de1b-4480-8a87-f5544d8061eb",
         "description": "Documenta\u00e7\u00e3o da API de Avalia\u00e7\u00e3o de Projetos e Gerenciamento de Feiras de Ci\u00eancias",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -191,7 +191,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"project_uuid\":\"9a24b77b-3915-421a-9a38-64e6c87debf2\",\"evaluations\":[{\"sub_criterion_id\":1,\"score\":9.75}]}"
+                            "raw": "{\"validationCode\":\"maxime\",\"project_uuid\":\"9a24b77b-3915-421a-9a38-64e6c87debf2\",\"evaluations\":[{\"sub_criterion_id\":1,\"score\":9.75}],\"validation_code\":\"d2c2e\"}"
                         },
                         "description": ""
                     },
@@ -432,7 +432,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[3],\"event_uuid\":\"9c688f94-8a84-3abf-9e74-34b7ac89abc7\"}"
+                            "raw": "{\"area_ids\":[8],\"event_uuid\":\"97ebbef1-ddd0-3600-ac71-d5ecff4052ac\"}"
                         },
                         "description": "Apenas adiciona ao evento, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no evento, apenas ignora"
                     },
@@ -467,7 +467,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[17]}"
+                            "raw": "{\"area_ids\":[18]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio logado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -492,7 +492,7 @@
                                 {
                                     "id": "user_uuid",
                                     "key": "user_uuid",
-                                    "value": "25675464-3132-36e1-8861-b9052f0627c8",
+                                    "value": "f87b577c-f1a1-30d0-ac6d-0796617621f8",
                                     "description": ""
                                 }
                             ]
@@ -510,7 +510,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[20]}"
+                            "raw": "{\"area_ids\":[11]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio especificado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -763,6 +763,156 @@
                             "code": 200,
                             "body": "{\n     \"message\": \"Projeto encontrado!\",\n     \"data\": {\n         \"uuid\": \"9a24b77b-3915-421a-9a38-64e6c87debf2\",\n         \"code\": \"MDIS-1\",\n         \"title\": \"DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA C\u00c1LCULOS TOPOGR\u00c1FICOS\",\n         \"advisor_professor\": \"Kauana Santos de Lima Cipriano\",\n         \"co_advisor_professor\": \"Kauana Santos de Lima Cipriano\",\n         \"institution\": \"FEC - Funda\u00e7\u00e3o Educacional de Coxim\",\n         \"teaching_level\": \"Ensino Fundamental\",\n         \"students_name\": [\n             \"Aluno de teste primeiro\",\n             \"Aluno de teste segundo\",\n             \"Aluno de teste terceiro\",\n             \"Aluno de teste quarto\",\n             \"Aluno de teste quinto\"\n         ],\n         \"knowledge_area\": \"Multidisciplinar\",\n         \"category\": \"Pesquisa Cient\u00edfica\"\n     }\n }",
                             "name": "Usu\u00e1rio com fun\u00e7\u00e3o de avaliador"
+                        }
+                    ]
+                },
+                {
+                    "name": "Export Ranking",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/report\/exportRanking",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/report\/exportRanking"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"Classifica\u00e7\u00e3o de projetos exportada!\",\n     \"data\": {\n         \"url\": \"http:\/\/localhost\/public\/tmp\/export\/projects_ranking\/projects_ranking_1695952183.csv\"\n     }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Export Evaluators",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/report\/exportEvaluators",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/report\/exportEvaluators"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"Classifica\u00e7\u00e3o de projetos exportada!\",\n     \"data\": {\n         \"url\": \"http:\/\/localhost\/public\/tmp\/export\/projects_ranking\/projects_ranking_1695952183.csv\"\n     }\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "User",
+            "description": "",
+            "item": [
+                {
+                    "name": "POST api\/user\/createEvaluator",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user\/createEvaluator",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user\/createEvaluator"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"event_uuid\":\"9c3749ba-3913-3de4-909f-0d282a3875a6\",\"name\":\"in\",\"email\":\"wwest@example.com\",\"contact\":\"mjscjcfmcbs\",\"document\":\"eum\",\"password\":\"lrae\",\"knowledgeAreas\":[\"1\"]}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Verify By Email",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user\/:email",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user\/:email",
+                            "variable": [
+                                {
+                                    "id": "email",
+                                    "key": "email",
+                                    "value": "email%40example.com",
+                                    "description": "O email que voc\u00ea est\u00e1 buscando um usu\u00e1rio."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "scenario = \"Usu\u00e1rio encontrado\"\n{\n    \"message\": \"Usu\u00e1rio encontrado!\",\n    \"data\": {\n        \"uuid\": \"9a491f95-f194-44e3-92d0-cd7d51047a80\",\n        \"name\": \"Antonio Gabriel\",\n        \"email\": \"gabrielreis130@gmail.com\",\n        \"contact\": \"62983041411\",\n        \"document\": \"04117332066\",\n        \"created_at\": \"2023-10-04 03:02:12\",\n        \"updated_at\": \"2023-10-04 03:02:12\",\n        \"events\": {\n            \"uuid\": \"6e54a1a8-99ec-45a1-9c9e-61c01f89117b\",\n            \"description\": \"Fecitecx 2023\",\n            \"initial_date\": \"2023-10-02 00:00:00\",\n            \"final_date\": \"2023-10-03 23:59:59\",\n            \"role\": {\n                \"uuid\": \"4ace9486-e99e-4768-beaf-c4372ad1d3df\",\n                \"name\": \"Administrador\",\n                \"searchable\": \"administrator\"\n            }\n        },\n        \"knowledgeArea\": [\n            {\n                \"id\": 1,\n                \"description\": \"Ci\u00eancias Biol\u00f3gicas e da Sa\u00fade\",\n                \"prefix\": \"CBS\"\n            },\n            {\n                \"id\": 2,\n                \"description\": \"Ci\u00eancias Exatas e da Terra\",\n                \"prefix\": \"CET\"\n            },\n            {\n                \"id\": 3,\n                \"description\": \"Ci\u00eancias Humanas, Sociais Aplicadas e Lingu\u00edstica e Artes\",\n                \"prefix\": \"CHSAL\"\n            },\n            {\n                \"id\": 4,\n                \"description\": \"Ci\u00eancias Agr\u00e1rias e Engenharias\",\n                \"prefix\": \"CAE\"\n            },\n            {\n                \"id\": 5,\n                \"description\": \"Multidisciplinar\",\n                \"prefix\": \"MDIS\"\n            }\n        ]\n    }\n}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\n    \"message\": \"Usu\u00e1rio n\u00e3o encontrado!\"\n}",
+                            "name": "Usu\u00e1rio n\u00e3o encontrado!"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\n    \"message\": \"Falha ao validar os campos\",\n    \"validation_error\": \"email deve ser um endere\u00e7o de e-mail v\u00e1lido.\"\n}",
+                            "name": "Email inv\u00e1lido."
                         }
                     ]
                 }

@@ -25,10 +25,11 @@ class LoginResource extends JsonResource
         }
 
         return [
-            'uuid'           => $this->uuid,
-            'name'           => $this->name,
-            'email'          => $this->email,
-            'knowledgeAreas' => $knowledgeAreas,
+            'uuid'               => $this->uuid,
+            'name'               => $this->name,
+            'email'              => $this->email,
+            'temporary_password' => $this->temporary_password,
+            'knowledgeAreas'     => $knowledgeAreas,
         ];
     }
 }

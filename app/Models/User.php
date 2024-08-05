@@ -30,6 +30,7 @@ class User extends Authenticatable implements JWTSubject
         'contact',
         'document',
         'password',
+        'temporary_password',
     ];
 
     /**
@@ -55,6 +56,11 @@ class User extends Authenticatable implements JWTSubject
     public function knowledgeArea(): BelongsToMany
     {
         return $this->belongsToMany(KnowledgeArea::class, 'user_knowledge_areas', 'user_uuid', 'knowledge_area_id', 'uuid', 'id');
+    }
+
+    public function events(): BelongsToMany
+    {
+        return $this->belongsToMany(Event::class, 'user_role_event', 'user_uuid', 'event_uuid', 'uuid', 'uuid');
     }
 
     public function getJWTIdentifier()

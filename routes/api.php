@@ -58,5 +58,8 @@ Route::middleware('auth:api')->group(function () {
 
     Route::prefix('/user')->group(function () {
         Route::post('/createEvaluator', [UserController::class, 'createEvaluator'])->name('user.create-evaluator')->middleware('permission:users.create');
+        Route::post('/changePassword', [AuthController::class, 'changeOnlineUserPassword'])->name('user.change-own-password');
+        Route::get('/email/{email}', [UserController::class, 'verifyUserByEmail'])->name('user.find-by-email')->middleware('permission:users.create');
+        Route::put('/{uuid}', [UserController::class, 'editUserInfo'])->name('user.edit-user-info')->middleware('permission:users.update');
     });
 });

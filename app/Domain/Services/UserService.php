@@ -7,6 +7,8 @@ use App\Domain\Repositories\KnowledgeAreaRepository;
 use App\Domain\Repositories\UserRepository;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
 class UserService
@@ -33,6 +35,17 @@ class UserService
         ];
     }
 
+    public function verifyUserByEmail(string $email): ?User
+    {
+        $user = $this->userRepository->getUserDataByEmail($email);
+
+        if (is_null($user)) {
+            throw new NotFoundHttpException(__('exception.user.not_found'));
+        }
+
+        return $user;
+    }
+
     public function import(array $attributes): User
     {
         $user = $this->userRepository
@@ -57,6 +70,48 @@ class UserService
                 RoleEnum::EVALUATOR,
             );
         }
+
+        return $user;
+    }
+
+    public function editUserInfo(array $attributes): User
+    {
+        $user = $this->userRepository->findOneBy('uuid', $attributes['uuid']);
+
+        if (!$user) {
+            throw new NotFoundHttpException(__('exception.user.not_found'));
+        }
+
+        if ($attributes['change_password']) {
+            $attributes['password']           = Hash::make('0465');
+            $attributes['temporary_password'] = true;
+        }
+
+        $user->fill($attributes)->save();
+
+        if (array_key_exists('knowledge_areas', $attributes) && !empty($attributes['knowledgeAreas'])) {
+            $this->knowledgeAreaRepository->syncForUser($attributes['knowledgeAreas'], $user->uuid);
+        }
+
+        return $user->load(['knowledgeArea']);
+    }
+
+    public function changeUserPassword(string $userUuid, string $newPassword, bool $isTemporaryPass = false): User
+    {
+        $user = $this->userRepository->findOneBy('uuid', $userUuid);
+
+        if (!$user) {
+            throw new NotFoundHttpException(__('exception.user.not_found'));
+        }
+
+//        if ($isTemporaryPass && !$user->temporary_password) {
+//
+//        }
+
+        $user->fill([
+            'password'           => Hash::make($newPassword),
+            'temporary_password' => !$user->temporary_password,
+        ])->save();
 
         return $user;
     }
