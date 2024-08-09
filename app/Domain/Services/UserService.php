@@ -4,10 +4,14 @@ namespace App\Domain\Services;
 
 use App\Domain\Enum\RoleEnum;
 use App\Domain\Repositories\KnowledgeAreaRepository;
+use App\Domain\Repositories\PasswordTokenRepository;
 use App\Domain\Repositories\UserRepository;
+use App\Mail\GenerateTokenResetPasswordMail;
+use App\Models\PasswordToken;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
@@ -15,6 +19,7 @@ class UserService
 {
     public function __construct(
         private UserRepository          $userRepository,
+        private PasswordTokenRepository $passwordTokenRepository,
         private KnowledgeAreaRepository $knowledgeAreaRepository,
     ) {}
 
@@ -96,6 +101,32 @@ class UserService
         return $user->load(['knowledgeArea']);
     }
 
+    private function saveTokenResetPassword(User $user): PasswordToken
+    {
+        $tokenData = $this->passwordTokenRepository->findOneBy('email', $user->email);
+
+        if ($tokenData) {
+            throw new UnauthorizedHttpException('', __('exception.token_password.already_requested'));
+        }
+
+        $userPass = $this->userRepository->findOneBy('uuid', $user->uuid)->makeVisible(['password'])->password;
+
+        $token = substr(md5($user->name . $userPass), 0, 5);
+
+        return $this->passwordTokenRepository->create([
+            'token' => $token,
+            'email' => $user->email,
+        ]);
+    }
+
+    public function sendEmailResetPassword(User $user)
+    {
+        $tokenData = $this->saveTokenResetPassword($user);
+
+        Mail::to($user->email)
+            ->queue(new GenerateTokenResetPasswordMail($tokenData, $user));
+    }
+
     public function changeUserPassword(string $userUuid, string $newPassword, bool $isTemporaryPass = false): User
     {
         $user = $this->userRepository->findOneBy('uuid', $userUuid);
@@ -104,14 +135,29 @@ class UserService
             throw new NotFoundHttpException(__('exception.user.not_found'));
         }
 
-//        if ($isTemporaryPass && !$user->temporary_password) {
-//
-//        }
+        if ($isTemporaryPass && !$user->temporary_password) {
+            throw new UnauthorizedHttpException('', __('exception.user.dont_has_temporary_password'));
+        }
 
         $user->fill([
             'password'           => Hash::make($newPassword),
             'temporary_password' => !$user->temporary_password,
         ])->save();
+
+        $this->passwordTokenRepository
+            ->findOneBy('email', $user->email)
+            ->delete();
+
+        return $user;
+    }
+
+    public function findOneBy(string $field, mixed $value, string $operator = '='): User
+    {
+        $user = $this->userRepository->findOneBy($field, $value, $operator);
+
+        if (!$user) {
+            throw new NotFoundHttpException(__('exception.user.not_found'));
+        }
 
         return $user;
     }

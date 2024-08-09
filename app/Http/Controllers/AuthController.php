@@ -3,17 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Domain\Services\EventService;
+use App\Domain\Services\PasswordTokenService;
 use App\Domain\Services\PermissionService;
 use App\Domain\Services\RoleService;
 use App\Domain\Services\UserService;
 use App\Http\Requests\Auth\ChangeOnlineUserPasswordRequest;
+use App\Http\Requests\Auth\ChangeUserPasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Http\Requests\Auth\SavePermissionsByEventRequest;
 use App\Http\Resources\Auth\LoginResource;
 use App\Http\Resources\Auth\PermissionsByEventResource;
 use App\Http\Resources\Auth\RoleAndPermissionsResource;
+use App\Mail\GenerateTokenResetPasswordMail;
+use Illuminate\Http\Client\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redis;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -30,10 +36,9 @@ class AuthController extends Controller
 {
 
     public function __construct(
-        private UserService       $userService,
-        private EventService      $eventService,
-        private PermissionService $permissionService,
-        private RoleService       $roleService,
+        private UserService          $userService,
+        private EventService         $eventService,
+        private PasswordTokenService $passwordTokenService,
     ) {}
 
     /**
@@ -70,6 +75,12 @@ class AuthController extends Controller
             $user  = new LoginResource(auth()->user());
 
             setRedisSession($user->jsonSerialize());
+
+            if (in_array($email, ['copei@example.com', 'serti@example.com'])) {
+                $events    = $this->eventService->listUserEvents($user->uuid);
+                $eventUuid = $events->shuffle()->first()->event_uuid;
+                $this->eventService->saveEventPermission($eventUuid);
+            }
 
             return $this->buildSuccessResponse(
                 __('message.auth.success'),
@@ -137,32 +148,7 @@ class AuthController extends Controller
     public function savePermissionsByEvent(SavePermissionsByEventRequest $request): JsonResponse
     {
         try {
-            $this->eventService->saveEventToSession($request->get('event_uuid'));
-
-            $session = getRedisSession();
-
-            $eventUuid = $session['event']['event_uuid'];
-            $role      = $this->roleService->findRoleByEventUuid($eventUuid);
-
-            addToRedisSession('role', $role);
-
-            $permissions = $this->permissionService->findPermissionsByEventAndRole($eventUuid, $role->uuid);
-
-            $permissions = PermissionsByEventResource::collection($permissions);
-
-            $permissionsFormatted = '{' . str_replace([
-                    '{',
-                    '}',
-                ], '', substr(json_encode($permissions->jsonSerialize()), 1, -1)) . '}';
-
-            $permissionsArrayFormatted = json_decode($permissionsFormatted, true);
-
-            addToRedisSession('permissions', $permissionsArrayFormatted);
-
-            $rolePermissions = [
-                'role'        => $role,
-                'permissions' => $permissionsArrayFormatted,
-            ];
+            $rolePermissions = $this->eventService->saveEventPermission($request->get('event_uuid'));
 
             return $this->buildSuccessResponse(__('message.auth.permissions_success'), new RoleAndPermissionsResource($rolePermissions));
         } catch (NotFoundHttpException $exception) {
@@ -176,14 +162,14 @@ class AuthController extends Controller
     {
         try {
             DB::beginTransaction();
-                $data     = $request->validated();
-                $newPassword = $data['new_password'];
+            $data        = $request->validated();
+            $newPassword = $data['new_password'];
 
-                $userSession = getRedisSession();
-                $userOnlineUuid = $userSession['uuid'];
-                $userOnlineIsTemporaryPassword = $userSession['temporary_password'];
+            $userSession                   = getRedisSession();
+            $userOnlineUuid                = $userSession['uuid'];
+            $userOnlineIsTemporaryPassword = $userSession['temporary_password'];
 
-                $this->userService->changeUserPassword($userOnlineUuid, $newPassword, $userOnlineIsTemporaryPassword);
+            $this->userService->changeUserPassword($userOnlineUuid, $newPassword, $userOnlineIsTemporaryPassword);
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();
@@ -191,5 +177,39 @@ class AuthController extends Controller
         }
 
         return $this->buildSuccessResponse(__('message.user.password_changed'), []);
+    }
+
+    public function resetPassword(ResetPasswordRequest $request): JsonResponse
+    {
+        try {
+            $data = $request->validated();
+
+            $userData = $this->userService->findOneBy('email', $data['email']);
+
+            $this->userService->sendEmailResetPassword($userData);
+            return $this->buildSuccessResponse('Email enviado!');
+        } catch (NotFoundHttpException $exception) {
+            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_NOT_FOUND);
+        } catch (UnauthorizedHttpException $exception) {
+            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
+        }
+    }
+
+    public function changeUserPassword(ChangeUserPasswordRequest $request): JsonResponse
+    {
+        try {
+            DB::beginTransaction();
+            $data = $request->validated();
+
+            $this->passwordTokenService->validateToken($data['token'], $data['email']);
+            $user = $this->userService->findOneBy('email', $request['email']);
+
+            $this->userService->changeUserPassword($user->uuid, $request['new_password']);
+            DB::commit();
+            return $this->buildSuccessResponse(__('teste'), []);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
     }
 }

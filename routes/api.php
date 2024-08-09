@@ -16,6 +16,8 @@ Route::get('/ping', function () {
 
 Route::prefix('/auth')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->name('auth.login');
+    Route::post('/resetPass', [AuthController::class, 'resetPassword'])->name('auth.reset-password');
+    Route::post('/changePassword', [AuthController::class, 'changeUserPassword'])->name('auth.change-password');
 });
 
 Route::middleware('auth:api')->group(function () {

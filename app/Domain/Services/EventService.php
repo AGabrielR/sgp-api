@@ -3,6 +3,7 @@
 namespace App\Domain\Services;
 
 use App\Domain\Repositories\EventRepository;
+use App\Http\Resources\Auth\PermissionsByEventResource;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
@@ -12,7 +13,9 @@ use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 class EventService
 {
     public function __construct(
-        private EventRepository $eventRepository,
+        private EventRepository   $eventRepository,
+        private RoleService       $roleService,
+        private PermissionService $permissionService,
     ) {}
 
     public function create(array $attributes): Model
@@ -45,5 +48,35 @@ class EventService
         }
 
         addToRedisSession('event', $event->toArray());
+    }
+
+    public function saveEventPermission(string $eventUuid): array
+    {
+        $this->saveEventToSession($eventUuid);
+
+        $session = getRedisSession();
+
+        $eventUuid = $session['event']['event_uuid'];
+        $role      = $this->roleService->findRoleByEventUuid($eventUuid);
+
+        addToRedisSession('role', $role);
+
+        $permissions = $this->permissionService->findPermissionsByEventAndRole($eventUuid, $role->uuid);
+
+        $permissions = PermissionsByEventResource::collection($permissions);
+
+        $permissionsFormatted = '{' . str_replace([
+                '{',
+                '}',
+            ], '', substr(json_encode($permissions->jsonSerialize()), 1, -1)) . '}';
+
+        $permissionsArrayFormatted = json_decode($permissionsFormatted, true);
+
+        addToRedisSession('permissions', $permissionsArrayFormatted);
+
+        return [
+            'role'        => $role,
+            'permissions' => $permissionsArrayFormatted,
+        ];
     }
 }
