@@ -29,42 +29,42 @@ endpoints:
         name: event_uuid
         description: validation.uuid.
         required: true
-        example: 9c3749ba-3913-3de4-909f-0d282a3875a6
+        example: 0ec03fa2-72b5-38ae-9be2-80c4aee273ed
         type: string
         custom: []
       name:
         name: name
         description: ''
         required: true
-        example: in
+        example: nam
         type: string
         custom: []
       email:
         name: email
         description: ''
         required: true
-        example: wwest@example.com
+        example: fmante@example.org
         type: string
         custom: []
       contact:
         name: contact
         description: 'value deve ter 11 caracteres.'
         required: true
-        example: mjscjcfmcbs
+        example: ydpxcitdxvf
         type: string
         custom: []
       document:
         name: document
         description: ''
         required: true
-        example: eum
+        example: harum
         type: string
         custom: []
       password:
         name: password
         description: 'value deve ter 4 caracteres.'
         required: true
-        example: lrae
+        example: wtml
         type: string
         custom: []
       knowledgeAreas:
@@ -72,25 +72,25 @@ endpoints:
         description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
         required: true
         example:
-          - '1'
+          - '4'
         type: 'string[]'
         custom: []
     cleanBodyParameters:
-      event_uuid: 9c3749ba-3913-3de4-909f-0d282a3875a6
-      name: in
-      email: wwest@example.com
-      contact: mjscjcfmcbs
-      document: eum
-      password: lrae
+      event_uuid: 0ec03fa2-72b5-38ae-9be2-80c4aee273ed
+      name: nam
+      email: fmante@example.org
+      contact: ydpxcitdxvf
+      document: harum
+      password: wtml
       knowledgeAreas:
-        - '1'
+        - '4'
     fileParameters: []
     responses: []
     responseFields: []
     auth:
       - headers
       - Authorization
-      - 'Bearer gVh6kE6eDvb41d8P5ac3afZ'
+      - 'Bearer b4da1EDP6k35chZeaVg68fv'
     controller: null
     method: null
     route: null
@@ -98,7 +98,7 @@ endpoints:
   -
     httpMethods:
       - GET
-    uri: 'api/user/{email}'
+    uri: 'api/user/email/{email}'
     metadata:
       groupName: User
       groupDescription: ''
@@ -208,7 +208,107 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer PaeD6k61ZEahcVvg38bd45f'
+      - 'Bearer eV1Z58Eabv6h6P4dcgka3fD'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - PUT
+    uri: 'api/user/{uuid}'
+    metadata:
+      groupName: User
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      uuid:
+        name: uuid
+        description: ''
+        required: true
+        example: 83308834-d7a6-30ec-96f8-0c86c951df67
+        type: string
+        custom: []
+    cleanUrlParameters:
+      uuid: 83308834-d7a6-30ec-96f8-0c86c951df67
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      uuid:
+        name: uuid
+        description: validation.uuid.
+        required: true
+        example: 66d14297-4e2c-33c9-9dfd-bcdfd6df3510
+        type: string
+        custom: []
+      name:
+        name: name
+        description: ''
+        required: true
+        example: omnis
+        type: string
+        custom: []
+      email:
+        name: email
+        description: 'value deve ser um endereço de e-mail válido.'
+        required: true
+        example: gwen.mccullough@example.org
+        type: string
+        custom: []
+      contact:
+        name: contact
+        description: 'value deve ter 11 dígitos.'
+        required: true
+        example: '92262620629'
+        type: string
+        custom: []
+      document:
+        name: document
+        description: ''
+        required: false
+        example: 362.239797
+        type: number
+        custom: []
+      knowledge_areas:
+        name: knowledge_areas
+        description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
+        required: false
+        example:
+          - '1'
+        type: 'integer[]'
+        custom: []
+      change_password:
+        name: change_password
+        description: ''
+        required: true
+        example: false
+        type: boolean
+        custom: []
+    cleanBodyParameters:
+      uuid: 66d14297-4e2c-33c9-9dfd-bcdfd6df3510
+      name: omnis
+      email: gwen.mccullough@example.org
+      contact: '92262620629'
+      document: 362.239797
+      knowledge_areas:
+        - '1'
+      change_password: false
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer hPZ64fEaV5agDvk8cd63eb1'
     controller: null
     method: null
     route: null

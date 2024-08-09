@@ -76,6 +76,106 @@ endpoints:
   -
     httpMethods:
       - POST
+    uri: api/auth/resetPass
+    metadata:
+      groupName: Authentication
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        name: email
+        description: 'value deve ser um endereço de e-mail válido.'
+        required: true
+        example: qhermiston@example.com
+        type: string
+        custom: []
+    cleanBodyParameters:
+      email: qhermiston@example.com
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: api/auth/changePassword
+    metadata:
+      groupName: Authentication
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        name: email
+        description: 'value deve ser um endereço de e-mail válido.'
+        required: true
+        example: iferry@example.com
+        type: string
+        custom: []
+      token:
+        name: token
+        description: ''
+        required: true
+        example: numquam
+        type: string
+        custom: []
+      new_password:
+        name: new_password
+        description: ''
+        required: true
+        example: quis
+        type: string
+        custom: []
+      new_password_confirm:
+        name: new_password_confirm
+        description: 'The value and <code>new_password</code> must match.'
+        required: true
+        example: accusantium
+        type: string
+        custom: []
+    cleanBodyParameters:
+      email: iferry@example.com
+      token: numquam
+      new_password: quis
+      new_password_confirm: accusantium
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
     uri: api/event/savePermissions
     metadata:
       groupName: Authentication
@@ -163,7 +263,45 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer faEh5eZ1P6k6c8bdg4vV3Da'
+      - 'Bearer 61gae8k4ZEb5vPa6h3fdDVc'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: api/user/changePassword
+    metadata:
+      groupName: Authentication
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      new_password:
+        name: new_password
+        description: ''
+        required: true
+        example: rerum
+        type: string
+        custom: []
+    cleanBodyParameters:
+      new_password: rerum
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
     controller: null
     method: null
     route: null

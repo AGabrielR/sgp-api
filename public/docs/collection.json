@@ -9,8 +9,8 @@
         }
     ],
     "info": {
-        "name": "Laravel",
-        "_postman_id": "7d2e399d-de1b-4480-8a87-f5544d8061eb",
+        "name": "Sistema de Avalia\u00e7\u00e3o de Feiras",
+        "_postman_id": "67595cf8-470b-4e91-9b12-14707933d3ad",
         "description": "Documenta\u00e7\u00e3o da API de Avalia\u00e7\u00e3o de Projetos e Gerenciamento de Feiras de Ci\u00eancias",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -64,6 +64,68 @@
                     ]
                 },
                 {
+                    "name": "POST api\/auth\/resetPass",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/auth\/resetPass",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/auth\/resetPass"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"qhermiston@example.com\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST api\/auth\/changePassword",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/auth\/changePassword",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/auth\/changePassword"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"iferry@example.com\",\"token\":\"numquam\",\"new_password\":\"quis\",\"new_password_confirm\":\"accusantium\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
                     "name": "Save Permissions and Role by Event",
                     "request": {
                         "url": {
@@ -103,6 +165,37 @@
                             "name": "Sem acesso ao evento"
                         }
                     ]
+                },
+                {
+                    "name": "POST api\/user\/changePassword",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user\/changePassword",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user\/changePassword"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"new_password\":\"rerum\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
                 }
             ]
         },
@@ -191,7 +284,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"validationCode\":\"maxime\",\"project_uuid\":\"9a24b77b-3915-421a-9a38-64e6c87debf2\",\"evaluations\":[{\"sub_criterion_id\":1,\"score\":9.75}],\"validation_code\":\"d2c2e\"}"
+                            "raw": "{\"validationCode\":\"aliquam\",\"project_uuid\":\"9a24b77b-3915-421a-9a38-64e6c87debf2\",\"evaluations\":[{\"sub_criterion_id\":1,\"score\":9.75}],\"validation_code\":\"d2c2e\"}"
                         },
                         "description": ""
                     },
@@ -432,7 +525,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[8],\"event_uuid\":\"97ebbef1-ddd0-3600-ac71-d5ecff4052ac\"}"
+                            "raw": "{\"area_ids\":[6],\"event_uuid\":\"532f64e8-61c3-38fe-ab27-aaabfd737d1e\"}"
                         },
                         "description": "Apenas adiciona ao evento, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no evento, apenas ignora"
                     },
@@ -467,7 +560,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[18]}"
+                            "raw": "{\"area_ids\":[8]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio logado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -492,7 +585,7 @@
                                 {
                                     "id": "user_uuid",
                                     "key": "user_uuid",
-                                    "value": "f87b577c-f1a1-30d0-ac6d-0796617621f8",
+                                    "value": "0926a0b1-49e7-3e76-8574-9b2c61274dcb",
                                     "description": ""
                                 }
                             ]
@@ -510,7 +603,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[11]}"
+                            "raw": "{\"area_ids\":[2]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio especificado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -858,7 +951,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"event_uuid\":\"9c3749ba-3913-3de4-909f-0d282a3875a6\",\"name\":\"in\",\"email\":\"wwest@example.com\",\"contact\":\"mjscjcfmcbs\",\"document\":\"eum\",\"password\":\"lrae\",\"knowledgeAreas\":[\"1\"]}"
+                            "raw": "{\"event_uuid\":\"0ec03fa2-72b5-38ae-9be2-80c4aee273ed\",\"name\":\"nam\",\"email\":\"fmante@example.org\",\"contact\":\"ydpxcitdxvf\",\"document\":\"harum\",\"password\":\"wtml\",\"knowledgeAreas\":[\"4\"]}"
                         },
                         "description": ""
                     },
@@ -869,9 +962,9 @@
                     "request": {
                         "url": {
                             "host": "{{baseUrl}}",
-                            "path": "api\/user\/:email",
+                            "path": "api\/user\/email\/:email",
                             "query": [],
-                            "raw": "{{baseUrl}}\/api\/user\/:email",
+                            "raw": "{{baseUrl}}\/api\/user\/email\/:email",
                             "variable": [
                                 {
                                     "id": "email",
@@ -915,6 +1008,42 @@
                             "name": "Email inv\u00e1lido."
                         }
                     ]
+                },
+                {
+                    "name": "PUT api\/user\/{uuid}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user\/:uuid",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user\/:uuid",
+                            "variable": [
+                                {
+                                    "id": "uuid",
+                                    "key": "uuid",
+                                    "value": "83308834-d7a6-30ec-96f8-0c86c951df67",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"uuid\":\"66d14297-4e2c-33c9-9dfd-bcdfd6df3510\",\"name\":\"omnis\",\"email\":\"gwen.mccullough@example.org\",\"contact\":\"92262620629\",\"document\":362.239797,\"knowledge_areas\":[\"1\"],\"change_password\":false}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
                 }
             ]
         }

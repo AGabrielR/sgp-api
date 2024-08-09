@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Laravel
+  title: 'Sistema de Avaliação de Feiras'
   description: 'Documentação da API de Avaliação de Projetos e Gerenciamento de Feiras de Ciências'
   version: 1.0.0
 servers:
@@ -90,6 +90,67 @@ paths:
               required:
                 - email
                 - password
+      security: []
+  /api/auth/resetPass:
+    post:
+      summary: ''
+      operationId: postApiAuthResetPass
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'value deve ser um endereço de e-mail válido.'
+                  example: qhermiston@example.com
+              required:
+                - email
+      security: []
+  /api/auth/changePassword:
+    post:
+      summary: ''
+      operationId: postApiAuthChangePassword
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'value deve ser um endereço de e-mail válido.'
+                  example: iferry@example.com
+                token:
+                  type: string
+                  description: ''
+                  example: numquam
+                new_password:
+                  type: string
+                  description: ''
+                  example: quis
+                new_password_confirm:
+                  type: string
+                  description: 'The value and <code>new_password</code> must match.'
+                  example: accusantium
+              required:
+                - email
+                - token
+                - new_password
+                - new_password_confirm
       security: []
   /api/event/savePermissions:
     post:
@@ -240,6 +301,29 @@ paths:
                   example: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
               required:
                 - event_uuid
+  /api/user/changePassword:
+    post:
+      summary: ''
+      operationId: postApiUserChangePassword
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                new_password:
+                  type: string
+                  description: ''
+                  example: rerum
+              required:
+                - new_password
+      security: []
   /api/ping:
     get:
       summary: ''
@@ -317,7 +401,7 @@ paths:
                 validationCode:
                   type: string
                   description: ''
-                  example: maxime
+                  example: aliquam
                 project_uuid:
                   type: string
                   description: 'Uuid do projeto o qual vai ser avaliado.'
@@ -755,13 +839,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 8
+                    - 6
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 97ebbef1-ddd0-3600-ac71-d5ecff4052ac
+                  example: 532f64e8-61c3-38fe-ab27-aaabfd737d1e
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -807,7 +891,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 18
+                    - 8
                   items:
                     type: integer
               required:
@@ -855,7 +939,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 11
+                    - 2
                   items:
                     type: integer
               required:
@@ -865,7 +949,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: f87b577c-f1a1-30d0-ac6d-0796617621f8
+        example: 0926a0b1-49e7-3e76-8574-9b2c61274dcb
         required: true
         schema:
           type: string
@@ -1577,32 +1661,32 @@ paths:
                 event_uuid:
                   type: string
                   description: validation.uuid.
-                  example: 9c3749ba-3913-3de4-909f-0d282a3875a6
+                  example: 0ec03fa2-72b5-38ae-9be2-80c4aee273ed
                 name:
                   type: string
                   description: ''
-                  example: in
+                  example: nam
                 email:
                   type: string
                   description: ''
-                  example: wwest@example.com
+                  example: fmante@example.org
                 contact:
                   type: string
                   description: 'value deve ter 11 caracteres.'
-                  example: mjscjcfmcbs
+                  example: ydpxcitdxvf
                 document:
                   type: string
                   description: ''
-                  example: eum
+                  example: harum
                 password:
                   type: string
                   description: 'value deve ter 4 caracteres.'
-                  example: lrae
+                  example: wtml
                 knowledgeAreas:
                   type: array
                   description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
                   example:
-                    - '1'
+                    - '4'
                   items:
                     type: string
               required:
@@ -1613,7 +1697,7 @@ paths:
                 - document
                 - password
                 - knowledgeAreas
-  '/api/user/{email}':
+  '/api/user/email/{email}':
     get:
       summary: 'Verify By Email'
       operationId: verifyByEmail
@@ -1670,6 +1754,75 @@ paths:
         name: email
         description: 'O email que você está buscando um usuário.'
         example: email@example.com
+        required: true
+        schema:
+          type: string
+  '/api/user/{uuid}':
+    put:
+      summary: ''
+      operationId: putApiUserUuid
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                uuid:
+                  type: string
+                  description: validation.uuid.
+                  example: 66d14297-4e2c-33c9-9dfd-bcdfd6df3510
+                name:
+                  type: string
+                  description: ''
+                  example: omnis
+                email:
+                  type: string
+                  description: 'value deve ser um endereço de e-mail válido.'
+                  example: gwen.mccullough@example.org
+                contact:
+                  type: string
+                  description: 'value deve ter 11 dígitos.'
+                  example: '92262620629'
+                document:
+                  type: number
+                  description: ''
+                  example: 362.239797
+                knowledge_areas:
+                  type: array
+                  description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
+                  example:
+                    - '1'
+                  items:
+                    type: integer
+                change_password:
+                  type: boolean
+                  description: ''
+                  example: false
+              required:
+                - uuid
+                - name
+                - email
+                - contact
+                - change_password
+    parameters:
+      -
+        in: path
+        name: uuid
+        description: ''
+        example: 83308834-d7a6-30ec-96f8-0c86c951df67
         required: true
         schema:
           type: string

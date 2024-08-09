@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <title>Laravel Documentation</title>
+    <title>Sistema de Avaliação de Feiras Documentation</title>
 
     <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
 
@@ -74,8 +74,17 @@
                                                     <li class="tocify-item level-2" data-unique="authentication-POSTapi-auth-login">
                                 <a href="#authentication-POSTapi-auth-login">Sign-in</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="authentication-POSTapi-auth-resetPass">
+                                <a href="#authentication-POSTapi-auth-resetPass">POST api/auth/resetPass</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="authentication-POSTapi-auth-changePassword">
+                                <a href="#authentication-POSTapi-auth-changePassword">POST api/auth/changePassword</a>
+                            </li>
                                                                                 <li class="tocify-item level-2" data-unique="authentication-POSTapi-event-savePermissions">
                                 <a href="#authentication-POSTapi-event-savePermissions">Save Permissions and Role by Event</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="authentication-POSTapi-user-changePassword">
+                                <a href="#authentication-POSTapi-user-changePassword">POST api/user/changePassword</a>
                             </li>
                                                                         </ul>
                             </ul>
@@ -176,8 +185,11 @@
                                                     <li class="tocify-item level-2" data-unique="user-POSTapi-user-createEvaluator">
                                 <a href="#user-POSTapi-user-createEvaluator">POST api/user/createEvaluator</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="user-GETapi-user--email-">
-                                <a href="#user-GETapi-user--email-">Verify By Email</a>
+                                                                                <li class="tocify-item level-2" data-unique="user-GETapi-user-email--email-">
+                                <a href="#user-GETapi-user-email--email-">Verify By Email</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="user-PUTapi-user--uuid-">
+                                <a href="#user-PUTapi-user--uuid-">PUT api/user/{uuid}</a>
                             </li>
                                                                         </ul>
                             </ul>
@@ -190,7 +202,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: July 24, 2024</li>
+        <li>Last updated: August 9, 2024</li>
     </ul>
 </div>
 
@@ -383,6 +395,303 @@ You can check the Dev Tools console for debugging information.</code></pre>
                data-component="body">
     <br>
 <p>A senha do usuário que está tentando autenticar. Example: <code>password</code></p>
+        </div>
+        </form>
+
+                    <h2 id="authentication-POSTapi-auth-resetPass">POST api/auth/resetPass</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-POSTapi-auth-resetPass">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/auth/resetPass" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"email\": \"qhermiston@example.com\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/auth/resetPass"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "email": "qhermiston@example.com"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-auth-resetPass">
+</span>
+<span id="execution-results-POSTapi-auth-resetPass" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-auth-resetPass"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-auth-resetPass"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-auth-resetPass" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-auth-resetPass">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-auth-resetPass" data-method="POST"
+      data-path="api/auth/resetPass"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-auth-resetPass', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-auth-resetPass"
+                    onclick="tryItOut('POSTapi-auth-resetPass');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-auth-resetPass"
+                    onclick="cancelTryOut('POSTapi-auth-resetPass');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-auth-resetPass"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/auth/resetPass</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-auth-resetPass"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-auth-resetPass"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="email"                data-endpoint="POSTapi-auth-resetPass"
+               value="qhermiston@example.com"
+               data-component="body">
+    <br>
+<p>value deve ser um endereço de e-mail válido. Example: <code>qhermiston@example.com</code></p>
+        </div>
+        </form>
+
+                    <h2 id="authentication-POSTapi-auth-changePassword">POST api/auth/changePassword</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-POSTapi-auth-changePassword">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/auth/changePassword" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"email\": \"iferry@example.com\",
+    \"token\": \"numquam\",
+    \"new_password\": \"quis\",
+    \"new_password_confirm\": \"accusantium\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/auth/changePassword"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "email": "iferry@example.com",
+    "token": "numquam",
+    "new_password": "quis",
+    "new_password_confirm": "accusantium"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-auth-changePassword">
+</span>
+<span id="execution-results-POSTapi-auth-changePassword" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-auth-changePassword"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-auth-changePassword"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-auth-changePassword" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-auth-changePassword">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-auth-changePassword" data-method="POST"
+      data-path="api/auth/changePassword"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-auth-changePassword', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-auth-changePassword"
+                    onclick="tryItOut('POSTapi-auth-changePassword');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-auth-changePassword"
+                    onclick="cancelTryOut('POSTapi-auth-changePassword');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-auth-changePassword"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/auth/changePassword</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-auth-changePassword"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-auth-changePassword"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="email"                data-endpoint="POSTapi-auth-changePassword"
+               value="iferry@example.com"
+               data-component="body">
+    <br>
+<p>value deve ser um endereço de e-mail válido. Example: <code>iferry@example.com</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>token</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="token"                data-endpoint="POSTapi-auth-changePassword"
+               value="numquam"
+               data-component="body">
+    <br>
+<p>Example: <code>numquam</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>new_password</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="new_password"                data-endpoint="POSTapi-auth-changePassword"
+               value="quis"
+               data-component="body">
+    <br>
+<p>Example: <code>quis</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>new_password_confirm</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="new_password_confirm"                data-endpoint="POSTapi-auth-changePassword"
+               value="accusantium"
+               data-component="body">
+    <br>
+<p>The value and <code>new_password</code> must match. Example: <code>accusantium</code></p>
         </div>
         </form>
 
@@ -585,6 +894,135 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
+                    <h2 id="authentication-POSTapi-user-changePassword">POST api/user/changePassword</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-POSTapi-user-changePassword">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/user/changePassword" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"new_password\": \"rerum\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/user/changePassword"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "new_password": "rerum"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-user-changePassword">
+</span>
+<span id="execution-results-POSTapi-user-changePassword" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-user-changePassword"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-user-changePassword"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-user-changePassword" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-user-changePassword">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-user-changePassword" data-method="POST"
+      data-path="api/user/changePassword"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-user-changePassword', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-user-changePassword"
+                    onclick="tryItOut('POSTapi-user-changePassword');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-user-changePassword"
+                    onclick="cancelTryOut('POSTapi-user-changePassword');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-user-changePassword"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/user/changePassword</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-user-changePassword"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-user-changePassword"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>new_password</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="new_password"                data-endpoint="POSTapi-user-changePassword"
+               value="rerum"
+               data-component="body">
+    <br>
+<p>Example: <code>rerum</code></p>
+        </div>
+        </form>
+
                 <h1 id="endpoints">Endpoints</h1>
 
     
@@ -750,7 +1188,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"validationCode\": \"maxime\",
+    \"validationCode\": \"aliquam\",
     \"project_uuid\": \"9a24b77b-3915-421a-9a38-64e6c87debf2\",
     \"evaluations\": [
         {
@@ -775,7 +1213,7 @@ const headers = {
 };
 
 let body = {
-    "validationCode": "maxime",
+    "validationCode": "aliquam",
     "project_uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
     "evaluations": [
         {
@@ -902,10 +1340,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="validationCode"                data-endpoint="POSTapi-evaluation"
-               value="maxime"
+               value="aliquam"
                data-component="body">
     <br>
-<p>Example: <code>maxime</code></p>
+<p>Example: <code>aliquam</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>project_uuid</code></b>&nbsp;&nbsp;
@@ -1849,9 +2287,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        8
+        6
     ],
-    \"event_uuid\": \"97ebbef1-ddd0-3600-ac71-d5ecff4052ac\"
+    \"event_uuid\": \"532f64e8-61c3-38fe-ab27-aaabfd737d1e\"
 }"
 </code></pre></div>
 
@@ -1869,9 +2307,9 @@ const headers = {
 
 let body = {
     "area_ids": [
-        8
+        6
     ],
-    "event_uuid": "97ebbef1-ddd0-3600-ac71-d5ecff4052ac"
+    "event_uuid": "532f64e8-61c3-38fe-ab27-aaabfd737d1e"
 };
 
 fetch(url, {
@@ -1994,10 +2432,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
-               value="97ebbef1-ddd0-3600-ac71-d5ecff4052ac"
+               value="532f64e8-61c3-38fe-ab27-aaabfd737d1e"
                data-component="body">
     <br>
-<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>97ebbef1-ddd0-3600-ac71-d5ecff4052ac</code></p>
+<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>532f64e8-61c3-38fe-ab27-aaabfd737d1e</code></p>
         </div>
         </form>
 
@@ -2021,7 +2459,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        18
+        8
     ]
 }"
 </code></pre></div>
@@ -2040,7 +2478,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        18
+        8
     ]
 };
 
@@ -2174,13 +2612,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/knowledgeArea/syncUser/f87b577c-f1a1-30d0-ac6d-0796617621f8" \
+    "http://localhost/api/knowledgeArea/syncUser/0926a0b1-49e7-3e76-8574-9b2c61274dcb" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        11
+        2
     ]
 }"
 </code></pre></div>
@@ -2188,7 +2626,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/knowledgeArea/syncUser/f87b577c-f1a1-30d0-ac6d-0796617621f8"
+    "http://localhost/api/knowledgeArea/syncUser/0926a0b1-49e7-3e76-8574-9b2c61274dcb"
 );
 
 const headers = {
@@ -2199,7 +2637,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        11
+        2
     ]
 };
 
@@ -2310,10 +2748,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
-               value="f87b577c-f1a1-30d0-ac6d-0796617621f8"
+               value="0926a0b1-49e7-3e76-8574-9b2c61274dcb"
                data-component="url">
     <br>
-<p>Example: <code>f87b577c-f1a1-30d0-ac6d-0796617621f8</code></p>
+<p>Example: <code>0926a0b1-49e7-3e76-8574-9b2c61274dcb</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -3912,14 +4350,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"event_uuid\": \"9c3749ba-3913-3de4-909f-0d282a3875a6\",
-    \"name\": \"in\",
-    \"email\": \"wwest@example.com\",
-    \"contact\": \"mjscjcfmcbs\",
-    \"document\": \"eum\",
-    \"password\": \"lrae\",
+    \"event_uuid\": \"0ec03fa2-72b5-38ae-9be2-80c4aee273ed\",
+    \"name\": \"nam\",
+    \"email\": \"fmante@example.org\",
+    \"contact\": \"ydpxcitdxvf\",
+    \"document\": \"harum\",
+    \"password\": \"wtml\",
     \"knowledgeAreas\": [
-        \"1\"
+        \"4\"
     ]
 }"
 </code></pre></div>
@@ -3937,14 +4375,14 @@ const headers = {
 };
 
 let body = {
-    "event_uuid": "9c3749ba-3913-3de4-909f-0d282a3875a6",
-    "name": "in",
-    "email": "wwest@example.com",
-    "contact": "mjscjcfmcbs",
-    "document": "eum",
-    "password": "lrae",
+    "event_uuid": "0ec03fa2-72b5-38ae-9be2-80c4aee273ed",
+    "name": "nam",
+    "email": "fmante@example.org",
+    "contact": "ydpxcitdxvf",
+    "document": "harum",
+    "password": "wtml",
     "knowledgeAreas": [
-        "1"
+        "4"
     ]
 };
 
@@ -4045,10 +4483,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-user-createEvaluator"
-               value="9c3749ba-3913-3de4-909f-0d282a3875a6"
+               value="0ec03fa2-72b5-38ae-9be2-80c4aee273ed"
                data-component="body">
     <br>
-<p>validation.uuid. Example: <code>9c3749ba-3913-3de4-909f-0d282a3875a6</code></p>
+<p>validation.uuid. Example: <code>0ec03fa2-72b5-38ae-9be2-80c4aee273ed</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
@@ -4056,10 +4494,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="name"                data-endpoint="POSTapi-user-createEvaluator"
-               value="in"
+               value="nam"
                data-component="body">
     <br>
-<p>Example: <code>in</code></p>
+<p>Example: <code>nam</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
@@ -4067,10 +4505,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="POSTapi-user-createEvaluator"
-               value="wwest@example.com"
+               value="fmante@example.org"
                data-component="body">
     <br>
-<p>Example: <code>wwest@example.com</code></p>
+<p>Example: <code>fmante@example.org</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>contact</code></b>&nbsp;&nbsp;
@@ -4078,10 +4516,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="contact"                data-endpoint="POSTapi-user-createEvaluator"
-               value="mjscjcfmcbs"
+               value="ydpxcitdxvf"
                data-component="body">
     <br>
-<p>value deve ter 11 caracteres. Example: <code>mjscjcfmcbs</code></p>
+<p>value deve ter 11 caracteres. Example: <code>ydpxcitdxvf</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>document</code></b>&nbsp;&nbsp;
@@ -4089,10 +4527,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="document"                data-endpoint="POSTapi-user-createEvaluator"
-               value="eum"
+               value="harum"
                data-component="body">
     <br>
-<p>Example: <code>eum</code></p>
+<p>Example: <code>harum</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -4100,10 +4538,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="password"                data-endpoint="POSTapi-user-createEvaluator"
-               value="lrae"
+               value="wtml"
                data-component="body">
     <br>
-<p>value deve ter 4 caracteres. Example: <code>lrae</code></p>
+<p>value deve ter 4 caracteres. Example: <code>wtml</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>knowledgeAreas</code></b>&nbsp;&nbsp;
@@ -4120,7 +4558,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
-                    <h2 id="user-GETapi-user--email-">Verify By Email</h2>
+                    <h2 id="user-GETapi-user-email--email-">Verify By Email</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -4128,13 +4566,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 
 
-<span id="example-requests-GETapi-user--email-">
+<span id="example-requests-GETapi-user-email--email-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/user/email@example.com" \
+    --get "http://localhost/api/user/email/email@example.com" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4142,7 +4580,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/user/email@example.com"
+    "http://localhost/api/user/email/email@example.com"
 );
 
 const headers = {
@@ -4158,7 +4596,7 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-user--email-">
+<span id="example-responses-GETapi-user-email--email-">
             <blockquote>
             <p>Example response (200):</p>
         </blockquote>
@@ -4236,43 +4674,43 @@ fetch(url, {
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-user--email-" hidden>
+<span id="execution-results-GETapi-user-email--email-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-user--email-"></span>:
+                id="execution-response-status-GETapi-user-email--email-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-user--email-"
+    <pre class="json"><code id="execution-response-content-GETapi-user-email--email-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-user--email-" hidden>
+<span id="execution-error-GETapi-user-email--email-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-user--email-">
+    <pre><code id="execution-error-message-GETapi-user-email--email-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-user--email-" data-method="GET"
-      data-path="api/user/{email}"
+<form id="form-GETapi-user-email--email-" data-method="GET"
+      data-path="api/user/email/{email}"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-user--email-', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-user-email--email-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-user--email-"
-                    onclick="tryItOut('GETapi-user--email-');">Try it out ⚡
+                    id="btn-tryout-GETapi-user-email--email-"
+                    onclick="tryItOut('GETapi-user-email--email-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-user--email-"
-                    onclick="cancelTryOut('GETapi-user--email-');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-user-email--email-"
+                    onclick="cancelTryOut('GETapi-user-email--email-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-user--email-"
+                    id="btn-executetryout-GETapi-user-email--email-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -4280,7 +4718,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/user/{email}</code></b>
+            <b><code>api/user/email/{email}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -4288,7 +4726,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-user--email-"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-user-email--email-"
                value="Bearer {YOUR_AUTH_KEY}"
                data-component="header">
     <br>
@@ -4299,7 +4737,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-user--email-"
+                              name="Content-Type"                data-endpoint="GETapi-user-email--email-"
                value="application/json"
                data-component="header">
     <br>
@@ -4310,7 +4748,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-user--email-"
+                              name="Accept"                data-endpoint="GETapi-user-email--email-"
                value="application/json"
                data-component="header">
     <br>
@@ -4322,13 +4760,262 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small>string</small>&nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="email"                data-endpoint="GETapi-user--email-"
+                              name="email"                data-endpoint="GETapi-user-email--email-"
                value="email@example.com"
                data-component="url">
     <br>
 <p>O email que você está buscando um usuário. Example: <code>email@example.com</code></p>
             </div>
                     </form>
+
+                    <h2 id="user-PUTapi-user--uuid-">PUT api/user/{uuid}</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-PUTapi-user--uuid-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "http://localhost/api/user/83308834-d7a6-30ec-96f8-0c86c951df67" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"uuid\": \"66d14297-4e2c-33c9-9dfd-bcdfd6df3510\",
+    \"name\": \"omnis\",
+    \"email\": \"gwen.mccullough@example.org\",
+    \"contact\": \"92262620629\",
+    \"document\": 362.239797,
+    \"knowledge_areas\": [
+        \"1\"
+    ],
+    \"change_password\": false
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/user/83308834-d7a6-30ec-96f8-0c86c951df67"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "uuid": "66d14297-4e2c-33c9-9dfd-bcdfd6df3510",
+    "name": "omnis",
+    "email": "gwen.mccullough@example.org",
+    "contact": "92262620629",
+    "document": 362.239797,
+    "knowledge_areas": [
+        "1"
+    ],
+    "change_password": false
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-user--uuid-">
+</span>
+<span id="execution-results-PUTapi-user--uuid-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-user--uuid-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-user--uuid-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-user--uuid-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-user--uuid-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-user--uuid-" data-method="PUT"
+      data-path="api/user/{uuid}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-user--uuid-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-user--uuid-"
+                    onclick="tryItOut('PUTapi-user--uuid-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-user--uuid-"
+                    onclick="cancelTryOut('PUTapi-user--uuid-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-user--uuid-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/user/{uuid}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-user--uuid-"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-user--uuid-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-user--uuid-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>uuid</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="uuid"                data-endpoint="PUTapi-user--uuid-"
+               value="83308834-d7a6-30ec-96f8-0c86c951df67"
+               data-component="url">
+    <br>
+<p>Example: <code>83308834-d7a6-30ec-96f8-0c86c951df67</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>uuid</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="uuid"                data-endpoint="PUTapi-user--uuid-"
+               value="66d14297-4e2c-33c9-9dfd-bcdfd6df3510"
+               data-component="body">
+    <br>
+<p>validation.uuid. Example: <code>66d14297-4e2c-33c9-9dfd-bcdfd6df3510</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="name"                data-endpoint="PUTapi-user--uuid-"
+               value="omnis"
+               data-component="body">
+    <br>
+<p>Example: <code>omnis</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="email"                data-endpoint="PUTapi-user--uuid-"
+               value="gwen.mccullough@example.org"
+               data-component="body">
+    <br>
+<p>value deve ser um endereço de e-mail válido. Example: <code>gwen.mccullough@example.org</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>contact</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="contact"                data-endpoint="PUTapi-user--uuid-"
+               value="92262620629"
+               data-component="body">
+    <br>
+<p>value deve ter 11 dígitos. Example: <code>92262620629</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>document</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="document"                data-endpoint="PUTapi-user--uuid-"
+               value="362.239797"
+               data-component="body">
+    <br>
+<p>Example: <code>362.239797</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>knowledge_areas</code></b>&nbsp;&nbsp;
+<small>integer[]</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="knowledge_areas[0]"                data-endpoint="PUTapi-user--uuid-"
+               data-component="body">
+        <input type="number" style="display: none"
+               name="knowledge_areas[1]"                data-endpoint="PUTapi-user--uuid-"
+               data-component="body">
+    <br>
+<p>Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>change_password</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+ &nbsp;
+                <label data-endpoint="PUTapi-user--uuid-" style="display: none">
+            <input type="radio" name="change_password"
+                   value="true"
+                   data-endpoint="PUTapi-user--uuid-"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="PUTapi-user--uuid-" style="display: none">
+            <input type="radio" name="change_password"
+                   value="false"
+                   data-endpoint="PUTapi-user--uuid-"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Example: <code>false</code></p>
+        </div>
+        </form>
 
             
 

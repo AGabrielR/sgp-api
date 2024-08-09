@@ -68,7 +68,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer EbP6acdkg1e3Z8h46faD5Vv'
+      - 'Bearer P5c6v1dEhVZ3ak6Dgaf4eb8'
     controller: null
     method: null
     route: null
@@ -142,7 +142,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer hfda4P6Zg68DaVekvb1E5c3'
+      - 'Bearer ad6efc1P5a8Eg4vDZkb3V6h'
     controller: null
     method: null
     route: null
@@ -174,20 +174,20 @@ endpoints:
         description: 'Array com os ids das áreas a serem adicionadas. Example 1'
         required: true
         example:
-          - 8
+          - 6
         type: 'integer[]'
         custom: []
       event_uuid:
         name: event_uuid
         description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
         required: false
-        example: 97ebbef1-ddd0-3600-ac71-d5ecff4052ac
+        example: 532f64e8-61c3-38fe-ab27-aaabfd737d1e
         type: string
         custom: []
     cleanBodyParameters:
       area_ids:
-        - 8
-      event_uuid: 97ebbef1-ddd0-3600-ac71-d5ecff4052ac
+        - 6
+      event_uuid: 532f64e8-61c3-38fe-ab27-aaabfd737d1e
     fileParameters: []
     responses:
       -
@@ -204,7 +204,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 13vVeba56DEk8d6gZcfh4aP'
+      - 'Bearer cPD5EeahaZ61df36k8gvbV4'
     controller: null
     method: null
     route: null
@@ -236,12 +236,12 @@ endpoints:
         description: 'Array com os ids das áreas a serem adicionadas. Example 1'
         required: true
         example:
-          - 18
+          - 8
         type: 'integer[]'
         custom: []
     cleanBodyParameters:
       area_ids:
-        - 18
+        - 8
     fileParameters: []
     responses:
       -
@@ -258,7 +258,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer khbeE4aZ6fDvcg3Pda65V81'
+      - 'Bearer 6aVDaf4khPEgc3vd51e6b8Z'
     controller: null
     method: null
     route: null
@@ -285,11 +285,11 @@ endpoints:
         name: user_uuid
         description: ''
         required: true
-        example: f87b577c-f1a1-30d0-ac6d-0796617621f8
+        example: 0926a0b1-49e7-3e76-8574-9b2c61274dcb
         type: string
         custom: []
     cleanUrlParameters:
-      user_uuid: f87b577c-f1a1-30d0-ac6d-0796617621f8
+      user_uuid: 0926a0b1-49e7-3e76-8574-9b2c61274dcb
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -298,12 +298,12 @@ endpoints:
         description: 'Array com os ids das áreas a serem adicionadas. Example 1'
         required: true
         example:
-          - 11
+          - 2
         type: 'integer[]'
         custom: []
     cleanBodyParameters:
       area_ids:
-        - 11
+        - 2
     fileParameters: []
     responses:
       -
@@ -320,7 +320,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ekfPEbv5Vh48Z16d6aac3Dg'
+      - 'Bearer a6cEPdZVakgb3eD54f6vh81'
     controller: null
     method: null
     route: null
