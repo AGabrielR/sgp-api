@@ -9,8 +9,8 @@ class CreateKnowledgeAreaRequest extends FormRequestAbstract
     public function rules(): array
     {
         return [
-            'prefix'      => 'required|string',
-            'description' => 'required|string|uppercase',
+            'prefix'      => 'required|string|uppercase',
+            'description' => 'required|string',
         ];
     }
 }
