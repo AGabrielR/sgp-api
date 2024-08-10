@@ -127,7 +127,7 @@ class UserService
             ->queue(new GenerateTokenResetPasswordMail($tokenData, $user));
     }
 
-    public function changeUserPassword(string $userUuid, string $newPassword, bool $isTemporaryPass = false): User
+    public function changeUserPassword(string $userUuid, string $newPassword, bool $needsToBeTemporaryPass = false): User
     {
         $user = $this->userRepository->findOneBy('uuid', $userUuid);
 
@@ -135,7 +135,7 @@ class UserService
             throw new NotFoundHttpException(__('exception.user.not_found'));
         }
 
-        if ($isTemporaryPass && !$user->temporary_password) {
+        if ($needsToBeTemporaryPass && !$user->temporary_password) {
             throw new UnauthorizedHttpException('', __('exception.user.dont_has_temporary_password'));
         }
 
@@ -144,9 +144,11 @@ class UserService
             'temporary_password' => !$user->temporary_password,
         ])->save();
 
-        $this->passwordTokenRepository
-            ->findOneBy('email', $user->email)
-            ->delete();
+        if (!$needsToBeTemporaryPass) {
+            $this->passwordTokenRepository
+                ->findOneBy('email', $user->email)
+                ->delete();
+        }
 
         return $user;
     }

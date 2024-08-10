@@ -29,42 +29,42 @@ endpoints:
         name: event_uuid
         description: validation.uuid.
         required: true
-        example: 0ec03fa2-72b5-38ae-9be2-80c4aee273ed
+        example: c993829a-fff9-3eb2-b870-bc63704a156a
         type: string
         custom: []
       name:
         name: name
         description: ''
         required: true
-        example: nam
+        example: velit
         type: string
         custom: []
       email:
         name: email
         description: ''
         required: true
-        example: fmante@example.org
+        example: ulices.dubuque@example.org
         type: string
         custom: []
       contact:
         name: contact
         description: 'value deve ter 11 caracteres.'
         required: true
-        example: ydpxcitdxvf
+        example: bbyneadfsxl
         type: string
         custom: []
       document:
         name: document
         description: ''
         required: true
-        example: harum
+        example: enim
         type: string
         custom: []
       password:
         name: password
         description: 'value deve ter 4 caracteres.'
         required: true
-        example: wtml
+        example: jzbw
         type: string
         custom: []
       knowledgeAreas:
@@ -72,25 +72,25 @@ endpoints:
         description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
         required: true
         example:
-          - '4'
+          - '2'
         type: 'string[]'
         custom: []
     cleanBodyParameters:
-      event_uuid: 0ec03fa2-72b5-38ae-9be2-80c4aee273ed
-      name: nam
-      email: fmante@example.org
-      contact: ydpxcitdxvf
-      document: harum
-      password: wtml
+      event_uuid: c993829a-fff9-3eb2-b870-bc63704a156a
+      name: velit
+      email: ulices.dubuque@example.org
+      contact: bbyneadfsxl
+      document: enim
+      password: jzbw
       knowledgeAreas:
-        - '4'
+        - '2'
     fileParameters: []
     responses: []
     responseFields: []
     auth:
       - headers
       - Authorization
-      - 'Bearer b4da1EDP6k35chZeaVg68fv'
+      - 'Bearer D4d53fZbkgVaa6vc81PEhe6'
     controller: null
     method: null
     route: null
@@ -208,7 +208,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer eV1Z58Eabv6h6P4dcgka3fD'
+      - 'Bearer ve6ac3DdhbkVZ56aP8fg14E'
     controller: null
     method: null
     route: null
@@ -222,7 +222,7 @@ endpoints:
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: ''
+      title: 'Update user info'
       description: ''
       authenticated: true
       custom: []
@@ -235,80 +235,152 @@ endpoints:
         name: uuid
         description: ''
         required: true
-        example: 83308834-d7a6-30ec-96f8-0c86c951df67
+        example: 829e25a7-2b81-3d96-b4a5-f0a784479a49
         type: string
         custom: []
     cleanUrlParameters:
-      uuid: 83308834-d7a6-30ec-96f8-0c86c951df67
+      uuid: 829e25a7-2b81-3d96-b4a5-f0a784479a49
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
       uuid:
         name: uuid
-        description: validation.uuid.
+        description: 'Uuid do usuário que deseja alterar.'
         required: true
-        example: 66d14297-4e2c-33c9-9dfd-bcdfd6df3510
+        example: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
         type: string
         custom: []
       name:
         name: name
-        description: ''
+        description: 'Novo nome do usuário que deseja alterar.'
         required: true
-        example: omnis
+        example: João
         type: string
         custom: []
       email:
         name: email
-        description: 'value deve ser um endereço de e-mail válido.'
+        description: 'Novo email do usuário que deseja alterar.'
         required: true
-        example: gwen.mccullough@example.org
+        example: example@test.com
         type: string
         custom: []
       contact:
         name: contact
-        description: 'value deve ter 11 dígitos.'
+        description: 'Novo telefone do usuário que deseja alterar.'
         required: true
-        example: '92262620629'
+        example: '+55 67 99363-3213'
         type: string
         custom: []
       document:
         name: document
-        description: ''
-        required: false
-        example: 362.239797
-        type: number
+        description: 'Novo CPF do usuário que deseja alterar.'
+        required: true
+        example: 889.962.370-86
+        type: string
         custom: []
       knowledge_areas:
         name: knowledge_areas
-        description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
-        required: false
+        description: 'Áreas de Conhecimento do usuário que deseja alterar.'
+        required: true
         example:
-          - '1'
+          - 1
+          - 2
+          - 3
         type: 'integer[]'
         custom: []
       change_password:
         name: change_password
-        description: ''
+        description: 'Define se o usuário vai possuir uma nova senha temporária.'
         required: true
-        example: false
+        example: true
         type: boolean
         custom: []
     cleanBodyParameters:
-      uuid: 66d14297-4e2c-33c9-9dfd-bcdfd6df3510
-      name: omnis
-      email: gwen.mccullough@example.org
-      contact: '92262620629'
-      document: 362.239797
+      uuid: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
+      name: João
+      email: example@test.com
+      contact: '+55 67 99363-3213'
+      document: 889.962.370-86
       knowledge_areas:
-        - '1'
-      change_password: false
+        - 1
+        - 2
+        - 3
+      change_password: true
     fileParameters: []
-    responses: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Usuário alterado!",
+               "data": {
+                   "uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+                   "name": "Antonio Gabriel",
+                   "email": "gabrielreis130@gmail.com",
+                   "contact": "67996605633",
+                   "document": "88807231115",
+                   "email_verified_at": null,
+                   "temporary_password": 0,
+                   "created_at": "2023-10-04T03:02:12.000000Z",
+                   "updated_at": "2024-08-10T21:30:47.000000Z",
+                   "deleted_at": null,
+                   "knowledge_area": [
+                       {
+                           "id": 1,
+                           "prefix": "CBS",
+                           "description": "Ciências Biológicas e da Saúde",
+                           "pivot": {
+                               "user_uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+                               "knowledge_area_id": 1
+                           }
+                       },
+                       {
+                           "id": 2,
+                           "prefix": "CET",
+                           "description": "Ciências Exatas e da Terra",
+                           "pivot": {
+                               "user_uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+                               "knowledge_area_id": 2
+                           }
+                       },
+                       {
+                           "id": 3,
+                           "prefix": "CHSAL",
+                           "description": "Ciências Humanas, Sociais Aplicadas e Linguística e Artes",
+                           "pivot": {
+                               "user_uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+                               "knowledge_area_id": 3
+                           }
+                       },
+                       {
+                           "id": 4,
+                           "prefix": "CAE",
+                           "description": "Ciências Agrárias e Engenharias",
+                           "pivot": {
+                               "user_uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+                               "knowledge_area_id": 4
+                           }
+                       },
+                       {
+                           "id": 5,
+                           "prefix": "MDIS",
+                           "description": "Multidisciplinar",
+                           "pivot": {
+                               "user_uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+                               "knowledge_area_id": 5
+                           }
+                       }
+                   ]
+               }
+          }
+        headers: []
+        description: ''
+        custom: []
     responseFields: []
     auth:
       - headers
       - Authorization
-      - 'Bearer hPZ64fEaV5agDvk8cd63eb1'
+      - 'Bearer h36bd85ecV1kZfDvP6aaEg4'
     controller: null
     method: null
     route: null

@@ -75,16 +75,16 @@
                                 <a href="#authentication-POSTapi-auth-login">Sign-in</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="authentication-POSTapi-auth-resetPass">
-                                <a href="#authentication-POSTapi-auth-resetPass">POST api/auth/resetPass</a>
+                                <a href="#authentication-POSTapi-auth-resetPass">Request email Forgotten Password</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="authentication-POSTapi-auth-changePassword">
-                                <a href="#authentication-POSTapi-auth-changePassword">POST api/auth/changePassword</a>
+                                <a href="#authentication-POSTapi-auth-changePassword">Change user password where has requested forgotten password email</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="authentication-POSTapi-event-savePermissions">
                                 <a href="#authentication-POSTapi-event-savePermissions">Save Permissions and Role by Event</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="authentication-POSTapi-user-changePassword">
-                                <a href="#authentication-POSTapi-user-changePassword">POST api/user/changePassword</a>
+                                <a href="#authentication-POSTapi-user-changePassword">Change User Online Temporary Password</a>
                             </li>
                                                                         </ul>
                             </ul>
@@ -189,7 +189,7 @@
                                 <a href="#user-GETapi-user-email--email-">Verify By Email</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="user-PUTapi-user--uuid-">
-                                <a href="#user-PUTapi-user--uuid-">PUT api/user/{uuid}</a>
+                                <a href="#user-PUTapi-user--uuid-">Update user info</a>
                             </li>
                                                                         </ul>
                             </ul>
@@ -202,7 +202,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: August 9, 2024</li>
+        <li>Last updated: August 10, 2024</li>
     </ul>
 </div>
 
@@ -398,7 +398,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
-                    <h2 id="authentication-POSTapi-auth-resetPass">POST api/auth/resetPass</h2>
+                    <h2 id="authentication-POSTapi-auth-resetPass">Request email Forgotten Password</h2>
 
 <p>
 </p>
@@ -415,7 +415,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"email\": \"qhermiston@example.com\"
+    \"email\": \"test@example.com\"
 }"
 </code></pre></div>
 
@@ -431,7 +431,7 @@ const headers = {
 };
 
 let body = {
-    "email": "qhermiston@example.com"
+    "email": "test@example.com"
 };
 
 fetch(url, {
@@ -443,7 +443,24 @@ fetch(url, {
 </span>
 
 <span id="example-responses-POSTapi-auth-resetPass">
-</span>
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Email enviado!&quot;,
+    &quot;data&quot;: []
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (404):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">Scenario=&quot;Usu&aacute;rio n&atilde;o encontrado&quot; { &quot;message&quot;: &quot;Usu&aacute;rio n&atilde;o encontrado!&quot; }</code>
+ </pre>
+    </span>
 <span id="execution-results-POSTapi-auth-resetPass" hidden>
     <blockquote>Received response<span
                 id="execution-response-status-POSTapi-auth-resetPass"></span>:
@@ -520,14 +537,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="POSTapi-auth-resetPass"
-               value="qhermiston@example.com"
+               value="test@example.com"
                data-component="body">
     <br>
-<p>value deve ser um endereço de e-mail válido. Example: <code>qhermiston@example.com</code></p>
+<p>Email do usuário que esqueceu a senha. Example: <code>test@example.com</code></p>
         </div>
         </form>
 
-                    <h2 id="authentication-POSTapi-auth-changePassword">POST api/auth/changePassword</h2>
+                    <h2 id="authentication-POSTapi-auth-changePassword">Change user password where has requested forgotten password email</h2>
 
 <p>
 </p>
@@ -544,10 +561,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"email\": \"iferry@example.com\",
-    \"token\": \"numquam\",
-    \"new_password\": \"quis\",
-    \"new_password_confirm\": \"accusantium\"
+    \"email\": \"test@example.com\",
+    \"token\": \"d1df5\",
+    \"new_password\": \"newpassword\",
+    \"confirm_new_password\": \"newpassword\"
 }"
 </code></pre></div>
 
@@ -563,10 +580,10 @@ const headers = {
 };
 
 let body = {
-    "email": "iferry@example.com",
-    "token": "numquam",
-    "new_password": "quis",
-    "new_password_confirm": "accusantium"
+    "email": "test@example.com",
+    "token": "d1df5",
+    "new_password": "newpassword",
+    "confirm_new_password": "newpassword"
 };
 
 fetch(url, {
@@ -578,7 +595,26 @@ fetch(url, {
 </span>
 
 <span id="example-responses-POSTapi-auth-changePassword">
-</span>
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Senha alterada!&quot;,
+    &quot;data&quot;: []
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;O token ou o email informado s&atilde;o inv&aacute;lidos.&quot;
+}</code>
+ </pre>
+    </span>
 <span id="execution-results-POSTapi-auth-changePassword" hidden>
     <blockquote>Received response<span
                 id="execution-response-status-POSTapi-auth-changePassword"></span>:
@@ -655,10 +691,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="POSTapi-auth-changePassword"
-               value="iferry@example.com"
+               value="test@example.com"
                data-component="body">
     <br>
-<p>value deve ser um endereço de e-mail válido. Example: <code>iferry@example.com</code></p>
+<p>Email do usuário que deseja resetar a senha. Example: <code>test@example.com</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>token</code></b>&nbsp;&nbsp;
@@ -666,10 +702,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="token"                data-endpoint="POSTapi-auth-changePassword"
-               value="numquam"
+               value="d1df5"
                data-component="body">
     <br>
-<p>Example: <code>numquam</code></p>
+<p>Token que o usuário recebeu via e-mail. Example: <code>d1df5</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>new_password</code></b>&nbsp;&nbsp;
@@ -677,21 +713,21 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="new_password"                data-endpoint="POSTapi-auth-changePassword"
-               value="quis"
+               value="newpassword"
                data-component="body">
     <br>
-<p>Example: <code>quis</code></p>
+<p>Nova senha do usuário. Example: <code>newpassword</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>new_password_confirm</code></b>&nbsp;&nbsp;
+            <b style="line-height: 2;"><code>confirm_new_password</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="new_password_confirm"                data-endpoint="POSTapi-auth-changePassword"
-               value="accusantium"
+                              name="confirm_new_password"                data-endpoint="POSTapi-auth-changePassword"
+               value="newpassword"
                data-component="body">
     <br>
-<p>The value and <code>new_password</code> must match. Example: <code>accusantium</code></p>
+<p>Confirmação da nova senha do usuário. Example: <code>newpassword</code></p>
         </div>
         </form>
 
@@ -894,9 +930,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
-                    <h2 id="authentication-POSTapi-user-changePassword">POST api/user/changePassword</h2>
+                    <h2 id="authentication-POSTapi-user-changePassword">Change User Online Temporary Password</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -908,10 +945,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
     "http://localhost/api/user/changePassword" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"new_password\": \"rerum\"
+    \"new_password\": \"newpassword\",
+    \"confirm_new_password\": \"newpassword\"
 }"
 </code></pre></div>
 
@@ -922,12 +961,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
 
 let body = {
-    "new_password": "rerum"
+    "new_password": "newpassword",
+    "confirm_new_password": "newpassword"
 };
 
 fetch(url, {
@@ -939,7 +980,24 @@ fetch(url, {
 </span>
 
 <span id="example-responses-POSTapi-user-changePassword">
-</span>
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Senha alterada!&quot;,
+    &quot;data&quot;: []
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">Scenario=&quot;Usu&aacute;rio online n&atilde;o tem senha tempor&aacute;ria.&quot; { &quot;message&quot;: &quot;Usu&aacute;rio n&atilde;o possui senha tempor&aacute;ria para alterar!&quot; }</code>
+ </pre>
+    </span>
 <span id="execution-results-POSTapi-user-changePassword" hidden>
     <blockquote>Received response<span
                 id="execution-response-status-POSTapi-user-changePassword"></span>:
@@ -957,7 +1015,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-user-changePassword" data-method="POST"
       data-path="api/user/changePassword"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -988,6 +1046,17 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-user-changePassword"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
  &nbsp;
@@ -1016,10 +1085,21 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="new_password"                data-endpoint="POSTapi-user-changePassword"
-               value="rerum"
+               value="newpassword"
                data-component="body">
     <br>
-<p>Example: <code>rerum</code></p>
+<p>Nova Senha do usuário. Example: <code>newpassword</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>confirm_new_password</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="confirm_new_password"                data-endpoint="POSTapi-user-changePassword"
+               value="newpassword"
+               data-component="body">
+    <br>
+<p>Confirmação da nova Senha do usuário. Example: <code>newpassword</code></p>
         </div>
         </form>
 
@@ -1188,7 +1268,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"validationCode\": \"aliquam\",
+    \"validationCode\": \"cupiditate\",
     \"project_uuid\": \"9a24b77b-3915-421a-9a38-64e6c87debf2\",
     \"evaluations\": [
         {
@@ -1213,7 +1293,7 @@ const headers = {
 };
 
 let body = {
-    "validationCode": "aliquam",
+    "validationCode": "cupiditate",
     "project_uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
     "evaluations": [
         {
@@ -1340,10 +1420,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="validationCode"                data-endpoint="POSTapi-evaluation"
-               value="aliquam"
+               value="cupiditate"
                data-component="body">
     <br>
-<p>Example: <code>aliquam</code></p>
+<p>Example: <code>cupiditate</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>project_uuid</code></b>&nbsp;&nbsp;
@@ -2287,9 +2367,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        6
+        5
     ],
-    \"event_uuid\": \"532f64e8-61c3-38fe-ab27-aaabfd737d1e\"
+    \"event_uuid\": \"2055ec9c-be77-33e1-aaba-1546cedc7a62\"
 }"
 </code></pre></div>
 
@@ -2307,9 +2387,9 @@ const headers = {
 
 let body = {
     "area_ids": [
-        6
+        5
     ],
-    "event_uuid": "532f64e8-61c3-38fe-ab27-aaabfd737d1e"
+    "event_uuid": "2055ec9c-be77-33e1-aaba-1546cedc7a62"
 };
 
 fetch(url, {
@@ -2432,10 +2512,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
-               value="532f64e8-61c3-38fe-ab27-aaabfd737d1e"
+               value="2055ec9c-be77-33e1-aaba-1546cedc7a62"
                data-component="body">
     <br>
-<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>532f64e8-61c3-38fe-ab27-aaabfd737d1e</code></p>
+<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>2055ec9c-be77-33e1-aaba-1546cedc7a62</code></p>
         </div>
         </form>
 
@@ -2459,7 +2539,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        8
+        18
     ]
 }"
 </code></pre></div>
@@ -2478,7 +2558,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        8
+        18
     ]
 };
 
@@ -2612,13 +2692,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/knowledgeArea/syncUser/0926a0b1-49e7-3e76-8574-9b2c61274dcb" \
+    "http://localhost/api/knowledgeArea/syncUser/6571ac81-aa01-3b6a-be0e-7ba2f0c19a94" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        2
+        14
     ]
 }"
 </code></pre></div>
@@ -2626,7 +2706,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/knowledgeArea/syncUser/0926a0b1-49e7-3e76-8574-9b2c61274dcb"
+    "http://localhost/api/knowledgeArea/syncUser/6571ac81-aa01-3b6a-be0e-7ba2f0c19a94"
 );
 
 const headers = {
@@ -2637,7 +2717,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        2
+        14
     ]
 };
 
@@ -2748,10 +2828,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
-               value="0926a0b1-49e7-3e76-8574-9b2c61274dcb"
+               value="6571ac81-aa01-3b6a-be0e-7ba2f0c19a94"
                data-component="url">
     <br>
-<p>Example: <code>0926a0b1-49e7-3e76-8574-9b2c61274dcb</code></p>
+<p>Example: <code>6571ac81-aa01-3b6a-be0e-7ba2f0c19a94</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -4350,14 +4430,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"event_uuid\": \"0ec03fa2-72b5-38ae-9be2-80c4aee273ed\",
-    \"name\": \"nam\",
-    \"email\": \"fmante@example.org\",
-    \"contact\": \"ydpxcitdxvf\",
-    \"document\": \"harum\",
-    \"password\": \"wtml\",
+    \"event_uuid\": \"c993829a-fff9-3eb2-b870-bc63704a156a\",
+    \"name\": \"velit\",
+    \"email\": \"ulices.dubuque@example.org\",
+    \"contact\": \"bbyneadfsxl\",
+    \"document\": \"enim\",
+    \"password\": \"jzbw\",
     \"knowledgeAreas\": [
-        \"4\"
+        \"2\"
     ]
 }"
 </code></pre></div>
@@ -4375,14 +4455,14 @@ const headers = {
 };
 
 let body = {
-    "event_uuid": "0ec03fa2-72b5-38ae-9be2-80c4aee273ed",
-    "name": "nam",
-    "email": "fmante@example.org",
-    "contact": "ydpxcitdxvf",
-    "document": "harum",
-    "password": "wtml",
+    "event_uuid": "c993829a-fff9-3eb2-b870-bc63704a156a",
+    "name": "velit",
+    "email": "ulices.dubuque@example.org",
+    "contact": "bbyneadfsxl",
+    "document": "enim",
+    "password": "jzbw",
     "knowledgeAreas": [
-        "4"
+        "2"
     ]
 };
 
@@ -4483,10 +4563,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-user-createEvaluator"
-               value="0ec03fa2-72b5-38ae-9be2-80c4aee273ed"
+               value="c993829a-fff9-3eb2-b870-bc63704a156a"
                data-component="body">
     <br>
-<p>validation.uuid. Example: <code>0ec03fa2-72b5-38ae-9be2-80c4aee273ed</code></p>
+<p>validation.uuid. Example: <code>c993829a-fff9-3eb2-b870-bc63704a156a</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
@@ -4494,10 +4574,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="name"                data-endpoint="POSTapi-user-createEvaluator"
-               value="nam"
+               value="velit"
                data-component="body">
     <br>
-<p>Example: <code>nam</code></p>
+<p>Example: <code>velit</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
@@ -4505,10 +4585,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="POSTapi-user-createEvaluator"
-               value="fmante@example.org"
+               value="ulices.dubuque@example.org"
                data-component="body">
     <br>
-<p>Example: <code>fmante@example.org</code></p>
+<p>Example: <code>ulices.dubuque@example.org</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>contact</code></b>&nbsp;&nbsp;
@@ -4516,10 +4596,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="contact"                data-endpoint="POSTapi-user-createEvaluator"
-               value="ydpxcitdxvf"
+               value="bbyneadfsxl"
                data-component="body">
     <br>
-<p>value deve ter 11 caracteres. Example: <code>ydpxcitdxvf</code></p>
+<p>value deve ter 11 caracteres. Example: <code>bbyneadfsxl</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>document</code></b>&nbsp;&nbsp;
@@ -4527,10 +4607,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="document"                data-endpoint="POSTapi-user-createEvaluator"
-               value="harum"
+               value="enim"
                data-component="body">
     <br>
-<p>Example: <code>harum</code></p>
+<p>Example: <code>enim</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -4538,10 +4618,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="password"                data-endpoint="POSTapi-user-createEvaluator"
-               value="wtml"
+               value="jzbw"
                data-component="body">
     <br>
-<p>value deve ter 4 caracteres. Example: <code>wtml</code></p>
+<p>value deve ter 4 caracteres. Example: <code>jzbw</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>knowledgeAreas</code></b>&nbsp;&nbsp;
@@ -4768,7 +4848,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                     </form>
 
-                    <h2 id="user-PUTapi-user--uuid-">PUT api/user/{uuid}</h2>
+                    <h2 id="user-PUTapi-user--uuid-">Update user info</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -4782,27 +4862,29 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/user/83308834-d7a6-30ec-96f8-0c86c951df67" \
+    "http://localhost/api/user/829e25a7-2b81-3d96-b4a5-f0a784479a49" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"uuid\": \"66d14297-4e2c-33c9-9dfd-bcdfd6df3510\",
-    \"name\": \"omnis\",
-    \"email\": \"gwen.mccullough@example.org\",
-    \"contact\": \"92262620629\",
-    \"document\": 362.239797,
+    \"uuid\": \"6e54a1a8-99ec-45a1-9c9e-61c01f89117b\",
+    \"name\": \"João\",
+    \"email\": \"example@test.com\",
+    \"contact\": \"+55 67 99363-3213\",
+    \"document\": \"889.962.370-86\",
     \"knowledge_areas\": [
-        \"1\"
+        1,
+        2,
+        3
     ],
-    \"change_password\": false
+    \"change_password\": true
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/user/83308834-d7a6-30ec-96f8-0c86c951df67"
+    "http://localhost/api/user/829e25a7-2b81-3d96-b4a5-f0a784479a49"
 );
 
 const headers = {
@@ -4812,15 +4894,17 @@ const headers = {
 };
 
 let body = {
-    "uuid": "66d14297-4e2c-33c9-9dfd-bcdfd6df3510",
-    "name": "omnis",
-    "email": "gwen.mccullough@example.org",
-    "contact": "92262620629",
-    "document": 362.239797,
+    "uuid": "6e54a1a8-99ec-45a1-9c9e-61c01f89117b",
+    "name": "João",
+    "email": "example@test.com",
+    "contact": "+55 67 99363-3213",
+    "document": "889.962.370-86",
     "knowledge_areas": [
-        "1"
+        1,
+        2,
+        3
     ],
-    "change_password": false
+    "change_password": true
 };
 
 fetch(url, {
@@ -4832,7 +4916,75 @@ fetch(url, {
 </span>
 
 <span id="example-responses-PUTapi-user--uuid-">
-</span>
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Usu&aacute;rio alterado!&quot;,
+    &quot;data&quot;: {
+        &quot;uuid&quot;: &quot;9a491f95-f194-44e3-92d0-cd7d51047a80&quot;,
+        &quot;name&quot;: &quot;Antonio Gabriel&quot;,
+        &quot;email&quot;: &quot;gabrielreis130@gmail.com&quot;,
+        &quot;contact&quot;: &quot;67996605633&quot;,
+        &quot;document&quot;: &quot;88807231115&quot;,
+        &quot;email_verified_at&quot;: null,
+        &quot;temporary_password&quot;: 0,
+        &quot;created_at&quot;: &quot;2023-10-04T03:02:12.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2024-08-10T21:30:47.000000Z&quot;,
+        &quot;deleted_at&quot;: null,
+        &quot;knowledge_area&quot;: [
+            {
+                &quot;id&quot;: 1,
+                &quot;prefix&quot;: &quot;CBS&quot;,
+                &quot;description&quot;: &quot;Ci&ecirc;ncias Biol&oacute;gicas e da Sa&uacute;de&quot;,
+                &quot;pivot&quot;: {
+                    &quot;user_uuid&quot;: &quot;9a491f95-f194-44e3-92d0-cd7d51047a80&quot;,
+                    &quot;knowledge_area_id&quot;: 1
+                }
+            },
+            {
+                &quot;id&quot;: 2,
+                &quot;prefix&quot;: &quot;CET&quot;,
+                &quot;description&quot;: &quot;Ci&ecirc;ncias Exatas e da Terra&quot;,
+                &quot;pivot&quot;: {
+                    &quot;user_uuid&quot;: &quot;9a491f95-f194-44e3-92d0-cd7d51047a80&quot;,
+                    &quot;knowledge_area_id&quot;: 2
+                }
+            },
+            {
+                &quot;id&quot;: 3,
+                &quot;prefix&quot;: &quot;CHSAL&quot;,
+                &quot;description&quot;: &quot;Ci&ecirc;ncias Humanas, Sociais Aplicadas e Lingu&iacute;stica e Artes&quot;,
+                &quot;pivot&quot;: {
+                    &quot;user_uuid&quot;: &quot;9a491f95-f194-44e3-92d0-cd7d51047a80&quot;,
+                    &quot;knowledge_area_id&quot;: 3
+                }
+            },
+            {
+                &quot;id&quot;: 4,
+                &quot;prefix&quot;: &quot;CAE&quot;,
+                &quot;description&quot;: &quot;Ci&ecirc;ncias Agr&aacute;rias e Engenharias&quot;,
+                &quot;pivot&quot;: {
+                    &quot;user_uuid&quot;: &quot;9a491f95-f194-44e3-92d0-cd7d51047a80&quot;,
+                    &quot;knowledge_area_id&quot;: 4
+                }
+            },
+            {
+                &quot;id&quot;: 5,
+                &quot;prefix&quot;: &quot;MDIS&quot;,
+                &quot;description&quot;: &quot;Multidisciplinar&quot;,
+                &quot;pivot&quot;: {
+                    &quot;user_uuid&quot;: &quot;9a491f95-f194-44e3-92d0-cd7d51047a80&quot;,
+                    &quot;knowledge_area_id&quot;: 5
+                }
+            }
+        ]
+    }
+}</code>
+ </pre>
+    </span>
 <span id="execution-results-PUTapi-user--uuid-" hidden>
     <blockquote>Received response<span
                 id="execution-response-status-PUTapi-user--uuid-"></span>:
@@ -4920,10 +5072,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="uuid"                data-endpoint="PUTapi-user--uuid-"
-               value="83308834-d7a6-30ec-96f8-0c86c951df67"
+               value="829e25a7-2b81-3d96-b4a5-f0a784479a49"
                data-component="url">
     <br>
-<p>Example: <code>83308834-d7a6-30ec-96f8-0c86c951df67</code></p>
+<p>Example: <code>829e25a7-2b81-3d96-b4a5-f0a784479a49</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -4932,10 +5084,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="uuid"                data-endpoint="PUTapi-user--uuid-"
-               value="66d14297-4e2c-33c9-9dfd-bcdfd6df3510"
+               value="6e54a1a8-99ec-45a1-9c9e-61c01f89117b"
                data-component="body">
     <br>
-<p>validation.uuid. Example: <code>66d14297-4e2c-33c9-9dfd-bcdfd6df3510</code></p>
+<p>Uuid do usuário que deseja alterar. Example: <code>6e54a1a8-99ec-45a1-9c9e-61c01f89117b</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
@@ -4943,10 +5095,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="name"                data-endpoint="PUTapi-user--uuid-"
-               value="omnis"
+               value="João"
                data-component="body">
     <br>
-<p>Example: <code>omnis</code></p>
+<p>Novo nome do usuário que deseja alterar. Example: <code>João</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
@@ -4954,10 +5106,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="PUTapi-user--uuid-"
-               value="gwen.mccullough@example.org"
+               value="example@test.com"
                data-component="body">
     <br>
-<p>value deve ser um endereço de e-mail válido. Example: <code>gwen.mccullough@example.org</code></p>
+<p>Novo email do usuário que deseja alterar. Example: <code>example@test.com</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>contact</code></b>&nbsp;&nbsp;
@@ -4965,26 +5117,26 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="contact"                data-endpoint="PUTapi-user--uuid-"
-               value="92262620629"
+               value="+55 67 99363-3213"
                data-component="body">
     <br>
-<p>value deve ter 11 dígitos. Example: <code>92262620629</code></p>
+<p>Novo telefone do usuário que deseja alterar. Example: <code>+55 67 99363-3213</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>document</code></b>&nbsp;&nbsp;
-<small>number</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="document"                data-endpoint="PUTapi-user--uuid-"
-               value="362.239797"
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="document"                data-endpoint="PUTapi-user--uuid-"
+               value="889.962.370-86"
                data-component="body">
     <br>
-<p>Example: <code>362.239797</code></p>
+<p>Novo CPF do usuário que deseja alterar. Example: <code>889.962.370-86</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>knowledge_areas</code></b>&nbsp;&nbsp;
 <small>integer[]</small>&nbsp;
-<i>optional</i> &nbsp;
+ &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="knowledge_areas[0]"                data-endpoint="PUTapi-user--uuid-"
                data-component="body">
@@ -4992,7 +5144,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                name="knowledge_areas[1]"                data-endpoint="PUTapi-user--uuid-"
                data-component="body">
     <br>
-<p>Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.</p>
+<p>Áreas de Conhecimento do usuário que deseja alterar.</p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>change_password</code></b>&nbsp;&nbsp;
@@ -5013,7 +5165,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Define se o usuário vai possuir uma nova senha temporária. Example: <code>true</code></p>
         </div>
         </form>
 

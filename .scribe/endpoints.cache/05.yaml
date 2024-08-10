@@ -29,7 +29,7 @@ endpoints:
         name: validationCode
         description: ''
         required: true
-        example: aliquam
+        example: cupiditate
         type: string
         custom: []
       project_uuid:
@@ -69,7 +69,7 @@ endpoints:
         type: string
         custom: []
     cleanBodyParameters:
-      validationCode: aliquam
+      validationCode: cupiditate
       project_uuid: 9a24b77b-3915-421a-9a38-64e6c87debf2
       evaluations:
         -
@@ -94,7 +94,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ZvVhe1aPkc8fD65E6bdg43a'
+      - 'Bearer a8cf6D5dav4VZk631PbeEgh'
     controller: null
     method: null
     route: null
@@ -150,7 +150,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 6fVk1bcd3Z5D6gaPhEe8va4'
+      - 'Bearer Vckag31Padf56D4he68vZEb'
     controller: null
     method: null
     route: null

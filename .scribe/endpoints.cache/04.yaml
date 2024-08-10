@@ -117,7 +117,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ecEf6D8P65vhakdZag413bV'
+      - 'Bearer fZE6b5a61veaV38hkcPdD4g'
     controller: null
     method: null
     route: null
@@ -318,7 +318,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 6DdghPEaZe1V8vb5ak436fc'
+      - 'Bearer 5h6bavgDd3c4akVEf8Pe6Z1'
     controller: null
     method: null
     route: null
@@ -408,7 +408,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 6P3eaDEdV1gbc65f48khavZ'
+      - 'Bearer 6dfZ5c6vE1a83kePahbDg4V'
     controller: null
     method: null
     route: null
@@ -463,7 +463,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer cD4bZaVEv35k186de6Pafhg'
+      - 'Bearer v6cakgVd61DPf5hZ4Ee8b3a'
     controller: null
     method: null
     route: null
@@ -518,7 +518,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer e6VaZE3bavhk8D4fcdP51g6'
+      - 'Bearer 3abEVa6d5PfDecZ48kvh6g1'
     controller: null
     method: null
     route: null
@@ -645,7 +645,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer Zkd4geach651Pfba3E6vV8D'
+      - 'Bearer Eb8ahP13faegvdkc654ZVD6'
     controller: null
     method: null
     route: null
@@ -693,7 +693,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer eaf8v51Dcd3Egbka646hVPZ'
+      - 'Bearer c564ega6VdZ813aDkbEhfvP'
     controller: null
     method: null
     route: null
@@ -741,7 +741,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer gfh136aEb4ak85cPdVevZD6'
+      - 'Bearer ceD41va6gE6fdVb835ZkahP'
     controller: null
     method: null
     route: null

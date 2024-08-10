@@ -84,7 +84,7 @@ endpoints:
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: ''
+      title: 'Request email Forgotten Password'
       description: ''
       authenticated: false
       custom: []
@@ -98,15 +98,31 @@ endpoints:
     bodyParameters:
       email:
         name: email
-        description: 'value deve ser um endereço de e-mail válido.'
+        description: 'Email do usuário que esqueceu a senha.'
         required: true
-        example: qhermiston@example.com
+        example: test@example.com
         type: string
         custom: []
     cleanBodyParameters:
-      email: qhermiston@example.com
+      email: test@example.com
     fileParameters: []
-    responses: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Email enviado!",
+               "data": []
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 404
+        content: 'Scenario="Usuário não encontrado" { "message": "Usuário não encontrado!" }'
+        headers: []
+        description: ''
+        custom: []
     responseFields: []
     auth: []
     controller: null
@@ -122,7 +138,7 @@ endpoints:
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: ''
+      title: 'Change user password where has requested forgotten password email'
       description: ''
       authenticated: false
       custom: []
@@ -136,39 +152,55 @@ endpoints:
     bodyParameters:
       email:
         name: email
-        description: 'value deve ser um endereço de e-mail válido.'
+        description: 'Email do usuário que deseja resetar a senha.'
         required: true
-        example: iferry@example.com
+        example: test@example.com
         type: string
         custom: []
       token:
         name: token
-        description: ''
+        description: 'Token que o usuário recebeu via e-mail.'
         required: true
-        example: numquam
+        example: d1df5
         type: string
         custom: []
       new_password:
         name: new_password
-        description: ''
+        description: 'Nova senha do usuário.'
         required: true
-        example: quis
+        example: newpassword
         type: string
         custom: []
-      new_password_confirm:
-        name: new_password_confirm
-        description: 'The value and <code>new_password</code> must match.'
+      confirm_new_password:
+        name: confirm_new_password
+        description: 'Confirmação da nova senha do usuário.'
         required: true
-        example: accusantium
+        example: newpassword
         type: string
         custom: []
     cleanBodyParameters:
-      email: iferry@example.com
-      token: numquam
-      new_password: quis
-      new_password_confirm: accusantium
+      email: test@example.com
+      token: d1df5
+      new_password: newpassword
+      confirm_new_password: newpassword
     fileParameters: []
-    responses: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Senha alterada!",
+               "data": []
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 401
+        content: '{ "message": "O token ou o email informado são inválidos." }'
+        headers: []
+        description: ''
+        custom: []
     responseFields: []
     auth: []
     controller: null
@@ -265,7 +297,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 61gae8k4ZEb5vPa6h3fdDVc'
+      - 'Bearer V4gPaZf153db68kEcv6ahDe'
     controller: null
     method: null
     route: null
@@ -279,11 +311,12 @@ endpoints:
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: ''
+      title: 'Change User Online Temporary Password'
       description: ''
-      authenticated: false
+      authenticated: true
       custom: []
     headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
       Content-Type: application/json
       Accept: application/json
     urlParameters: []
@@ -293,17 +326,44 @@ endpoints:
     bodyParameters:
       new_password:
         name: new_password
-        description: ''
+        description: 'Nova Senha do usuário.'
         required: true
-        example: rerum
+        example: newpassword
+        type: string
+        custom: []
+      confirm_new_password:
+        name: confirm_new_password
+        description: 'Confirmação da nova Senha do usuário.'
+        required: true
+        example: newpassword
         type: string
         custom: []
     cleanBodyParameters:
-      new_password: rerum
+      new_password: newpassword
+      confirm_new_password: newpassword
     fileParameters: []
-    responses: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Senha alterada!",
+               "data": []
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 401
+        content: 'Scenario="Usuário online não tem senha temporária." { "message": "Usuário não possui senha temporária para alterar!" }'
+        headers: []
+        description: ''
+        custom: []
     responseFields: []
-    auth: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer vP5dfZb6V64cD1aEgh3aek8'
     controller: null
     method: null
     route: null

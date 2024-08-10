@@ -12,7 +12,17 @@ class ChangeUserPasswordRequest extends FormRequestAbstract
             'email'                => 'email|required',
             'token'                => 'string|required',
             'new_password'         => 'string|required',
-            'new_password_confirm' => 'string|required|same:new_password',
+            'confirm_new_password' => 'string|required|same:new_password',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'email'                => 'E-mail',
+            'token'                => 'Token',
+            'new_password'         => 'Nova senha',
+            'confirm_new_password' => 'Confirmação da nova senha',
         ];
     }
 }

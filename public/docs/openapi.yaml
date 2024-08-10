@@ -93,11 +93,34 @@ paths:
       security: []
   /api/auth/resetPass:
     post:
-      summary: ''
-      operationId: postApiAuthResetPass
+      summary: 'Request email Forgotten Password'
+      operationId: requestEmailForgottenPassword
       description: ''
       parameters: []
-      responses: {  }
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Email enviado!'
+                  data: []
+                properties:
+                  message:
+                    type: string
+                    example: 'Email enviado!'
+                  data:
+                    type: array
+                    example: []
+        404:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: 'Scenario="Usuário não encontrado" { "message": "Usuário não encontrado!" }'
       tags:
         - Authentication
       requestBody:
@@ -109,18 +132,46 @@ paths:
               properties:
                 email:
                   type: string
-                  description: 'value deve ser um endereço de e-mail válido.'
-                  example: qhermiston@example.com
+                  description: 'Email do usuário que esqueceu a senha.'
+                  example: test@example.com
               required:
                 - email
       security: []
   /api/auth/changePassword:
     post:
-      summary: ''
-      operationId: postApiAuthChangePassword
+      summary: 'Change user password where has requested forgotten password email'
+      operationId: changeUserPasswordWhereHasRequestedForgottenPasswordEmail
       description: ''
       parameters: []
-      responses: {  }
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Senha alterada!'
+                  data: []
+                properties:
+                  message:
+                    type: string
+                    example: 'Senha alterada!'
+                  data:
+                    type: array
+                    example: []
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'O token ou o email informado são inválidos.'
+                properties:
+                  message:
+                    type: string
+                    example: 'O token ou o email informado são inválidos.'
       tags:
         - Authentication
       requestBody:
@@ -132,25 +183,25 @@ paths:
               properties:
                 email:
                   type: string
-                  description: 'value deve ser um endereço de e-mail válido.'
-                  example: iferry@example.com
+                  description: 'Email do usuário que deseja resetar a senha.'
+                  example: test@example.com
                 token:
                   type: string
-                  description: ''
-                  example: numquam
+                  description: 'Token que o usuário recebeu via e-mail.'
+                  example: d1df5
                 new_password:
                   type: string
-                  description: ''
-                  example: quis
-                new_password_confirm:
+                  description: 'Nova senha do usuário.'
+                  example: newpassword
+                confirm_new_password:
                   type: string
-                  description: 'The value and <code>new_password</code> must match.'
-                  example: accusantium
+                  description: 'Confirmação da nova senha do usuário.'
+                  example: newpassword
               required:
                 - email
                 - token
                 - new_password
-                - new_password_confirm
+                - confirm_new_password
       security: []
   /api/event/savePermissions:
     post:
@@ -303,11 +354,41 @@ paths:
                 - event_uuid
   /api/user/changePassword:
     post:
-      summary: ''
-      operationId: postApiUserChangePassword
+      summary: 'Change User Online Temporary Password'
+      operationId: changeUserOnlineTemporaryPassword
       description: ''
-      parameters: []
-      responses: {  }
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Senha alterada!'
+                  data: []
+                properties:
+                  message:
+                    type: string
+                    example: 'Senha alterada!'
+                  data:
+                    type: array
+                    example: []
+        401:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: 'Scenario="Usuário online não tem senha temporária." { "message": "Usuário não possui senha temporária para alterar!" }'
       tags:
         - Authentication
       requestBody:
@@ -319,11 +400,15 @@ paths:
               properties:
                 new_password:
                   type: string
-                  description: ''
-                  example: rerum
+                  description: 'Nova Senha do usuário.'
+                  example: newpassword
+                confirm_new_password:
+                  type: string
+                  description: 'Confirmação da nova Senha do usuário.'
+                  example: newpassword
               required:
                 - new_password
-      security: []
+                - confirm_new_password
   /api/ping:
     get:
       summary: ''
@@ -401,7 +486,7 @@ paths:
                 validationCode:
                   type: string
                   description: ''
-                  example: aliquam
+                  example: cupiditate
                 project_uuid:
                   type: string
                   description: 'Uuid do projeto o qual vai ser avaliado.'
@@ -839,13 +924,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 6
+                    - 5
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 532f64e8-61c3-38fe-ab27-aaabfd737d1e
+                  example: 2055ec9c-be77-33e1-aaba-1546cedc7a62
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -891,7 +976,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 8
+                    - 18
                   items:
                     type: integer
               required:
@@ -939,7 +1024,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 2
+                    - 14
                   items:
                     type: integer
               required:
@@ -949,7 +1034,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: 0926a0b1-49e7-3e76-8574-9b2c61274dcb
+        example: 6571ac81-aa01-3b6a-be0e-7ba2f0c19a94
         required: true
         schema:
           type: string
@@ -1661,32 +1746,32 @@ paths:
                 event_uuid:
                   type: string
                   description: validation.uuid.
-                  example: 0ec03fa2-72b5-38ae-9be2-80c4aee273ed
+                  example: c993829a-fff9-3eb2-b870-bc63704a156a
                 name:
                   type: string
                   description: ''
-                  example: nam
+                  example: velit
                 email:
                   type: string
                   description: ''
-                  example: fmante@example.org
+                  example: ulices.dubuque@example.org
                 contact:
                   type: string
                   description: 'value deve ter 11 caracteres.'
-                  example: ydpxcitdxvf
+                  example: bbyneadfsxl
                 document:
                   type: string
                   description: ''
-                  example: harum
+                  example: enim
                 password:
                   type: string
                   description: 'value deve ter 4 caracteres.'
-                  example: wtml
+                  example: jzbw
                 knowledgeAreas:
                   type: array
                   description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
                   example:
-                    - '4'
+                    - '2'
                   items:
                     type: string
               required:
@@ -1759,8 +1844,8 @@ paths:
           type: string
   '/api/user/{uuid}':
     put:
-      summary: ''
-      operationId: putApiUserUuid
+      summary: 'Update user info'
+      operationId: updateUserInfo
       description: ''
       parameters:
         -
@@ -1770,7 +1855,158 @@ paths:
           example: 'Bearer {YOUR_AUTH_KEY}'
           schema:
             type: string
-      responses: {  }
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Usuário alterado!'
+                  data:
+                    uuid: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                    name: 'Antonio Gabriel'
+                    email: gabrielreis130@gmail.com
+                    contact: '67996605633'
+                    document: '88807231115'
+                    email_verified_at: null
+                    temporary_password: 0
+                    created_at: '2023-10-04T03:02:12.000000Z'
+                    updated_at: '2024-08-10T21:30:47.000000Z'
+                    deleted_at: null
+                    knowledge_area:
+                      -
+                        id: 1
+                        prefix: CBS
+                        description: 'Ciências Biológicas e da Saúde'
+                        pivot:
+                          user_uuid: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                          knowledge_area_id: 1
+                      -
+                        id: 2
+                        prefix: CET
+                        description: 'Ciências Exatas e da Terra'
+                        pivot:
+                          user_uuid: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                          knowledge_area_id: 2
+                      -
+                        id: 3
+                        prefix: CHSAL
+                        description: 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
+                        pivot:
+                          user_uuid: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                          knowledge_area_id: 3
+                      -
+                        id: 4
+                        prefix: CAE
+                        description: 'Ciências Agrárias e Engenharias'
+                        pivot:
+                          user_uuid: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                          knowledge_area_id: 4
+                      -
+                        id: 5
+                        prefix: MDIS
+                        description: Multidisciplinar
+                        pivot:
+                          user_uuid: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                          knowledge_area_id: 5
+                properties:
+                  message:
+                    type: string
+                    example: 'Usuário alterado!'
+                  data:
+                    type: object
+                    properties:
+                      uuid:
+                        type: string
+                        example: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                      name:
+                        type: string
+                        example: 'Antonio Gabriel'
+                      email:
+                        type: string
+                        example: gabrielreis130@gmail.com
+                      contact:
+                        type: string
+                        example: '67996605633'
+                      document:
+                        type: string
+                        example: '88807231115'
+                      email_verified_at:
+                        type: string
+                        example: null
+                      temporary_password:
+                        type: integer
+                        example: 0
+                      created_at:
+                        type: string
+                        example: '2023-10-04T03:02:12.000000Z'
+                      updated_at:
+                        type: string
+                        example: '2024-08-10T21:30:47.000000Z'
+                      deleted_at:
+                        type: string
+                        example: null
+                      knowledge_area:
+                        type: array
+                        example:
+                          -
+                            id: 1
+                            prefix: CBS
+                            description: 'Ciências Biológicas e da Saúde'
+                            pivot:
+                              user_uuid: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                              knowledge_area_id: 1
+                          -
+                            id: 2
+                            prefix: CET
+                            description: 'Ciências Exatas e da Terra'
+                            pivot:
+                              user_uuid: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                              knowledge_area_id: 2
+                          -
+                            id: 3
+                            prefix: CHSAL
+                            description: 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
+                            pivot:
+                              user_uuid: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                              knowledge_area_id: 3
+                          -
+                            id: 4
+                            prefix: CAE
+                            description: 'Ciências Agrárias e Engenharias'
+                            pivot:
+                              user_uuid: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                              knowledge_area_id: 4
+                          -
+                            id: 5
+                            prefix: MDIS
+                            description: Multidisciplinar
+                            pivot:
+                              user_uuid: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                              knowledge_area_id: 5
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            prefix:
+                              type: string
+                              example: CBS
+                            description:
+                              type: string
+                              example: 'Ciências Biológicas e da Saúde'
+                            pivot:
+                              type: object
+                              properties:
+                                user_uuid:
+                                  type: string
+                                  example: 9a491f95-f194-44e3-92d0-cd7d51047a80
+                                knowledge_area_id:
+                                  type: integer
+                                  example: 1
       tags:
         - User
       requestBody:
@@ -1782,47 +2018,51 @@ paths:
               properties:
                 uuid:
                   type: string
-                  description: validation.uuid.
-                  example: 66d14297-4e2c-33c9-9dfd-bcdfd6df3510
+                  description: 'Uuid do usuário que deseja alterar.'
+                  example: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
                 name:
                   type: string
-                  description: ''
-                  example: omnis
+                  description: 'Novo nome do usuário que deseja alterar.'
+                  example: João
                 email:
                   type: string
-                  description: 'value deve ser um endereço de e-mail válido.'
-                  example: gwen.mccullough@example.org
+                  description: 'Novo email do usuário que deseja alterar.'
+                  example: example@test.com
                 contact:
                   type: string
-                  description: 'value deve ter 11 dígitos.'
-                  example: '92262620629'
+                  description: 'Novo telefone do usuário que deseja alterar.'
+                  example: '+55 67 99363-3213'
                 document:
-                  type: number
-                  description: ''
-                  example: 362.239797
+                  type: string
+                  description: 'Novo CPF do usuário que deseja alterar.'
+                  example: 889.962.370-86
                 knowledge_areas:
                   type: array
-                  description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
+                  description: 'Áreas de Conhecimento do usuário que deseja alterar.'
                   example:
-                    - '1'
+                    - 1
+                    - 2
+                    - 3
                   items:
                     type: integer
                 change_password:
                   type: boolean
-                  description: ''
-                  example: false
+                  description: 'Define se o usuário vai possuir uma nova senha temporária.'
+                  example: true
               required:
                 - uuid
                 - name
                 - email
                 - contact
+                - document
+                - knowledge_areas
                 - change_password
     parameters:
       -
         in: path
         name: uuid
         description: ''
-        example: 83308834-d7a6-30ec-96f8-0c86c951df67
+        example: 829e25a7-2b81-3d96-b4a5-f0a784479a49
         required: true
         schema:
           type: string

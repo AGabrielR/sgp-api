@@ -133,6 +133,82 @@ class UserController extends Controller
         return $this->buildSuccessResponse(__('message.user.found'), $user);
     }
 
+    /**
+     * Update user info
+     *
+     * @bodyParam uuid string required Uuid do usuário que deseja alterar. Example: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
+     * @bodyParam name string required Novo nome do usuário que deseja alterar. Example: João
+     * @bodyParam email string required Novo email do usuário que deseja alterar. Example: example@test.com
+     * @bodyParam contact string required Novo telefone do usuário que deseja alterar. Example: +55 67 99363-3213
+     * @bodyParam document string required Novo CPF do usuário que deseja alterar. Example: 889.962.370-86
+     * @bodyParam knowledge_areas int[] required Áreas de Conhecimento do usuário que deseja alterar. Example: [
+     *  1, 2, 3
+     * ]
+     * @bodyParam change_password bool required Define se o usuário vai possuir uma nova senha temporária. Example: 1
+     *
+     * @response 200 {
+     *      "message": "Usuário alterado!",
+     *      "data": {
+     *          "uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+     *          "name": "Antonio Gabriel",
+     *          "email": "gabrielreis130@gmail.com",
+     *          "contact": "67996605633",
+     *          "document": "88807231115",
+     *          "email_verified_at": null,
+     *          "temporary_password": 0,
+     *          "created_at": "2023-10-04T03:02:12.000000Z",
+     *          "updated_at": "2024-08-10T21:30:47.000000Z",
+     *          "deleted_at": null,
+     *          "knowledge_area": [
+     *              {
+     *                  "id": 1,
+     *                  "prefix": "CBS",
+     *                  "description": "Ciências Biológicas e da Saúde",
+     *                  "pivot": {
+     *                      "user_uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+     *                      "knowledge_area_id": 1
+     *                  }
+     *              },
+     *              {
+     *                  "id": 2,
+     *                  "prefix": "CET",
+     *                  "description": "Ciências Exatas e da Terra",
+     *                  "pivot": {
+     *                      "user_uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+     *                      "knowledge_area_id": 2
+     *                  }
+     *              },
+     *              {
+     *                  "id": 3,
+     *                  "prefix": "CHSAL",
+     *                  "description": "Ciências Humanas, Sociais Aplicadas e Linguística e Artes",
+     *                  "pivot": {
+     *                      "user_uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+     *                      "knowledge_area_id": 3
+     *                  }
+     *              },
+     *              {
+     *                  "id": 4,
+     *                  "prefix": "CAE",
+     *                  "description": "Ciências Agrárias e Engenharias",
+     *                  "pivot": {
+     *                      "user_uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+     *                      "knowledge_area_id": 4
+     *                  }
+     *              },
+     *              {
+     *                  "id": 5,
+     *                  "prefix": "MDIS",
+     *                  "description": "Multidisciplinar",
+     *                  "pivot": {
+     *                      "user_uuid": "9a491f95-f194-44e3-92d0-cd7d51047a80",
+     *                      "knowledge_area_id": 5
+     *                  }
+     *              }
+     *          ]
+     *      }
+     * }
+     */
     public function editUserInfo(EditUserRequest $request): JsonResponse
     {
         try {

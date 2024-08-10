@@ -158,6 +158,23 @@ class AuthController extends Controller
         }
     }
 
+    /**
+     * Change User Online Temporary Password
+     *
+     * @authenticated
+     *
+     * @bodyParam new_password string required Nova Senha do usuário. Example: newpassword
+     * @bodyParam confirm_new_password string required Confirmação da nova Senha do usuário. Example: newpassword
+     *
+     * @response 200 {
+     *      "message": "Senha alterada!",
+     *      "data": []
+     * }
+     *
+     * @response 401 Scenario="Usuário online não tem senha temporária." { "message": "Usuário não possui senha temporária para alterar!" }
+     *
+     */
+
     public function changeOnlineUserPassword(ChangeOnlineUserPasswordRequest $request): JsonResponse
     {
         try {
@@ -167,17 +184,32 @@ class AuthController extends Controller
 
             $userSession                   = getRedisSession();
             $userOnlineUuid                = $userSession['uuid'];
-            $userOnlineIsTemporaryPassword = $userSession['temporary_password'];
 
-            $this->userService->changeUserPassword($userOnlineUuid, $newPassword, $userOnlineIsTemporaryPassword);
+            $this->userService->changeUserPassword($userOnlineUuid, $newPassword, true);
             DB::commit();
+        } catch (UnauthorizedHttpException $exception) {
+            DB::rollBack();
+            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
         } catch (\Exception $exception) {
             DB::rollBack();
             return $this->buildErrorResponse($exception->getMessage());
         }
 
-        return $this->buildSuccessResponse(__('message.user.password_changed'), []);
+        return $this->buildSuccessResponse(__('message.user.password_changed'));
     }
+
+    /**
+     * Request email Forgotten Password
+     *
+     * @bodyParam email string required Email do usuário que esqueceu a senha. Example: test@example.com
+     *
+     * @response 200 {
+     *      "message": "Email enviado!",
+     *      "data": []
+     * }
+     *
+     * @response 404 Scenario="Usuário não encontrado" { "message": "Usuário não encontrado!" }
+     */
 
     public function resetPassword(ResetPasswordRequest $request): JsonResponse
     {
@@ -190,11 +222,24 @@ class AuthController extends Controller
             return $this->buildSuccessResponse('Email enviado!');
         } catch (NotFoundHttpException $exception) {
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_NOT_FOUND);
-        } catch (UnauthorizedHttpException $exception) {
-            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
         }
     }
 
+    /**
+     * Change user password where has requested forgotten password email
+     *
+     * @bodyParam email string required Email do usuário que deseja resetar a senha. Example: test@example.com
+     * @bodyParam token string required Token que o usuário recebeu via e-mail. Example: d1df5
+     * @bodyParam new_password string required Nova senha do usuário. Example: newpassword
+     * @bodyParam confirm_new_password string required Confirmação da nova senha do usuário. Example: newpassword
+     *
+     * @response 200 {
+     *      "message": "Senha alterada!",
+     *      "data": []
+     * }
+     *
+     * @response 401 { "message": "O token ou o email informado são inválidos." }
+     */
     public function changeUserPassword(ChangeUserPasswordRequest $request): JsonResponse
     {
         try {
@@ -206,7 +251,10 @@ class AuthController extends Controller
 
             $this->userService->changeUserPassword($user->uuid, $request['new_password']);
             DB::commit();
-            return $this->buildSuccessResponse(__('teste'), []);
+            return $this->buildSuccessResponse(__('message.user.password_changed'), []);
+        } catch (UnauthorizedHttpException $exception) {
+            DB::rollBack();
+            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
         } catch (\Exception $exception) {
             DB::rollBack();
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
