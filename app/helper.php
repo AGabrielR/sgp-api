@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redis;
 use Ramsey\Uuid\Uuid;
 
@@ -85,5 +87,15 @@ if (!function_exists('generateValidationCode')) {
     function generateValidationCode(string $projectCode): string
     {
         return substr(md5($projectCode), 0, 5);
+    }
+}
+
+if (!function_exists('debugBuilderToSql')) {
+    function debugBuilderToSql(
+        Builder $builder
+    ): void {
+        $addSlashes = str_replace('?', "'?'", $builder->toSql());
+        $query      = vsprintf(str_replace('?', '%s', $addSlashes), $builder->getBindings());
+        Log::debug($query);
     }
 }

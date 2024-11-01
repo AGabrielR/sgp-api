@@ -27,6 +27,14 @@ class ProjectRepository extends RepositoryAbstract
             ->exists();
     }
 
+    public function existsProjectByTitleAndEvent(string $projectTitle, string $eventUuid): ?bool
+    {
+        return $this->createModel()
+            ->where('project_code', $projectTitle)
+            ->where('event_uuid', $eventUuid)
+            ->exists();
+    }
+
     public function findProjectByCodeUuidAndEvent(string $code, string $projectUuid, string $eventUuid): ?Project
     {
         return $this->createModel()
@@ -98,14 +106,18 @@ class ProjectRepository extends RepositoryAbstract
 
     public function listForEvaluator(string $userUuid, array $knowledgeAreas, string $eventUuid): Collection
     {
-        return $this->createModel()
+        $query = $this->createModel()
             ->select([
                 'projects.uuid as project_uuid',
                 'projects.location',
                 'title',
             ])
-            ->whereIn('knowledge_area_id', $knowledgeAreas)
+            ->whereIn('projects.knowledge_area_id', $knowledgeAreas)
             ->whereRelation('event', 'uuid', $eventUuid)
+            ->join('event_knowledge_areas', function ($join) {
+                $join->on('projects.event_uuid', 'event_knowledge_areas.event_uuid')
+                    ->where('projects.knowledge_area_id', DB::raw('event_knowledge_areas.knowledge_area_id'));
+            })
             ->leftJoin('evaluations', 'evaluations.project_uuid', 'projects.uuid')
             ->whereNotExists(
                 Evaluation::query()
@@ -127,15 +139,14 @@ class ProjectRepository extends RepositoryAbstract
                         'knowledge_area_id' => DB::raw('projects.knowledge_area_id'),
                     ]),
             )
-            ->where('evaluations_quantity', '<', 5)
+        ->where('evaluations_quantity', '<', DB::raw('event_knowledge_areas.minimum_evaluations'))
 	    ->groupBy('projects.uuid')
-            ->orderBy('projects.evaluations_quantity', 'ASC')
-	    ->orderBy(DB::raw('length(project_code)'), 'DESC')
-            ->limit(5)
-            ->get();
+        ->orderBy('projects.evaluations_quantity', 'ASC');
 
-//	return $data->shuffle()
-//		->slice(0,5);
+        return $query
+            ->get()
+            ->shuffle()
+            ->slice(0,5);
     }
 
     public function listForAdmins(string $eventUuid): Builder

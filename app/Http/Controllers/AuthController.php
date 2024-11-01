@@ -76,12 +76,6 @@ class AuthController extends Controller
 
             setRedisSession($user->jsonSerialize());
 
-            if (in_array($email, ['copei@example.com', 'serti@example.com'])) {
-                $events    = $this->eventService->listUserEvents($user->uuid);
-                $eventUuid = $events->shuffle()->first()->event_uuid;
-                $this->eventService->saveEventPermission($eventUuid);
-            }
-
             return $this->buildSuccessResponse(
                 __('message.auth.success'),
                 [

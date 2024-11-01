@@ -9,6 +9,7 @@ use App\Domain\Repositories\UserRepository;
 use App\Mail\GenerateTokenResetPasswordMail;
 use App\Models\PasswordToken;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -66,14 +67,6 @@ class UserService
 
         if (array_key_exists('knowledgeAreas', $attributes) && !empty($attributes['knowledgeAreas'])) {
             $this->knowledgeAreaRepository->syncForUser($attributes['knowledgeAreas'], $user->uuid);
-        }
-
-        if (!$this->userRepository->verifyUserHasRoleOnEvent($attributes['event_uuid'], $user->uuid)) {
-            $this->userRepository->setUserRoleOnEvent(
-                $attributes['event_uuid'],
-                $user->uuid,
-                RoleEnum::EVALUATOR,
-            );
         }
 
         return $user;
@@ -162,5 +155,13 @@ class UserService
         }
 
         return $user;
+    }
+
+    public function listUsers(array $filters = []): Collection
+    {
+        $userSession = getRedisSession();
+
+        return $this->userRepository
+            ->listUsers($filters, $userSession);
     }
 }

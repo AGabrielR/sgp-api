@@ -8,14 +8,11 @@ class RoleRepository extends RepositoryAbstract
 {
     protected $model = Role::class;
 
-    public function findRoleByEventUuid(string $eventUuid): ?Role
+    public function findRoleByUserUuid(string $userUuid): ?Role
     {
         return $this->createModel()
-            ->join('user_role_event', function ($query) use ($eventUuid){
-                return $query->on('user_role_event.role_uuid', 'roles.uuid')
-                    ->where('user_uuid', auth()->user()->uuid)
-                    ->where('event_uuid', $eventUuid);
-            })
+            ->join('users', 'users.role_uuid', 'roles.uuid')
+            ->where('users.uuid', $userUuid)
             ->first();
     }
 }

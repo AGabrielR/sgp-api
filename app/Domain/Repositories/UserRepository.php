@@ -5,26 +5,12 @@ namespace App\Domain\Repositories;
 use App\Domain\Enum\KnowledgeAreasEnum;
 use App\Domain\Enum\RoleEnum;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
 class UserRepository extends RepositoryAbstract
 {
     protected $model = User::class;
-
-    public function setUserRoleOnEvent(string $eventUuid, string $userUuid, RoleEnum $role): void
-    {
-        DB::table('user_role_event')
-            ->upsert([
-                [
-                    'user_uuid'  => $userUuid,
-                    'event_uuid' => $eventUuid,
-                    'role_uuid'  => $role->uuid(),
-                ],
-            ], [
-                'user_uuid',
-                'event_uuid',
-            ], ['role_uuid']);
-    }
 
     public function removeKnowledgeArea(string $userUuid, KnowledgeAreasEnum $knowledgeArea): bool
     {
@@ -43,31 +29,38 @@ class UserRepository extends RepositoryAbstract
                 ]
                 ,
                 [
-                    'name'     => $attributes['name'],
-                    'password' => $attributes['password'],
-                    'contact'  => $attributes['contact'],
-                    'document' => $attributes['document'],
+                    'name'      => $attributes['name'],
+                    'password'  => $attributes['password'],
+                    'contact'   => $attributes['contact'],
+                    'document'  => $attributes['document'],
+                    'role_uuid' => RoleEnum::EVALUATOR->uuid(),
                 ]);
-    }
-
-    public function verifyUserHasRoleOnEvent(string $eventUuid, string $userUuid): bool
-    {
-        return DB::table('user_role_event')
-            ->where(
-                [
-                    'user_uuid'  => $userUuid,
-                    'event_uuid' => $eventUuid,
-                ],
-            )->exists();
     }
 
     public function getUserDataByEmail(string $email): ?User
     {
         return $this->createModel()
             ->select('*')
-            ->with(['knowledgeArea', 'events'])
+            ->with([
+                'knowledgeArea',
+                'events',
+                'role',
+                'role.permissions',
+            ])
             ->where('email', $email)
             ->get()
             ->first();
+    }
+
+    public function listUsers(array $filters, array $userSession): Collection
+    {
+        $query = $this->createModel()
+            ->select('*')
+            ->with([
+                'knowledgeArea',
+                'events',
+            ]);
+
+        return $query->get();
     }
 }

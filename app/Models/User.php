@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -31,6 +32,7 @@ class User extends Authenticatable implements JWTSubject
         'document',
         'password',
         'temporary_password',
+        'role_uuid',
     ];
 
     /**
@@ -58,11 +60,6 @@ class User extends Authenticatable implements JWTSubject
         return $this->belongsToMany(KnowledgeArea::class, 'user_knowledge_areas', 'user_uuid', 'knowledge_area_id', 'uuid', 'id');
     }
 
-    public function events(): BelongsToMany
-    {
-        return $this->belongsToMany(Event::class, 'user_role_event', 'user_uuid', 'event_uuid', 'uuid', 'uuid');
-    }
-
     public function getJWTIdentifier()
     {
         return $this->getKey();
@@ -71,5 +68,10 @@ class User extends Authenticatable implements JWTSubject
     public function getJWTCustomClaims(): array
     {
         return [];
+    }
+
+    public function role(): BelongsTo
+    {
+        return $this->belongsTo(Role::class, 'role_uuid', 'uuid');
     }
 }

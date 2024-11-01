@@ -20,8 +20,8 @@ use Illuminate\Database\Seeder;
 class ProductionSeeder extends Seeder
 {
     private array $seeders = [
-        UserSeeder::class,
         RoleSeeder::class,
+        UserSeeder::class,
         ModuleSeeder::class,
         PermissionSeeder::class,
         EventSeeder::class,

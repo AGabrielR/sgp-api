@@ -28,4 +28,13 @@ enum ProjectTeachingLevelEnum: int
             default              => null
         };
     }
+
+    public static function findByModality(string $modality): ?ProjectTeachingLevelEnum
+    {
+        return match ($modality) {
+            'Resumo - nível fundamental' => self::ELEMENTARY_SCHOOL,
+            'Resumo - nível médio'       => self::HIGH_SCHOOL,
+            default                      => null
+        };
+    }
 }

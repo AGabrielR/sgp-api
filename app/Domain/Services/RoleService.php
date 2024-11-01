@@ -13,13 +13,13 @@ class RoleService
     ){
     }
 
-    public function findRoleByEventUuid(string $eventUuid = null): ?Role
+    public function findRoleByUserUuid(string $userUuid = null): ?Role
     {
-        if (!$eventUuid) {
-            $eventUuid = getRedisSession()['event']['event_uuid'];
+        if (!$userUuid) {
+            $userUuid = getRedisSession()['uuid'];
         }
 
-        $role = $this->roleRepository->findRoleByEventUuid($eventUuid);
+        $role = $this->roleRepository->findRoleByUserUuid($userUuid);
 
         if (!$role) {
             throw new UnauthorizedHttpException('', __('exception.auth.no_permission'));

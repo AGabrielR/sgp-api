@@ -2,6 +2,8 @@
 
 namespace App\Domain\Repositories;
 
+use App\Domain\Enum\EvaluationCriterionEnum;
+use App\Domain\Enum\KnowledgeAreasEnum;
 use App\Domain\Enum\RoleEnum;
 use App\Models\Event;
 use Illuminate\Database\Eloquent\Collection;
@@ -11,34 +13,45 @@ class EventRepository extends RepositoryAbstract
 {
     protected $model = Event::class;
 
-    public function listUserEvents(string $userUuid): ?Collection
+    public function listUserEvents(): ?Collection
     {
         return $this->createModel()
             ->select([
                 'events.uuid as event_uuid',
                 'events.description as event_description',
-                'roles.name as role_name',
             ])
-            ->join('user_role_event', 'events.uuid', 'user_role_event.event_uuid')
-            ->join('roles', 'roles.uuid', 'user_role_event.role_uuid')
-            ->where('user_uuid', $userUuid)
             ->get();
     }
 
-    public function saveAdminsToEvent(string $eventUuid): void
+    public function saveKnowledgeAreasToEvent(string $eventUuid): void
     {
-        DB::table('user_role_event')
-            ->insert([
-                [
-                    'user_uuid'  => 'da4d0039-6b0f-4d98-90e6-12f2bbb31765',
-                    'role_uuid'  => RoleEnum::ADMINISTRATOR->uuid(),
-                    'event_uuid' => $eventUuid,
-                ],
-                [
-                    'user_uuid'  => '3632fa6d-605c-4a74-b472-b9a28395d16d',
-                    'role_uuid'  => RoleEnum::SUPPORT->uuid(),
-                    'event_uuid' => $eventUuid,
-                ],
-            ]);
+        $values = [];
+
+        foreach (KnowledgeAreasEnum::values() as $knowledgeArea) {
+            $values[] = [
+                'event_uuid'          => $eventUuid,
+                'knowledge_area_id'   => $knowledgeArea,
+                'last_inserted'       => 0,
+                'minimum_evaluations' => 4,
+            ];
+        }
+
+        DB::table('event_knowledge_areas')
+            ->insert($values);
+    }
+
+    public function saveCriterionToEvent(string $eventUuid): void
+    {
+        $values = [];
+
+        foreach (EvaluationCriterionEnum::values() as $criteria) {
+            $values[] = [
+                'event_uuid'   => $eventUuid,
+                'criterion_id' => $criteria,
+            ];
+        }
+
+        DB::table('criterion_event')
+            ->insert($values);
     }
 }

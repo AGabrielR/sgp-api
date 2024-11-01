@@ -24,8 +24,7 @@ class AuthControllerTest extends TestCase
 
         $response->assertOk();
 
-
-            $this->assertAuthenticated();
+        $this->assertAuthenticated();
 
         $this->assertAuthenticatedAs($user);
 

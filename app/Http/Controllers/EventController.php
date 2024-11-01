@@ -84,14 +84,8 @@ class EventController extends Controller
      */
     public function listUserEvents(Request $request): JsonResponse
     {
-        $userUuid = $request->get('userUuid');
-
-        if (!$userUuid) {
-            $userUuid = auth()->user()->uuid;
-        }
-
         try {
-            $events = $this->eventService->listUserEvents($userUuid);
+            $events = $this->eventService->listUserEvents();
         } catch (\Exception $exception) {
             return $this->buildErrorResponse($exception->getMessage(), HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
         }

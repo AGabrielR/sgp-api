@@ -19,8 +19,8 @@ class Permission extends BaseModelWithUuid
         return $this->belongsTo(Module::class, 'id', 'module_id');
     }
 
-    public function role(): BelongsToMany
+    public function roles()
     {
-        return $this->belongsToMany(Role::class, 'role_permission', 'role_uuid', 'permission_uuid', 'uuid');
+        return $this->belongsToMany(Role::class, 'role_permission', 'permission_uuid', 'role_uuid');
     }
 }

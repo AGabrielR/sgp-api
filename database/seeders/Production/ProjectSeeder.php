@@ -18,7 +18,10 @@ class ProjectSeeder extends Seeder
         $projectRepository = app(ProjectRepository::class);
 
         foreach ($projects as $project) {
-            if (!$projectRepository->findOneBy('title', $project['title'])) {
+            if (!$projectRepository->existsProjectByTitleAndEvent(
+                $project['title'],
+                $project['event_uuid']
+            )) {
                 $projectService->create($project);
             }
         }

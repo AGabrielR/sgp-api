@@ -221,4 +221,18 @@ class UserController extends Controller
 
         return $this->buildSuccessResponse(__('message.user.updated'), $user);
     }
+
+    public function listUsers(/*$request*/): JsonResponse
+    {
+        try {
+//            $data = $request->validated();
+
+            $users = $this->userService
+                ->listUsers([]);
+        } catch (\Exception $exception) {
+            return $this->buildErrorResponse($exception->getMessage());
+        }
+
+        return $this->buildSuccessResponse(__('message.user.updated'), $users);
+    }
 }

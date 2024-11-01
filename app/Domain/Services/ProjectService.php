@@ -68,9 +68,10 @@ class ProjectService
 
             $advisorProfessorModel = $this->userRepository->create(
                 [
-                    'name'     => $advisorProfessor['name'],
-                    'email'    => $advisorProfessor['email'],
-                    'password' => Hash::make($firstName . $year),
+                    'name'      => $advisorProfessor['name'],
+                    'email'     => $advisorProfessor['email'],
+                    'password'  => Hash::make($firstName . $year),
+                    'role_uuid' => RoleEnum::EVALUATOR->uuid(),
                 ],
             );
 
@@ -85,9 +86,10 @@ class ProjectService
 
             $coAdvisorProfessorModel = $this->userRepository->create(
                 [
-                    'name'     => $coAdvisorProfessor['name'],
-                    'email'    => $coAdvisorProfessor['email'],
-                    'password' => Hash::make($firstName . $year),
+                    'name'      => $coAdvisorProfessor['name'],
+                    'email'     => $coAdvisorProfessor['email'],
+                    'password'  => Hash::make($firstName . $year),
+                    'role_uuid' => RoleEnum::EVALUATOR->uuid(),
                 ],
             );
         }
@@ -97,34 +99,21 @@ class ProjectService
             $advisorProfessorModel->uuid,
         );
 
-        $this->userRepository->setUserRoleOnEvent(
-            $attributes['event_uuid'],
-            $advisorProfessorModel->uuid,
-            RoleEnum::ADVISOR_PROFESSOR,
-        );
-
         if ($advisorProfessor != $coAdvisorProfessor) {
             $this->knowledgeAreaRepository->syncForUser(
                 [$knowledgeArea?->value],
                 $coAdvisorProfessorModel->uuid,
-            );
-
-
-            $this->userRepository->setUserRoleOnEvent(
-                $attributes['event_uuid'],
-                $coAdvisorProfessorModel->uuid,
-                RoleEnum::ADVISOR_PROFESSOR,
             );
         }
 
         return $this->projectRepository->create([
             'project_code'              => $attributes['project_code'],
             'title'                     => mb_strtoupper($attributes['title'], 'UTF-8'),
-            'institution'               => $attributes['institution'],
+            //            'institution'               => $attributes['institution'],
             'location'                  => $attributes['location'] ?? '',
             'advisor_professor_uuid'    => $advisorProfessorModel->uuid,
             'co_advisor_professor_uuid' => $coAdvisorProfessorModel->uuid,
-            'students_name'             => $attributes['students_name'],
+            //            'students_name'             => $attributes['students_name'],
             'event_uuid'                => $attributes['event_uuid'],
             'knowledge_area_id'         => $attributes['knowledge_area_id'],
             'project_category_id'       => $attributes['project_category_id'],
@@ -142,7 +131,7 @@ class ProjectService
             throw new UnauthorizedHttpException('', __('exception.event.finished'));
         }
 
-        $project     = $this->projectRepository->findProjectByCodeUuidAndEvent($code, $projectUuid, $eventUuid);
+        $project = $this->projectRepository->findProjectByCodeUuidAndEvent($code, $projectUuid, $eventUuid);
 
         if (!$project) {
             throw new NotFoundHttpException(__('exception.project.not_found'));
@@ -157,6 +146,8 @@ class ProjectService
                 'knowledgeArea' => $project->knowledgeArea->description,
             ]));
         }
+
+        addToRedisSession('project_started_uuid', $projectUuid);
 
         return $this->criterionRepository->listQuestions($project->project_category_id, $eventUuid);
     }

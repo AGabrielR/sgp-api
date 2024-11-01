@@ -26,20 +26,23 @@ class EventService
         $event = $this->eventRepository->create($attributes);
 
         $this->eventRepository->saveAdminsToEvent($event->uuid);
+        $this->eventRepository->saveEvaluatorsToEvent($event->uuid);
+        $this->eventRepository->saveKnowledgeAreasToEvent($event->uuid);
+        $this->eventRepository->saveCriterionToEvent($event->uuid);
 
         return $event;
     }
 
-    public function listUserEvents(string $userUuid): ?Collection
+    public function listUserEvents(): ?Collection
     {
-        return $this->eventRepository->listUserEvents($userUuid);
+        return $this->eventRepository->listUserEvents();
     }
 
     public function saveEventToSession(string $eventUuid): void
     {
         $user = auth()->user();
 
-        $eventsPossible = $this->listUserEvents($user->uuid);
+        $eventsPossible = $this->listUserEvents();
 
         $event = $eventsPossible->where('event_uuid', $eventUuid)->first();
 
@@ -56,12 +59,9 @@ class EventService
 
         $session = getRedisSession();
 
-        $eventUuid = $session['event']['event_uuid'];
-        $role      = $this->roleService->findRoleByEventUuid($eventUuid);
+        $role      = $this->roleService->findRoleByUserUuid($session['uuid']);
 
-        addToRedisSession('role', $role);
-
-        $permissions = $this->permissionService->findPermissionsByEventAndRole($eventUuid, $role->uuid);
+        $permissions = $this->permissionService->findPermissionsByRole($session['role']['uuid']);
 
         $permissions = PermissionsByEventResource::collection($permissions);
 
@@ -71,8 +71,6 @@ class EventService
             ], '', substr(json_encode($permissions->jsonSerialize()), 1, -1)) . '}';
 
         $permissionsArrayFormatted = json_decode($permissionsFormatted, true);
-
-        addToRedisSession('permissions', $permissionsArrayFormatted);
 
         return [
             'role'        => $role,

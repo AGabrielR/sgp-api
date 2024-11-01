@@ -13,15 +13,15 @@ class FormatProjectsImport
     {
         /** @var $formatAdvisorsCoAdvisors */
         $formatAdvisorsCoAdvisors = app(ImportAdvisors::class);
-        $formatted = [];
+        $formatted                = [];
 
-        $filePath = getcwd() . '/database/seeders/ProjectsImport/relatorio_cx_2023.csv';
+        $filePath = getcwd() . '/database/seeders/ProjectsImport/importacao_projetos_2024.csv';
 
         if (!file_exists($filePath)) {
             return $formatted;
         }
 
-        $data      = Reader::createFromPath($filePath);
+        $data = Reader::createFromPath($filePath);
 
         if (!$data->count()) {
             return $formatted;
@@ -31,39 +31,45 @@ class FormatProjectsImport
         $data->setDelimiter(',');
 
         foreach ($data as $row) {
-            if (!$row['Sigla']) {
+            if (!$row['ID']) {
                 continue;
             }
 
-            $knowledgeArea   = KnowledgeAreasEnum::findByPrefix($row['Sigla']);
-            $projectCategory = ProjectCategoryEnum::findByType(sanitize($row['TrabalhoTipo']));
-            $teachingLevel   = ProjectTeachingLevelEnum::findBySanitizedName(sanitize($row['Serie']));
-            $eventUuid       = '6e54a1a8-99ec-45a1-9c9e-61c01f89117b';
-            $studentsName    = explode(';', $row['Alunos']);
+            $knowledgeArea   = KnowledgeAreasEnum::findByPrefix(explode(' - ', $row['Área temáticas'])[1]);
+            $projectCategory = ProjectCategoryEnum::SCIENTIFIC_RESEARCH;
+            $teachingLevel   = ProjectTeachingLevelEnum::findByModality($row['Modalidade']);
+            $eventUuid       = '9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2';
+//            $studentsName    = explode(';', $row['Alunos']);
 
-            $advisorProfessorName      = $row['Orientador'];
+//            $advisorProfessorName = $row['Orientador'];
 
-            if ($row['Coorientador'] == 'NULL' || is_null($row['Coorientador'])) {
-                $row['Coorientador'] = $row['Orientador'];
-            }
+//            if ($row['Coorientador'] == 'NULL' || is_null($row['Coorientador'])) {
+//                $row['Coorientador'] = $row['Orientador'];
+//            }
 
-            $coAdvisorProfessorName      = $row['Coorientador'];
+//            $coAdvisorProfessorName = $row['Coorientador'];
 
-            array_map(function ($value) {
-                return mb_strtoupper(trim($value));
-            }, $studentsName);
+//            array_map(function ($value) {
+//                return mb_strtoupper(trim($value));
+//            }, $studentsName);
 
             $formatted[] = [
-                'title'                     => trim(mb_strtoupper($row['Titulo'])),
-                'institution'               => mb_strtoupper($row['Instituicao']),
-                'advisor_professor'         => $formatAdvisorsCoAdvisors->findImportByProfessorName($advisorProfessorName),
-                'co_advisor_professor'      => $formatAdvisorsCoAdvisors->findImportByProfessorName($coAdvisorProfessorName),
-                'students_name'             => $studentsName,
+                'title'                     => trim(mb_strtoupper($row['Título'])),
+                //                'institution'               => mb_strtoupper($row['Instituicao']),
+                'advisor_professor'         => [
+                    'name'  => 'Orientador não informado',
+                    'email' => 'orientador@mail.com',
+                ],
+                'co_advisor_professor'      => [
+                    'name'  => 'Orientador não informado',
+                    'email' => 'orientador@mail.com',
+                ],
+                //                'students_name'             => $studentsName,
                 'event_uuid'                => $eventUuid,
                 'knowledge_area_id'         => $knowledgeArea->value,
                 'project_category_id'       => $projectCategory->value,
                 'project_teaching_level_id' => $teachingLevel->value,
-                'location'                  => $row['Local'],
+                //                'location'                  => $row['Local'],
             ];
         }
 

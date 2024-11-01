@@ -108,6 +108,12 @@ class PermissionSeeder extends Seeder
                 'action'      => 'inactivate',
                 'uuid'        => '9ef1f6c2-5d5d-41bb-b20e-c06d7fa55def',
             ],
+            [
+                'module_id'   => ModuleEnum::USERS->value,
+                'description' => 'Listar usuários',
+                'action'      => 'list',
+                'uuid'        => '74dcd385-fce7-4bd3-9f41-8beabd80662b',
+            ],
         ];
 
         Permission::upsert($permissions, ['module_uuid', 'action'], ['description', 'action']);
