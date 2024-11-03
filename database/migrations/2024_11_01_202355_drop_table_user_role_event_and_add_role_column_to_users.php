@@ -12,19 +12,19 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->foreignUuid('role_uuid')->after('document')->references('uuid')->on('roles');
+            $table->foreignUuid('role_uuid')->after('document')->nullable()->references('uuid')->on('roles');
         });
 
-//        \Illuminate\Support\Facades\DB::statement("
-//            UPDATE users
-//            JOIN (
-//                SELECT user_uuid, role_uuid
-//                FROM user_role_event
-//                GROUP BY user_uuid
-//            ) AS ure ON users.uuid = ure.user_uuid
-//            SET users.role_uuid = ure.role_uuid
-//            WHERE 1;
-//        ");
+        \Illuminate\Support\Facades\DB::statement("
+            UPDATE users
+            JOIN (
+                SELECT user_uuid, role_uuid
+                FROM user_role_event
+                GROUP BY user_uuid
+            ) AS ure ON users.uuid = ure.user_uuid
+            SET users.role_uuid = ure.role_uuid
+            WHERE 1;
+        ");
 
         Schema::drop('user_role_event');
     }
@@ -43,14 +43,13 @@ return new class extends Migration
 
         \Illuminate\Support\Facades\DB::statement("
         INSERT INTO user_role_event (user_uuid, role_uuid, event_uuid)
-            SELECT u.user_uuid, u.role_uuid, e.event_uuid
+            SELECT u.uuid, u.role_uuid, e.uuid
             FROM users u
-            CROSS JOIN events e
-            WHERE u.role_uuid IS NOT NULL;
+            CROSS JOIN events e;
         ");
 
         Schema::table('users', function (Blueprint $table) {
-            $table->dropForeign('role_uuid');
+            $table->dropConstrainedForeignId('role_uuid');
         });
     }
 };
