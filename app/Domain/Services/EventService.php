@@ -25,8 +25,6 @@ class EventService
 
         $event = $this->eventRepository->create($attributes);
 
-        $this->eventRepository->saveAdminsToEvent($event->uuid);
-        $this->eventRepository->saveEvaluatorsToEvent($event->uuid);
         $this->eventRepository->saveKnowledgeAreasToEvent($event->uuid);
         $this->eventRepository->saveCriterionToEvent($event->uuid);
 
