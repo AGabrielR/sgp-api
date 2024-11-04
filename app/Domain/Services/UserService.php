@@ -164,4 +164,23 @@ class UserService
         return $this->userRepository
             ->listUsers($filters, $userSession);
     }
+
+    public function createUser(array $data, bool $isApproved = true): User
+    {
+        $userExists = $this->userRepository
+            ->findOneBy('email', $data['email'])
+            ?->exists;
+
+        if ($userExists) {
+            throw new UnauthorizedHttpException('', __('exception.user.duplicated_mail'));
+        }
+
+        $user = $this->userRepository
+            ->createUser($data, $isApproved);
+
+        $this->knowledgeAreaRepository
+            ->syncForUser($data['knowledgeAreas'], $user->uuid);
+
+        return $user;
+    }
 }

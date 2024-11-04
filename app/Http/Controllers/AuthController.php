@@ -4,25 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Domain\Services\EventService;
 use App\Domain\Services\PasswordTokenService;
-use App\Domain\Services\PermissionService;
-use App\Domain\Services\RoleService;
 use App\Domain\Services\UserService;
 use App\Http\Requests\Auth\ChangeOnlineUserPasswordRequest;
 use App\Http\Requests\Auth\ChangeUserPasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Http\Requests\Auth\SavePermissionsByEventRequest;
+use App\Http\Requests\Auth\SignUpRequest;
 use App\Http\Resources\Auth\LoginResource;
-use App\Http\Resources\Auth\PermissionsByEventResource;
 use App\Http\Resources\Auth\RoleAndPermissionsResource;
-use App\Mail\GenerateTokenResetPasswordMail;
-use Illuminate\Http\Client\Request;
+use App\Http\Resources\Auth\SignUpResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Redis;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
@@ -176,8 +170,8 @@ class AuthController extends Controller
             $data        = $request->validated();
             $newPassword = $data['new_password'];
 
-            $userSession                   = getRedisSession();
-            $userOnlineUuid                = $userSession['uuid'];
+            $userSession    = getRedisSession();
+            $userOnlineUuid = $userSession['uuid'];
 
             $this->userService->changeUserPassword($userOnlineUuid, $newPassword, true);
             DB::commit();
@@ -246,6 +240,64 @@ class AuthController extends Controller
             $this->userService->changeUserPassword($user->uuid, $request['new_password']);
             DB::commit();
             return $this->buildSuccessResponse(__('message.user.password_changed'), []);
+        } catch (UnauthorizedHttpException $exception) {
+            DB::rollBack();
+            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /**
+     * Sign-up as a new user
+     *
+     * @bodyParam name string required Nome do usuário que está se cadastrando. Example: Avaliador Teste
+     * @bodyParam email string required Email do usuário que está se cadastrando. Example: test@example.com
+     * @bodyParam contact string required Telefone do usuário que está se cadastrando. Example: 67999999999
+     * @bodyParam document string required Documento do usuário que está se cadastrando. Example: 12345678910
+     * @bodyParam password string required Senha do usuário que está se cadastrando. Example: password_test@123
+     * @bodyParam confirm_password string required Confirmação da senha do usuário que está se cadastrando. Example: password_test@123
+     * @bodyParam confirm_password string required Confirmação da senha do usuário que está se cadastrando. Example: password_test@123
+     * @bodyParam knowledge_areas int[] required Áreas de Conhecimento do usuário que deseja alterar. Example: [
+     *   1, 2, 3, 4, 5
+     *  ]*
+     *
+     *
+     * @response 200 {
+     *     "message": "Usuário criado!",
+     *     "data": {
+     *         "uuid": "9d67af69-9053-4522-a127-6038dc3ac66c",
+     *         "name": "Avaliador Teste",
+     *         "email": "test@example.com",
+     *         "contact": "67999999999",
+     *         "document": "12345678910",
+     *         "temporary_password": null,
+     *         "role": "Avaliador",
+     *         "is_approved": false,
+     *         "knowledge_areas": [
+     *             "Ciências Biológicas e da Saúde",
+     *             "Ciências Exatas e da Terra",
+     *             "Ciências Humanas, Sociais Aplicadas e Linguística e Artes",
+     *             "Ciências Agrárias e Engenharias",
+     *             "Multidisciplinar"
+     *         ]
+     *     }
+     * }
+     *
+     * @response 401 { "message": "O token ou o email informado são inválidos." }
+     */
+    public function signUp(SignUpRequest $request): JsonResponse
+    {
+        try {
+            DB::beginTransaction();
+            $data = $request->validated();
+
+            $user = $this->userService
+                ->createUser($data, false);
+
+            DB::commit();
+            return $this->buildSuccessResponse(__('message.user.created'), new SignUpResource($user));
         } catch (UnauthorizedHttpException $exception) {
             DB::rollBack();
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);

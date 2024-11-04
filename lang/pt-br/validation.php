@@ -47,6 +47,7 @@ return [
     'integer'              => ':attribute deve ser um inteiro.',
     'ip'                   => ':attribute deve ser um endereço IP válido.',
     'json'                 => ':attribute deve ser um JSON válido.',
+    'min_digits'           => 'O campo :attribute deve ter ao menos :min dígitos.',
     'max'                  => [
         'numeric' => ':attribute não deve ser maior que :max.',
         'file'    => ':attribute não deve ter mais que :max kilobytes.',

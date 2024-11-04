@@ -17,7 +17,7 @@ class LoginResource extends JsonResource
     {
         $knowledgeAreas = [];
 
-        foreach ($this->knowledgeArea as $knowledgeArea) {
+        foreach ($this->knowledgeAreas as $knowledgeArea) {
             $knowledgeAreas[] = [
                 'id'          => $knowledgeArea->id,
                 'prefix'      => $knowledgeArea->prefix,

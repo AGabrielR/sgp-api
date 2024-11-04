@@ -4,6 +4,136 @@ endpoints:
   -
     httpMethods:
       - POST
+    uri: api/sign-up
+    metadata:
+      groupName: Authentication
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Sign-up as a new user'
+      description: ''
+      authenticated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: 'Nome do usuário que está se cadastrando.'
+        required: true
+        example: 'Avaliador Teste'
+        type: string
+        custom: []
+      email:
+        name: email
+        description: 'Email do usuário que está se cadastrando.'
+        required: true
+        example: test@example.com
+        type: string
+        custom: []
+      contact:
+        name: contact
+        description: 'Telefone do usuário que está se cadastrando.'
+        required: true
+        example: '67999999999'
+        type: string
+        custom: []
+      document:
+        name: document
+        description: 'Documento do usuário que está se cadastrando.'
+        required: true
+        example: '12345678910'
+        type: string
+        custom: []
+      password:
+        name: password
+        description: 'Senha do usuário que está se cadastrando.'
+        required: true
+        example: password_test@123
+        type: string
+        custom: []
+      confirm_password:
+        name: confirm_password
+        description: 'Confirmação da senha do usuário que está se cadastrando.'
+        required: true
+        example: password_test@123
+        type: string
+        custom: []
+      knowledgeAreas:
+        name: knowledgeAreas
+        description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
+        required: true
+        example:
+          - '3'
+        type: 'string[]'
+        custom: []
+      knowledge_areas:
+        name: knowledge_areas
+        description: 'Áreas de Conhecimento do usuário que deseja alterar.'
+        required: true
+        example:
+          - 17
+        type: 'integer[]'
+        custom: []
+    cleanBodyParameters:
+      name: 'Avaliador Teste'
+      email: test@example.com
+      contact: '67999999999'
+      document: '12345678910'
+      password: password_test@123
+      confirm_password: password_test@123
+      knowledgeAreas:
+        - '3'
+      knowledge_areas:
+        - 17
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+              "message": "Usuário criado!",
+              "data": {
+                  "uuid": "9d67af69-9053-4522-a127-6038dc3ac66c",
+                  "name": "Avaliador Teste",
+                  "email": "test@example.com",
+                  "contact": "67999999999",
+                  "document": "12345678910",
+                  "temporary_password": null,
+                  "role": "Avaliador",
+                  "is_approved": false,
+                  "knowledge_areas": [
+                      "Ciências Biológicas e da Saúde",
+                      "Ciências Exatas e da Terra",
+                      "Ciências Humanas, Sociais Aplicadas e Linguística e Artes",
+                      "Ciências Agrárias e Engenharias",
+                      "Multidisciplinar"
+                  ]
+              }
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 401
+        content: '{ "message": "O token ou o email informado são inválidos." }'
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
     uri: api/auth/login
     metadata:
       groupName: Authentication
@@ -295,7 +425,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer V4gPaZf153db68kEcv6ahDe'
+      - 'Bearer PED8f54dcevgb6361aZVkah'
     controller: null
     method: null
     route: null
@@ -361,7 +491,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer vP5dfZb6V64cD1aEgh3aek8'
+      - 'Bearer eDd86E6g4Pk1vfZ5ahVcb3a'
     controller: null
     method: null
     route: null

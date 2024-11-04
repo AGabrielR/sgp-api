@@ -28,6 +28,7 @@ class User extends Authenticatable implements JWTSubject
         'uuid',
         'name',
         'email',
+        'is_approved',
         'contact',
         'document',
         'password',
@@ -52,10 +53,11 @@ class User extends Authenticatable implements JWTSubject
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'is_approved'       => 'boolean',
         'password'          => 'hashed',
     ];
 
-    public function knowledgeArea(): BelongsToMany
+    public function knowledgeAreas(): BelongsToMany
     {
         return $this->belongsToMany(KnowledgeArea::class, 'user_knowledge_areas', 'user_uuid', 'knowledge_area_id', 'uuid', 'id');
     }

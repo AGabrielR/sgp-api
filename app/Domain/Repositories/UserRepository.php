@@ -37,6 +37,19 @@ class UserRepository extends RepositoryAbstract
                 ]);
     }
 
+    public function createUser(array $data, bool $isApproved = true): User
+    {
+        return $this->create([
+            'name'        => $data['name'],
+            'email'       => $data['email'],
+            'is_approved' => $isApproved,
+            'contact'     => $data['contact'],
+            'document'    => $data['document'],
+            'password'    => $data['password'],
+            'role_uuid'   => RoleEnum::EVALUATOR->uuid(),
+        ]);
+    }
+
     public function getUserDataByEmail(string $email): ?User
     {
         return $this->createModel()

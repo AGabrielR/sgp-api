@@ -3,6 +3,49 @@ description: ''
 endpoints:
   -
     httpMethods:
+      - GET
+    uri: api/user
+    metadata:
+      groupName: User
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 403
+        content: '{"message":"Usu\u00e1rio n\u00e3o autenticado"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer a5dc1hVb66vgPDaE8k3feZ4'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
       - POST
     uri: api/user/createEvaluator
     metadata:
@@ -23,46 +66,39 @@ endpoints:
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
-      event_uuid:
-        name: event_uuid
-        description: validation.uuid.
-        required: true
-        example: c993829a-fff9-3eb2-b870-bc63704a156a
-        type: string
-        custom: []
       name:
         name: name
         description: ''
         required: true
-        example: velit
+        example: minus
         type: string
         custom: []
       email:
         name: email
         description: ''
         required: true
-        example: ulices.dubuque@example.org
+        example: aschroeder@example.com
         type: string
         custom: []
       contact:
         name: contact
         description: 'value deve ter 11 caracteres.'
         required: true
-        example: bbyneadfsxl
+        example: lxgyoyqqfix
         type: string
         custom: []
       document:
         name: document
         description: ''
         required: true
-        example: enim
+        example: est
         type: string
         custom: []
       password:
         name: password
         description: 'value deve ter 4 caracteres.'
         required: true
-        example: jzbw
+        example: yrlk
         type: string
         custom: []
       knowledgeAreas:
@@ -70,25 +106,24 @@ endpoints:
         description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
         required: true
         example:
-          - '2'
+          - '4'
         type: 'string[]'
         custom: []
     cleanBodyParameters:
-      event_uuid: c993829a-fff9-3eb2-b870-bc63704a156a
-      name: velit
-      email: ulices.dubuque@example.org
-      contact: bbyneadfsxl
-      document: enim
-      password: jzbw
+      name: minus
+      email: aschroeder@example.com
+      contact: lxgyoyqqfix
+      document: est
+      password: yrlk
       knowledgeAreas:
-        - '2'
+        - '4'
     fileParameters: []
     responses: []
     responseFields: []
     auth:
       - headers
       - Authorization
-      - 'Bearer D4d53fZbkgVaa6vc81PEhe6'
+      - 'Bearer EVZ5cvdfeDh6b8gaka46P31'
     controller: null
     method: null
     route: null
@@ -206,7 +241,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ve6ac3DdhbkVZ56aP8fg14E'
+      - 'Bearer g85V46hD1vaPafZkcb63deE'
     controller: null
     method: null
     route: null
@@ -233,11 +268,11 @@ endpoints:
         name: uuid
         description: ''
         required: true
-        example: 829e25a7-2b81-3d96-b4a5-f0a784479a49
+        example: ba162f4f-0a52-3a13-8b1d-8669834e8c4a
         type: string
         custom: []
     cleanUrlParameters:
-      uuid: 829e25a7-2b81-3d96-b4a5-f0a784479a49
+      uuid: ba162f4f-0a52-3a13-8b1d-8669834e8c4a
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -378,7 +413,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer h36bd85ecV1kZfDvP6aaEg4'
+      - 'Bearer k8613Dgv5VbPZ4cEadfahe6'
     controller: null
     method: null
     route: null

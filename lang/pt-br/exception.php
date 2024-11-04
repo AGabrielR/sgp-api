@@ -13,7 +13,7 @@ return [
     ],
     'token_password' => [
         'already_requested' => 'Já existe uma requisição de reset de senha para este usuário!',
-        'not_exist'         => 'O token ou o email informado são inválidos.'
+        'not_exist'         => 'O token ou o email informado são inválidos.',
     ],
     'validation'     => [
         'failed' => 'Falha ao validar os campos',
@@ -35,7 +35,8 @@ return [
         'project_not_found_or_not_evaluated_by_user' => 'O projeto que você está procurando não existe ou não foi avaliado por esse usuário!',
     ],
     'user'           => [
-        'not_found' => 'Usuário não encontrado!',
+        'not_found'                   => 'Usuário não encontrado!',
         'dont_has_temporary_password' => 'Usuário não possui senha temporária para alterar!',
+        'duplicated_mail'             => 'Já existe um usuário cadastrado com esse e-mail!',
     ],
 ];

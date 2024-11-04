@@ -14,6 +14,8 @@ Route::get('/ping', function () {
     return 'pong';
 });
 
+Route::post('/sign-up', [AuthController::class, 'signUp'])->name('auth.sign-up');
+
 Route::prefix('/auth')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->name('auth.login');
     Route::post('/resetPass', [AuthController::class, 'resetPassword'])->name('auth.reset-password');

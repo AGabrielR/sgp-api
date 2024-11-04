@@ -68,7 +68,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer fk1ca86E4VZ5dbaevP6Dhg3'
+      - 'Bearer bkaa54ZD8vdfcVEhe61Pg63'
     controller: null
     method: null
     route: null
@@ -142,7 +142,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ae5Vfb3PkD64Z6ac8vhE1dg'
+      - 'Bearer hk56fDbEv3ZVgde1aaP684c'
     controller: null
     method: null
     route: null
@@ -174,20 +174,20 @@ endpoints:
         description: 'Array com os ids das áreas a serem adicionadas. Example 1'
         required: true
         example:
-          - 5
+          - 4
         type: 'integer[]'
         custom: []
       event_uuid:
         name: event_uuid
         description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
         required: false
-        example: 2055ec9c-be77-33e1-aaba-1546cedc7a62
+        example: 64727a3f-2c92-35f1-9d47-c766eb00a95e
         type: string
         custom: []
     cleanBodyParameters:
       area_ids:
-        - 5
-      event_uuid: 2055ec9c-be77-33e1-aaba-1546cedc7a62
+        - 4
+      event_uuid: 64727a3f-2c92-35f1-9d47-c766eb00a95e
     fileParameters: []
     responses:
       -
@@ -204,7 +204,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer VDvEgb8chfaZP1d4k5a3e66'
+      - 'Bearer aDke1cP6dv8fh5VZga463Eb'
     controller: null
     method: null
     route: null
@@ -258,7 +258,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer dcgk1Dvh6EV4Za8Pb56a3fe'
+      - 'Bearer V1aZ8h646Evbck5Pdgaf3De'
     controller: null
     method: null
     route: null
@@ -285,11 +285,11 @@ endpoints:
         name: user_uuid
         description: ''
         required: true
-        example: 6571ac81-aa01-3b6a-be0e-7ba2f0c19a94
+        example: 46e7fa56-79d5-31b2-9b40-c5faaa86c18f
         type: string
         custom: []
     cleanUrlParameters:
-      user_uuid: 6571ac81-aa01-3b6a-be0e-7ba2f0c19a94
+      user_uuid: 46e7fa56-79d5-31b2-9b40-c5faaa86c18f
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -320,7 +320,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer kaf6beadEP53h6VZgc48v1D'
+      - 'Bearer f6D18gckha5E6Zeb3dPaV4v'
     controller: null
     method: null
     route: null

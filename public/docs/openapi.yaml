@@ -7,6 +7,146 @@ servers:
   -
     url: 'http://localhost'
 paths:
+  /api/sign-up:
+    post:
+      summary: 'Sign-up as a new user'
+      operationId: signUpAsANewUser
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Usuário criado!'
+                  data:
+                    uuid: 9d67af69-9053-4522-a127-6038dc3ac66c
+                    name: 'Avaliador Teste'
+                    email: test@example.com
+                    contact: '67999999999'
+                    document: '12345678910'
+                    temporary_password: null
+                    role: Avaliador
+                    is_approved: false
+                    knowledge_areas:
+                      - 'Ciências Biológicas e da Saúde'
+                      - 'Ciências Exatas e da Terra'
+                      - 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
+                      - 'Ciências Agrárias e Engenharias'
+                      - Multidisciplinar
+                properties:
+                  message:
+                    type: string
+                    example: 'Usuário criado!'
+                  data:
+                    type: object
+                    properties:
+                      uuid:
+                        type: string
+                        example: 9d67af69-9053-4522-a127-6038dc3ac66c
+                      name:
+                        type: string
+                        example: 'Avaliador Teste'
+                      email:
+                        type: string
+                        example: test@example.com
+                      contact:
+                        type: string
+                        example: '67999999999'
+                      document:
+                        type: string
+                        example: '12345678910'
+                      temporary_password:
+                        type: string
+                        example: null
+                      role:
+                        type: string
+                        example: Avaliador
+                      is_approved:
+                        type: boolean
+                        example: false
+                      knowledge_areas:
+                        type: array
+                        example:
+                          - 'Ciências Biológicas e da Saúde'
+                          - 'Ciências Exatas e da Terra'
+                          - 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
+                          - 'Ciências Agrárias e Engenharias'
+                          - Multidisciplinar
+                        items:
+                          type: string
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'O token ou o email informado são inválidos.'
+                properties:
+                  message:
+                    type: string
+                    example: 'O token ou o email informado são inválidos.'
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Nome do usuário que está se cadastrando.'
+                  example: 'Avaliador Teste'
+                email:
+                  type: string
+                  description: 'Email do usuário que está se cadastrando.'
+                  example: test@example.com
+                contact:
+                  type: string
+                  description: 'Telefone do usuário que está se cadastrando.'
+                  example: '67999999999'
+                document:
+                  type: string
+                  description: 'Documento do usuário que está se cadastrando.'
+                  example: '12345678910'
+                password:
+                  type: string
+                  description: 'Senha do usuário que está se cadastrando.'
+                  example: password_test@123
+                confirm_password:
+                  type: string
+                  description: 'Confirmação da senha do usuário que está se cadastrando.'
+                  example: password_test@123
+                knowledgeAreas:
+                  type: array
+                  description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
+                  example:
+                    - '3'
+                  items:
+                    type: string
+                knowledge_areas:
+                  type: array
+                  description: 'Áreas de Conhecimento do usuário que deseja alterar.'
+                  example:
+                    - 17
+                  items:
+                    type: integer
+              required:
+                - name
+                - email
+                - contact
+                - document
+                - password
+                - confirm_password
+                - knowledgeAreas
+                - knowledge_areas
+      security: []
   /api/auth/login:
     post:
       summary: Sign-in
@@ -486,7 +626,7 @@ paths:
                 validationCode:
                   type: string
                   description: ''
-                  example: cupiditate
+                  example: quia
                 project_uuid:
                   type: string
                   description: 'Uuid do projeto o qual vai ser avaliado.'
@@ -924,13 +1064,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 5
+                    - 4
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 2055ec9c-be77-33e1-aaba-1546cedc7a62
+                  example: 64727a3f-2c92-35f1-9d47-c766eb00a95e
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -1034,7 +1174,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: 6571ac81-aa01-3b6a-be0e-7ba2f0c19a94
+        example: 46e7fa56-79d5-31b2-9b40-c5faaa86c18f
         required: true
         schema:
           type: string
@@ -1720,6 +1860,34 @@ paths:
                         example: 'http://localhost/public/tmp/export/projects_ranking/projects_ranking_1695952183.csv'
       tags:
         - Project
+  /api/user:
+    get:
+      summary: ''
+      operationId: getApiUser
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Usuário não autenticado'
+                properties:
+                  message:
+                    type: string
+                    example: 'Usuário não autenticado'
+      tags:
+        - User
   /api/user/createEvaluator:
     post:
       summary: ''
@@ -1743,39 +1911,34 @@ paths:
             schema:
               type: object
               properties:
-                event_uuid:
-                  type: string
-                  description: validation.uuid.
-                  example: c993829a-fff9-3eb2-b870-bc63704a156a
                 name:
                   type: string
                   description: ''
-                  example: velit
+                  example: minus
                 email:
                   type: string
                   description: ''
-                  example: ulices.dubuque@example.org
+                  example: aschroeder@example.com
                 contact:
                   type: string
                   description: 'value deve ter 11 caracteres.'
-                  example: bbyneadfsxl
+                  example: lxgyoyqqfix
                 document:
                   type: string
                   description: ''
-                  example: enim
+                  example: est
                 password:
                   type: string
                   description: 'value deve ter 4 caracteres.'
-                  example: jzbw
+                  example: yrlk
                 knowledgeAreas:
                   type: array
                   description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
                   example:
-                    - '2'
+                    - '4'
                   items:
                     type: string
               required:
-                - event_uuid
                 - name
                 - email
                 - contact
@@ -2062,7 +2225,7 @@ paths:
         in: path
         name: uuid
         description: ''
-        example: 829e25a7-2b81-3d96-b4a5-f0a784479a49
+        example: ba162f4f-0a52-3a13-8b1d-8669834e8c4a
         required: true
         schema:
           type: string

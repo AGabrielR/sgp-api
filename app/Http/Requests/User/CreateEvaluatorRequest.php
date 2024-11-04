@@ -10,7 +10,6 @@ class CreateEvaluatorRequest extends FormRequestAbstract
     public function rules(): array
     {
         return [
-            'event_uuid'       => 'required|uuid|exists:events,uuid',
             'name'             => 'required|string',
             'email'            => 'required|string|unique:users,email',
             'contact'          => 'required|string|size:11',

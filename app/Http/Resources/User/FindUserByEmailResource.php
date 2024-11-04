@@ -20,8 +20,8 @@ class FindUserByEmailResource extends JsonResource
             ];
         }
 
-        foreach ($this->knowledgeArea as $key => $knowledgeArea) {
-            $this->knowledgeArea[$key] = [
+        foreach ($this->knowledgeAreas as $key => $knowledgeArea) {
+            $this->knowledgeAreas[$key] = [
                 'id'          => $knowledgeArea->id,
                 'description' => $knowledgeArea->description,
                 'prefix'      => $knowledgeArea->prefix,
@@ -37,7 +37,7 @@ class FindUserByEmailResource extends JsonResource
             'created_at'    => $this->created_at?->toDateTimeString(),
             'updated_at'    => $this->updated_at?->toDateTimeString(),
             'events'        => $event,
-            'knowledgeArea' => $this->knowledgeArea,
+            'knowledgeArea' => $this->knowledgeAreas,
             'role'         => [
                 'uuid'       => $this->role->uuid,
                 'name'       => $this->role->name,

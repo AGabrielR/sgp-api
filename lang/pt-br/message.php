@@ -38,5 +38,6 @@ return [
         'found'            => 'Usuário encontrado!',
         'updated'          => 'Usuário alterado!',
         'password_changed' => 'Senha alterada!',
+        'created'          => 'Usuário criado!',
     ],
 ];
