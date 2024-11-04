@@ -207,7 +207,7 @@ class AuthController extends Controller
             $userData = $this->userService->findOneBy('email', $data['email']);
 
             $this->userService->sendEmailResetPassword($userData);
-            return $this->buildSuccessResponse('Email enviado!');
+            return $this->buildSuccessResponse(__('message.mail.sent'));
         } catch (NotFoundHttpException $exception) {
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_NOT_FOUND);
         }
