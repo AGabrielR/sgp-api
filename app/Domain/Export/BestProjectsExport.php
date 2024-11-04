@@ -14,8 +14,7 @@ class BestProjectsExport extends ExportAbstract
 
     public function __construct(
         private ProjectService $projectService,
-    ) {
-    }
+    ) {}
 
     protected const HEADER = [
         'project_code'                 => 'Código do Projeto',
@@ -45,15 +44,19 @@ class BestProjectsExport extends ExportAbstract
             $data['co_advisor_professor_name'] = 'Não se aplica';
         }
 
+        $studentsName = array_key_exists('students_name', $data) ?
+            is_null($data['students_name'])
+                ? ''
+                : implode(', ', $data['students_name'])
+        : '';
+
         return [
             'project_code'                 => $data['project_code'] ?? '',
             'title'                        => $data['title'] ?? '',
             'institution'                  => $data['institution'] ?? '',
             'advisor_professor_name'       => $data['advisor_professor_name'] ?? '',
             'co_advisor_professor_name'    => $data['co_advisor_professor_name'] ?? '',
-            'students_name'                => array_key_exists('students_name', $data)
-                ? implode(', ', $data['students_name'])
-                : '',
+            'students_name'                => $studentsName,
             'knowledge_area_description'   => $data['knowledge_area_description'] ?? '',
             'teaching_level_description'   => $data['teaching_level_description'] ?? '',
             'project_category_description' => $data['project_category_description'] ?? '',
