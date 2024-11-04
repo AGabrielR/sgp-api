@@ -33,14 +33,14 @@ class EvaluationService
             throw new NotFoundHttpException(__('exception.project.not_found'));
         }
 
-//        if (config('app.env', 'production') == 'production') {
-//            $validationCode = $data['validationCode'];
-//
-//            $validationCodeVerify = generateValidationCode($project->project_code);
-//            if ($validationCode != $validationCodeVerify) {
-//                throw new UnauthorizedHttpException('', __('exception.project.validation_code_invalid'));
-//            }
-//        }
+        if (config('app.env', 'production') == 'production') {
+            $validationCode = $data['validationCode'];
+
+            $validationCodeVerify = generateValidationCode($project->project_code);
+            if ($validationCode != $validationCodeVerify) {
+                throw new UnauthorizedHttpException('', __('exception.project.validation_code_invalid'));
+            }
+        }
 
         $knowledgeAreas = Arr::map($userSession['knowledgeAreas'], function ($value) {
             return $value['id'];
@@ -98,7 +98,7 @@ class EvaluationService
                'sub_criterion_id' => $subCriterionId,
                'project_uuid'     => $projectUuid,
                'score'            => $evaluation['score'],
-               'active'           => true,
+               'active'           => $userSession['is_approved'],
            ]);
 
 
@@ -114,11 +114,17 @@ class EvaluationService
             $scores[$criterion]       = $evaluationsFromCriterion->avg('0');
         }
 
-        $scores = collect($scores);
+        if ($userSession['is_approved']) {
+            $scores = collect($scores);
 
-        $average = $scores->avg();
+            $average = $scores->avg();
 
-        $this->projectRepository->increaseAverage($average, $projectUuid, $eventUuid);
+            $this->projectRepository->increaseAverage(
+                $average,
+                $projectUuid,
+                $eventUuid
+            );
+        }
     }
 
     public function changeEvaluationStatus(array $data): void

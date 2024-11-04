@@ -8,6 +8,7 @@ use App\Models\Evaluation;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Redis;
 
 class EvaluationRepository extends RepositoryAbstract
 {
@@ -132,5 +133,42 @@ class EvaluationRepository extends RepositoryAbstract
                 'e.created_by',
             ])
             ->get();
+    }
+
+    public function changeUserApprove(string $userUuid, bool $approvedChange = true, bool $isApproved = false): void
+    {
+        $projectRepository = app(ProjectRepository::class);
+        $projectsEvaluated = $this->createModel()
+            ->where('created_by', $userUuid)
+            ->groupBy([
+                'created_by',
+                'project_uuid',
+            ])
+            ->get();
+
+        foreach ($projectsEvaluated as $evaluation) {
+            $average = $this->getAverageByUser($userUuid, $evaluation->project_uuid);
+            if ($approvedChange) {
+                if ($isApproved) {
+                    $projectRepository->increaseAverage($average, $evaluation->project_uuid, $evaluation->project->event->uuid);
+                } else {
+                    $projectRepository->decreaseAverage($average, $evaluation->project_uuid, $evaluation->project->event->uuid);
+                }
+            }
+        }
+
+        $session                = json_decode(Redis::connection('user-session')->get($userUuid), true);
+        $session['is_approved'] = $isApproved;
+        Redis::connection('user-session')->set($userUuid,
+            json_encode($session),
+        );
+
+        if ($approvedChange) {
+            $this->createModel()
+                ->where('created_by', $userUuid)
+                ->update([
+                    'active' => $isApproved,
+                ]);
+        }
     }
 }

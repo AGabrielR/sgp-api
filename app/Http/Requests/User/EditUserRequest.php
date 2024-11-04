@@ -34,7 +34,8 @@ class EditUserRequest extends FormRequestAbstract
                 'integer',
                 Rule::in(KnowledgeAreasEnum::values()),
             ],
-            'change_password' => 'required|bool'
+            'change_password'   => 'required|bool',
+            'is_approved'       => 'required|bool',
         ];
     }
 }

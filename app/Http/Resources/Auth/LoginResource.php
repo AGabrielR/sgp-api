@@ -45,6 +45,7 @@ class LoginResource extends JsonResource
             'email'              => $this->email,
             'temporary_password' => $this->temporary_password,
             'knowledgeAreas'     => $knowledgeAreas,
+            'is_approved'        => $this->is_approved,
             'role'               => [
                 'uuid'         => $this->role->uuid,
                 'name'         => $this->role->name,

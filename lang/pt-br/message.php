@@ -40,4 +40,7 @@ return [
         'password_changed' => 'Senha alterada!',
         'created'          => 'Usuário criado!',
     ],
+    'mail' => [
+        'sent' => 'Email enviado!',
+    ],
 ];

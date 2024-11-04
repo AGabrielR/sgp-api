@@ -2,7 +2,7 @@
 
 namespace App\Domain\Services;
 
-use App\Domain\Enum\RoleEnum;
+use App\Domain\Repositories\EvaluationRepository;
 use App\Domain\Repositories\KnowledgeAreaRepository;
 use App\Domain\Repositories\PasswordTokenRepository;
 use App\Domain\Repositories\UserRepository;
@@ -20,6 +20,7 @@ class UserService
 {
     public function __construct(
         private UserRepository          $userRepository,
+        private EvaluationRepository    $evaluationRepository,
         private PasswordTokenRepository $passwordTokenRepository,
         private KnowledgeAreaRepository $knowledgeAreaRepository,
     ) {}
@@ -85,13 +86,22 @@ class UserService
             $attributes['temporary_password'] = true;
         }
 
+        $approvedChanged = $user->is_approved == $attributes['is_approved'];
+
         $user->fill($attributes)->save();
 
         if (array_key_exists('knowledge_areas', $attributes) && !empty($attributes['knowledgeAreas'])) {
             $this->knowledgeAreaRepository->syncForUser($attributes['knowledgeAreas'], $user->uuid);
         }
 
-        return $user->load(['knowledgeArea']);
+        $this->evaluationRepository
+            ->changeUserApprove(
+                $user->uuid,
+                $approvedChanged,
+                $user->is_approved
+            );
+
+        return $user->load(['knowledgeAreas']);
     }
 
     private function saveTokenResetPassword(User $user): PasswordToken

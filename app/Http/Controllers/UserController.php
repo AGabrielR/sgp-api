@@ -7,6 +7,7 @@ use App\Http\Requests\User\CreateEvaluatorRequest;
 use App\Http\Requests\User\EditUserRequest;
 use App\Http\Resources\User\FindUserByEmailResource;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -212,10 +213,13 @@ class UserController extends Controller
     public function editUserInfo(EditUserRequest $request): JsonResponse
     {
         try {
+            DB::beginTransaction();
             $data = $request->validated();
 
             $user = $this->userService->editUserInfo($data);
+            DB::commit();
         } catch (\Exception $exception) {
+            DB::rollBack();
             return $this->buildErrorResponse($exception->getMessage());
         }
 

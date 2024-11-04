@@ -25,8 +25,8 @@ class EventSeeder extends Seeder
             'final_date'   => $finalDate,
         ]);
 
-        $initialDate = Carbon::createFromFormat('Y-m-d', '2023-11-07')->startOfDay()->toDateTimeString();
-        $finalDate   = Carbon::createFromFormat('Y-m-d', '2023-11-07')->endOfDay()->toDateTimeString();
+        $initialDate = Carbon::createFromFormat('Y-m-d', '2024-11-07')->startOfDay()->toDateTimeString();
+        $finalDate   = Carbon::createFromFormat('Y-m-d', '2024-11-07')->endOfDay()->toDateTimeString();
 
         $insertQtd = Event::insertOrIgnore([
             'uuid'         => '9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2',
