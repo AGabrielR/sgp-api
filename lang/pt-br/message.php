@@ -39,6 +39,7 @@ return [
         'updated'          => 'Usuário alterado!',
         'password_changed' => 'Senha alterada!',
         'created'          => 'Usuário criado!',
+        'listed'           => 'Usuários listados!',
     ],
     'mail' => [
         'sent' => 'Email enviado!',

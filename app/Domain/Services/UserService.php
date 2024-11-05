@@ -10,6 +10,7 @@ use App\Mail\GenerateTokenResetPasswordMail;
 use App\Models\PasswordToken;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -167,7 +168,7 @@ class UserService
         return $user;
     }
 
-    public function listUsers(array $filters = []): Collection
+    public function listUsers(array $filters = []): LengthAwarePaginator
     {
         $userSession = getRedisSession();
 
@@ -189,7 +190,7 @@ class UserService
             ->createUser($data, $isApproved);
 
         $this->knowledgeAreaRepository
-            ->syncForUser($data['knowledgeAreas'], $user->uuid);
+            ->syncForUser($data['knowledge_areas'], $user->uuid);
 
         return $user;
     }

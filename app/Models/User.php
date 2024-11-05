@@ -52,9 +52,10 @@ class User extends Authenticatable implements JWTSubject
      * @var array<string, string>
      */
     protected $casts = [
-        'email_verified_at' => 'datetime',
-        'is_approved'       => 'boolean',
-        'password'          => 'hashed',
+        'email_verified_at'  => 'datetime',
+        'is_approved'        => 'boolean',
+        'temporary_password' => 'boolean',
+        'password'           => 'hashed',
     ];
 
     public function knowledgeAreas(): BelongsToMany

@@ -6,6 +6,8 @@ use App\Domain\Services\UserService;
 use App\Http\Requests\User\CreateEvaluatorRequest;
 use App\Http\Requests\User\EditUserRequest;
 use App\Http\Resources\User\FindUserByEmailResource;
+use App\Http\Resources\User\ListUsersResourceCollection;
+use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -226,17 +228,17 @@ class UserController extends Controller
         return $this->buildSuccessResponse(__('message.user.updated'), $user);
     }
 
-    public function listUsers(/*$request*/): JsonResponse
+    public function listUsers(Request $request): JsonResponse
     {
         try {
-//            $data = $request->validated();
+            $data = $request->toArray();
 
             $users = $this->userService
-                ->listUsers([]);
+                ->listUsers($data);
         } catch (\Exception $exception) {
             return $this->buildErrorResponse($exception->getMessage());
         }
 
-        return $this->buildSuccessResponse(__('message.user.updated'), $users);
+        return $this->buildSuccessResponse(__('message.user.listed'), new ListUsersResourceCollection($users));
     }
 }

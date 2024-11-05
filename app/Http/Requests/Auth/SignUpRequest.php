@@ -10,14 +10,14 @@ class SignUpRequest extends FormRequestAbstract
     public function rules(): array
     {
         return [
-            'name'             => 'required|string',
-            'email'            => 'required|string|unique:users,email',
-            'contact'          => 'required|string|size:11',
-            'document'         => 'required|cpf',
-            'password'         => 'required|string',
-            'confirm_password' => 'required|string|same:password',
-            'knowledgeAreas'   => 'required|array',
-            'knowledgeAreas.*' => 'required|in:' . implode(',', KnowledgeAreasEnum::values()),
+            'name'              => 'required|string',
+            'email'             => 'required|string|unique:users,email',
+            'contact'           => 'required|string|size:11',
+            'document'          => 'required|cpf',
+            'password'          => 'required|string',
+            'confirm_password'  => 'required|string|same:password',
+            'knowledge_areas'   => 'required|array',
+            'knowledge_areas.*' => 'required|in:' . implode(',', KnowledgeAreasEnum::values()),
         ];
     }
 
@@ -30,7 +30,7 @@ class SignUpRequest extends FormRequestAbstract
             'document'         => 'Documento',
             'password'         => 'Senha',
             'confirm_password' => 'Confirmação da Senha',
-            'knowledgeAreas'   => 'Áreas do Conhecimento',
+            'knowledge_areas'  => 'Áreas do Conhecimento',
         ];
     }
 

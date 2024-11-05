@@ -6,7 +6,9 @@ use App\Domain\Enum\KnowledgeAreasEnum;
 use App\Domain\Enum\RoleEnum;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Fluent;
 
 class UserRepository extends RepositoryAbstract
 {
@@ -65,15 +67,23 @@ class UserRepository extends RepositoryAbstract
             ->first();
     }
 
-    public function listUsers(array $filters, array $userSession): Collection
+    public function listUsers(array $filters, array $userSession): LengthAwarePaginator
     {
+        $filters = new Fluent($filters);
+
         $query = $this->createModel()
             ->select('*')
             ->with([
-                'knowledgeArea',
-                'events',
-            ]);
+                'knowledgeAreas',
+                'role',
+            ])
+            ->when(is_null($filters->get('is_approved')) == false,
+                function ($query) use ($filters) {
+                    $query->where('is_approved', (int)($filters->get('is_approved') == 'true'));
+                });
 
-        return $query->get();
+
+
+        return $query->paginate($filters->get('per_page', 15), $filters->get('page', 1));
     }
 }
