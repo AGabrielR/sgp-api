@@ -15,6 +15,7 @@ Route::get('/ping', function () {
 });
 
 Route::post('/sign-up', [AuthController::class, 'signUp'])->name('auth.sign-up');
+Route::get('/knowledgeArea', [KnowledgeAreaController::class, 'list'])->name('knowledge-area.list');
 
 Route::prefix('/auth')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->name('auth.login');
@@ -30,7 +31,6 @@ Route::middleware('auth:api')->group(function () {
     });
 
     Route::prefix('/knowledgeArea')->group(function () {
-        Route::get('/', [KnowledgeAreaController::class, 'list'])->name('knowledge-area.list')->middleware('permission:knowledge-areas.list');
         Route::post('/', [KnowledgeAreaController::class, 'create'])->name('knowledge-area.create')->middleware('permission:knowledge-areas.create');
         Route::post('/syncEvent', [KnowledgeAreaController::class, 'syncForEvent'])->name('knowledge-area.sync-event')->middleware('permission:events.update');
         Route::post('/syncUser', [KnowledgeAreaController::class, 'syncForOnlineUser'])->name('knowledge-area.sync-online-user');
