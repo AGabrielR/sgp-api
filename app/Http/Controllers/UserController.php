@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Domain\Services\UserService;
 use App\Http\Requests\User\CreateEvaluatorRequest;
 use App\Http\Requests\User\EditUserRequest;
+use App\Http\Resources\User\CreateUserResource;
 use App\Http\Resources\User\FindUserByEmailResource;
 use App\Http\Resources\User\ListUsersResourceCollection;
 use Illuminate\Http\Request;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
 /**
@@ -24,13 +26,54 @@ class UserController extends Controller
         private UserService $userService,
     ) {}
 
+    /**
+     * Create a new evaluator
+     *
+     * @bodyParam name string required Nome do usuário que está sendo cadastrado. Example: Avaliador Teste
+     * @bodyParam email string required Email do usuário que está sendo cadastrado. Example: test@example.com
+     * @bodyParam contact string required Telefone do usuário que está sendo cadastrado. Example: 67999999999
+     * @bodyParam document string required Documento do usuário que está sendo cadastrado. Example: 12345678910
+     * @bodyParam password string required Senha do usuário que está sendo cadastrado. Example: password_test@123
+      * @bodyParam knowledge_areas int[] required Áreas de Conhecimento do usuário que deseja alterar. Example: [
+     *   1, 2, 3, 4, 5
+     *  ]*
+     *
+     *
+     * @response 200 {
+     *     "message": "Usuário criado!",
+     *     "data": {
+     *         "uuid": "9d67af69-9053-4522-a127-6038dc3ac66c",
+     *         "name": "Avaliador Teste",
+     *         "email": "test@example.com",
+     *         "contact": "67999999999",
+     *         "document": "12345678910",
+     *         "temporary_password": true,
+     *         "role": "Avaliador",
+     *         "is_approved": true,
+     *         "knowledge_areas": [
+     *             "Ciências Biológicas e da Saúde",
+     *             "Ciências Exatas e da Terra",
+     *             "Ciências Humanas, Sociais Aplicadas e Linguística e Artes",
+     *             "Ciências Agrárias e Engenharias",
+     *             "Multidisciplinar"
+     *         ]
+     *     }
+     * }
+     * 
+     */
     public function createEvaluator(CreateEvaluatorRequest $request): JsonResponse
     {
-        $data = $request->validated();
-
-        $user = $this->userService->import($data);
-
-        return $this->buildSuccessResponse(__('message.user.evaluator_created'), $user);
+        try {
+            DB::beginTransaction();
+            $data = $request->validated();
+            $data['temporary_password'] = true;
+            $user = $this->userService->createUser($data);
+            DB::commit();
+            return $this->buildSuccessResponse(__('message.user.created'), CreateUserResource::make($user));
+        } catch (UnauthorizedHttpException $exception) {
+            DB::rollback();
+            return $this->buildErrorResponse($exception, HttpResponse::HTTP_UNAUTHORIZED);
+        }
     }
 
     /**

@@ -41,7 +41,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer a5dc1hVb66vgPDaE8k3feZ4'
+      - 'Bearer 8DPgbEv61346ac5ZkeahfVd'
     controller: null
     method: null
     route: null
@@ -55,7 +55,7 @@ endpoints:
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: ''
+      title: 'Create a new evaluator'
       description: ''
       authenticated: true
       custom: []
@@ -70,62 +70,88 @@ endpoints:
     bodyParameters:
       name:
         name: name
-        description: ''
+        description: 'Nome do usuário que está sendo cadastrado.'
         required: true
-        example: minus
+        example: 'Avaliador Teste'
         type: string
         custom: []
       email:
         name: email
-        description: ''
+        description: 'Email do usuário que está sendo cadastrado.'
         required: true
-        example: aschroeder@example.com
+        example: test@example.com
         type: string
         custom: []
       contact:
         name: contact
-        description: 'value deve ter 11 caracteres.'
+        description: 'Telefone do usuário que está sendo cadastrado.'
         required: true
-        example: lxgyoyqqfix
+        example: '67999999999'
         type: string
         custom: []
       document:
         name: document
-        description: ''
+        description: 'Documento do usuário que está sendo cadastrado.'
         required: true
-        example: est
+        example: '12345678910'
         type: string
         custom: []
       password:
         name: password
-        description: 'value deve ter 4 caracteres.'
+        description: 'Senha do usuário que está sendo cadastrado.'
         required: true
-        example: yrlk
+        example: password_test@123
         type: string
         custom: []
-      knowledgeAreas:
-        name: knowledgeAreas
-        description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
+      knowledge_areas:
+        name: knowledge_areas
+        description: 'Áreas de Conhecimento do usuário que deseja alterar.'
         required: true
         example:
-          - '4'
-        type: 'string[]'
+          - 8
+        type: 'integer[]'
         custom: []
     cleanBodyParameters:
-      name: minus
-      email: aschroeder@example.com
-      contact: lxgyoyqqfix
-      document: est
-      password: yrlk
-      knowledgeAreas:
-        - '4'
+      name: 'Avaliador Teste'
+      email: test@example.com
+      contact: '67999999999'
+      document: '12345678910'
+      password: password_test@123
+      knowledge_areas:
+        - 8
     fileParameters: []
-    responses: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+              "message": "Usuário criado!",
+              "data": {
+                  "uuid": "9d67af69-9053-4522-a127-6038dc3ac66c",
+                  "name": "Avaliador Teste",
+                  "email": "test@example.com",
+                  "contact": "67999999999",
+                  "document": "12345678910",
+                  "temporary_password": true,
+                  "role": "Avaliador",
+                  "is_approved": true,
+                  "knowledge_areas": [
+                      "Ciências Biológicas e da Saúde",
+                      "Ciências Exatas e da Terra",
+                      "Ciências Humanas, Sociais Aplicadas e Linguística e Artes",
+                      "Ciências Agrárias e Engenharias",
+                      "Multidisciplinar"
+                  ]
+              }
+          }
+        headers: []
+        description: ''
+        custom: []
     responseFields: []
     auth:
       - headers
       - Authorization
-      - 'Bearer EVZ5cvdfeDh6b8gaka46P31'
+      - 'Bearer Z84g1dkvaf6DVc3Ee5ahP6b'
     controller: null
     method: null
     route: null
@@ -243,7 +269,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer g85V46hD1vaPafZkcb63deE'
+      - 'Bearer k646Z3DacdbvE1aVge85fPh'
     controller: null
     method: null
     route: null
@@ -270,11 +296,11 @@ endpoints:
         name: uuid
         description: ''
         required: true
-        example: ba162f4f-0a52-3a13-8b1d-8669834e8c4a
+        example: 81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c
         type: string
         custom: []
     cleanUrlParameters:
-      uuid: ba162f4f-0a52-3a13-8b1d-8669834e8c4a
+      uuid: 81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -330,6 +356,13 @@ endpoints:
         example: true
         type: boolean
         custom: []
+      is_approved:
+        name: is_approved
+        description: ''
+        required: true
+        example: true
+        type: boolean
+        custom: []
     cleanBodyParameters:
       uuid: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
       name: João
@@ -341,6 +374,7 @@ endpoints:
         - 2
         - 3
       change_password: true
+      is_approved: true
     fileParameters: []
     responses:
       -
@@ -415,7 +449,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer k8613Dgv5VbPZ4cEadfahe6'
+      - 'Bearer g4abead3v8E1DPcfV65hk6Z'
     controller: null
     method: null
     route: null

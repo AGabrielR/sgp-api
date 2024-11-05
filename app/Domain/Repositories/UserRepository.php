@@ -42,13 +42,14 @@ class UserRepository extends RepositoryAbstract
     public function createUser(array $data, bool $isApproved = true): User
     {
         return $this->create([
-            'name'        => $data['name'],
-            'email'       => $data['email'],
-            'is_approved' => $isApproved,
-            'contact'     => $data['contact'],
-            'document'    => $data['document'],
-            'password'    => $data['password'],
-            'role_uuid'   => RoleEnum::EVALUATOR->uuid(),
+            'name'           => $data['name'],
+            'email'          => $data['email'],
+            'is_approved'    => $isApproved,
+            'contact'        => $data['contact'],
+            'document'       => $data['document'],
+            'password'       => $data['password'],
+            'temporary_pass' => array_key_exists('temporary_pass', $data) ? $data['temporary_pass'] : false,
+            'role_uuid'      => RoleEnum::EVALUATOR->uuid(),
         ]);
     }
 
@@ -81,7 +82,6 @@ class UserRepository extends RepositoryAbstract
                 function ($query) use ($filters) {
                     $query->where('is_approved', (int)($filters->get('is_approved') == 'true'));
                 });
-
 
 
         return $query->paginate($filters->get('per_page', 15), $filters->get('page', 1));

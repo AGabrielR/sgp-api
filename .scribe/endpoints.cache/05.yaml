@@ -29,7 +29,7 @@ endpoints:
         name: validationCode
         description: ''
         required: true
-        example: quia
+        example: minus
         type: string
         custom: []
       project_uuid:
@@ -69,7 +69,7 @@ endpoints:
         type: string
         custom: []
     cleanBodyParameters:
-      validationCode: quia
+      validationCode: minus
       project_uuid: 9a24b77b-3915-421a-9a38-64e6c87debf2
       evaluations:
         -
@@ -94,7 +94,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer vEeD3abZhkP486Vcd65ag1f'
+      - 'Bearer ZP8ecfEkD56Vg6a4vadhb31'
     controller: null
     method: null
     route: null
@@ -150,7 +150,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 6ga4akvdbcVfe61835PhZDE'
+      - 'Bearer Va63d5DZcvhk41Pe6gbEfa8'
     controller: null
     method: null
     route: null

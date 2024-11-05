@@ -64,20 +64,12 @@ endpoints:
         example: password_test@123
         type: string
         custom: []
-      knowledgeAreas:
-        name: knowledgeAreas
-        description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
-        required: true
-        example:
-          - '3'
-        type: 'string[]'
-        custom: []
       knowledge_areas:
         name: knowledge_areas
         description: 'Áreas de Conhecimento do usuário que deseja alterar.'
         required: true
         example:
-          - 17
+          - 10
         type: 'integer[]'
         custom: []
     cleanBodyParameters:
@@ -87,10 +79,8 @@ endpoints:
       document: '12345678910'
       password: password_test@123
       confirm_password: password_test@123
-      knowledgeAreas:
-        - '3'
       knowledge_areas:
-        - 17
+        - 10
     fileParameters: []
     responses:
       -
@@ -425,7 +415,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer PED8f54dcevgb6361aZVkah'
+      - 'Bearer bae1Vg6PDk85vhaZfcEd436'
     controller: null
     method: null
     route: null
@@ -491,7 +481,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer eDd86E6g4Pk1vfZ5ahVcb3a'
+      - 'Bearer 4fEk8VcDd6bZaP5av3g61he'
     controller: null
     method: null
     route: null

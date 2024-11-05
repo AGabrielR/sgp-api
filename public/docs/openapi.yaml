@@ -5,7 +5,7 @@ info:
   version: 1.0.0
 servers:
   -
-    url: 'http://localhost'
+    url: 'http://localhost:8080'
 paths:
   /api/sign-up:
     post:
@@ -123,18 +123,11 @@ paths:
                   type: string
                   description: 'Confirmação da senha do usuário que está se cadastrando.'
                   example: password_test@123
-                knowledgeAreas:
-                  type: array
-                  description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
-                  example:
-                    - '3'
-                  items:
-                    type: string
                 knowledge_areas:
                   type: array
                   description: 'Áreas de Conhecimento do usuário que deseja alterar.'
                   example:
-                    - 17
+                    - 10
                   items:
                     type: integer
               required:
@@ -144,7 +137,6 @@ paths:
                 - document
                 - password
                 - confirm_password
-                - knowledgeAreas
                 - knowledge_areas
       security: []
   /api/auth/login:
@@ -626,7 +618,7 @@ paths:
                 validationCode:
                   type: string
                   description: ''
-                  example: quia
+                  example: minus
                 project_uuid:
                   type: string
                   description: 'Uuid do projeto o qual vai ser avaliado.'
@@ -1064,13 +1056,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 4
+                    - 20
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 64727a3f-2c92-35f1-9d47-c766eb00a95e
+                  example: ae453fa0-0a02-3d17-9327-c4122bf88b6d
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -1116,7 +1108,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 18
+                    - 20
                   items:
                     type: integer
               required:
@@ -1164,7 +1156,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 14
+                    - 4
                   items:
                     type: integer
               required:
@@ -1174,7 +1166,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: 46e7fa56-79d5-31b2-9b40-c5faaa86c18f
+        example: 1e414b61-3294-36e1-9f97-f238aad158d8
         required: true
         schema:
           type: string
@@ -1890,8 +1882,8 @@ paths:
         - User
   /api/user/createEvaluator:
     post:
-      summary: ''
-      operationId: postApiUserCreateEvaluator
+      summary: 'Create a new evaluator'
+      operationId: createANewEvaluator
       description: ''
       parameters:
         -
@@ -1901,7 +1893,71 @@ paths:
           example: 'Bearer {YOUR_AUTH_KEY}'
           schema:
             type: string
-      responses: {  }
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Usuário criado!'
+                  data:
+                    uuid: 9d67af69-9053-4522-a127-6038dc3ac66c
+                    name: 'Avaliador Teste'
+                    email: test@example.com
+                    contact: '67999999999'
+                    document: '12345678910'
+                    temporary_password: true
+                    role: Avaliador
+                    is_approved: true
+                    knowledge_areas:
+                      - 'Ciências Biológicas e da Saúde'
+                      - 'Ciências Exatas e da Terra'
+                      - 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
+                      - 'Ciências Agrárias e Engenharias'
+                      - Multidisciplinar
+                properties:
+                  message:
+                    type: string
+                    example: 'Usuário criado!'
+                  data:
+                    type: object
+                    properties:
+                      uuid:
+                        type: string
+                        example: 9d67af69-9053-4522-a127-6038dc3ac66c
+                      name:
+                        type: string
+                        example: 'Avaliador Teste'
+                      email:
+                        type: string
+                        example: test@example.com
+                      contact:
+                        type: string
+                        example: '67999999999'
+                      document:
+                        type: string
+                        example: '12345678910'
+                      temporary_password:
+                        type: boolean
+                        example: true
+                      role:
+                        type: string
+                        example: Avaliador
+                      is_approved:
+                        type: boolean
+                        example: true
+                      knowledge_areas:
+                        type: array
+                        example:
+                          - 'Ciências Biológicas e da Saúde'
+                          - 'Ciências Exatas e da Terra'
+                          - 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
+                          - 'Ciências Agrárias e Engenharias'
+                          - Multidisciplinar
+                        items:
+                          type: string
       tags:
         - User
       requestBody:
@@ -1913,38 +1969,38 @@ paths:
               properties:
                 name:
                   type: string
-                  description: ''
-                  example: minus
+                  description: 'Nome do usuário que está sendo cadastrado.'
+                  example: 'Avaliador Teste'
                 email:
                   type: string
-                  description: ''
-                  example: aschroeder@example.com
+                  description: 'Email do usuário que está sendo cadastrado.'
+                  example: test@example.com
                 contact:
                   type: string
-                  description: 'value deve ter 11 caracteres.'
-                  example: lxgyoyqqfix
+                  description: 'Telefone do usuário que está sendo cadastrado.'
+                  example: '67999999999'
                 document:
                   type: string
-                  description: ''
-                  example: est
+                  description: 'Documento do usuário que está sendo cadastrado.'
+                  example: '12345678910'
                 password:
                   type: string
-                  description: 'value deve ter 4 caracteres.'
-                  example: yrlk
-                knowledgeAreas:
+                  description: 'Senha do usuário que está sendo cadastrado.'
+                  example: password_test@123
+                knowledge_areas:
                   type: array
-                  description: 'Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.'
+                  description: 'Áreas de Conhecimento do usuário que deseja alterar.'
                   example:
-                    - '4'
+                    - 8
                   items:
-                    type: string
+                    type: integer
               required:
                 - name
                 - email
                 - contact
                 - document
                 - password
-                - knowledgeAreas
+                - knowledge_areas
   '/api/user/email/{email}':
     get:
       summary: 'Verify By Email'
@@ -2212,6 +2268,10 @@ paths:
                   type: boolean
                   description: 'Define se o usuário vai possuir uma nova senha temporária.'
                   example: true
+                is_approved:
+                  type: boolean
+                  description: ''
+                  example: true
               required:
                 - uuid
                 - name
@@ -2220,12 +2280,13 @@ paths:
                 - document
                 - knowledge_areas
                 - change_password
+                - is_approved
     parameters:
       -
         in: path
         name: uuid
         description: ''
-        example: ba162f4f-0a52-3a13-8b1d-8669834e8c4a
+        example: 81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c
         required: true
         schema:
           type: string

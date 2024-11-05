@@ -3,7 +3,7 @@
 Documentação da API de Avaliação de Projetos e Gerenciamento de Feiras de Ciências
 
 <aside>
-    <strong>Base URL</strong>: <code>http://localhost</code>
+    <strong>Base URL</strong>: <code>http://localhost:8080</code>
 </aside>
 
 This documentation aims to provide all the information you need to work with our API.

@@ -26,7 +26,7 @@
             </style>
 
     <script>
-        var tryItOutBaseUrl = "http://localhost";
+        var tryItOutBaseUrl = "http://localhost:8080";
         var useCsrf = Boolean();
         var csrfUrl = "/sanctum/csrf-cookie";
     </script>
@@ -189,7 +189,7 @@
                                 <a href="#user-GETapi-user">GET api/user</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="user-POSTapi-user-createEvaluator">
-                                <a href="#user-POSTapi-user-createEvaluator">POST api/user/createEvaluator</a>
+                                <a href="#user-POSTapi-user-createEvaluator">Create a new evaluator</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="user-GETapi-user-email--email-">
                                 <a href="#user-GETapi-user-email--email-">Verify By Email</a>
@@ -208,7 +208,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 4, 2024</li>
+        <li>Last updated: November 5, 2024</li>
     </ul>
 </div>
 
@@ -218,7 +218,7 @@
         <h1 id="introduction">Introduction</h1>
 <p>Documentação da API de Avaliação de Projetos e Gerenciamento de Feiras de Ciências</p>
 <aside>
-    <strong>Base URL</strong>: <code>http://localhost</code>
+    <strong>Base URL</strong>: <code>http://localhost:8080</code>
 </aside>
 <p>This documentation aims to provide all the information you need to work with our API.</p>
 <aside>As you scroll, you'll see code examples for working with the API in different programming languages in the dark area to the right (or as part of the content on mobile).
@@ -246,7 +246,7 @@ You can switch the language used with the tabs at the top right (or from the nav
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/sign-up" \
+    "http://localhost:8080/api/sign-up" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -256,11 +256,8 @@ You can switch the language used with the tabs at the top right (or from the nav
     \"document\": \"12345678910\",
     \"password\": \"password_test@123\",
     \"confirm_password\": \"password_test@123\",
-    \"knowledgeAreas\": [
-        \"3\"
-    ],
     \"knowledge_areas\": [
-        17
+        10
     ]
 }"
 </code></pre></div>
@@ -268,7 +265,7 @@ You can switch the language used with the tabs at the top right (or from the nav
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/sign-up"
+    "http://localhost:8080/api/sign-up"
 );
 
 const headers = {
@@ -283,11 +280,8 @@ let body = {
     "document": "12345678910",
     "password": "password_test@123",
     "confirm_password": "password_test@123",
-    "knowledgeAreas": [
-        "3"
-    ],
     "knowledge_areas": [
-        17
+        10
     ]
 };
 
@@ -473,19 +467,6 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <p>Confirmação da senha do usuário que está se cadastrando. Example: <code>password_test@123</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>knowledgeAreas</code></b>&nbsp;&nbsp;
-<small>string[]</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="knowledgeAreas[0]"                data-endpoint="POSTapi-sign-up"
-               data-component="body">
-        <input type="text" style="display: none"
-               name="knowledgeAreas[1]"                data-endpoint="POSTapi-sign-up"
-               data-component="body">
-    <br>
-<p>Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.</p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>knowledge_areas</code></b>&nbsp;&nbsp;
 <small>integer[]</small>&nbsp;
  &nbsp;
@@ -513,7 +494,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/auth/login" \
+    "http://localhost:8080/api/auth/login" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -525,7 +506,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/auth/login"
+    "http://localhost:8080/api/auth/login"
 );
 
 const headers = {
@@ -684,7 +665,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/auth/resetPass" \
+    "http://localhost:8080/api/auth/resetPass" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -695,7 +676,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/auth/resetPass"
+    "http://localhost:8080/api/auth/resetPass"
 );
 
 const headers = {
@@ -830,7 +811,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/auth/changePassword" \
+    "http://localhost:8080/api/auth/changePassword" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -844,7 +825,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/auth/changePassword"
+    "http://localhost:8080/api/auth/changePassword"
 );
 
 const headers = {
@@ -1018,7 +999,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/event/savePermissions" \
+    "http://localhost:8080/api/event/savePermissions" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -1030,7 +1011,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/event/savePermissions"
+    "http://localhost:8080/api/event/savePermissions"
 );
 
 const headers = {
@@ -1217,7 +1198,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/user/changePassword" \
+    "http://localhost:8080/api/user/changePassword" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -1230,7 +1211,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/user/changePassword"
+    "http://localhost:8080/api/user/changePassword"
 );
 
 const headers = {
@@ -1394,7 +1375,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/ping" \
+    --get "http://localhost:8080/api/ping" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1402,7 +1383,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/ping"
+    "http://localhost:8080/api/ping"
 );
 
 const headers = {
@@ -1536,12 +1517,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/evaluation" \
+    "http://localhost:8080/api/evaluation" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"validationCode\": \"quia\",
+    \"validationCode\": \"minus\",
     \"project_uuid\": \"9a24b77b-3915-421a-9a38-64e6c87debf2\",
     \"evaluations\": [
         {
@@ -1556,7 +1537,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/evaluation"
+    "http://localhost:8080/api/evaluation"
 );
 
 const headers = {
@@ -1566,7 +1547,7 @@ const headers = {
 };
 
 let body = {
-    "validationCode": "quia",
+    "validationCode": "minus",
     "project_uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
     "evaluations": [
         {
@@ -1693,10 +1674,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="validationCode"                data-endpoint="POSTapi-evaluation"
-               value="quia"
+               value="minus"
                data-component="body">
     <br>
-<p>Example: <code>quia</code></p>
+<p>Example: <code>minus</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>project_uuid</code></b>&nbsp;&nbsp;
@@ -1769,7 +1750,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/evaluation/changeStatus" \
+    "http://localhost:8080/api/evaluation/changeStatus" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -1782,7 +1763,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/evaluation/changeStatus"
+    "http://localhost:8080/api/evaluation/changeStatus"
 );
 
 const headers = {
@@ -1939,7 +1920,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/event" \
+    "http://localhost:8080/api/event" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -1953,7 +1934,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/event"
+    "http://localhost:8080/api/event"
 );
 
 const headers = {
@@ -2137,7 +2118,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/event?userUuid=cd7a6c99-a317-3af5-9c09-40f3dbad5bde" \
+    --get "http://localhost:8080/api/event?userUuid=cd7a6c99-a317-3af5-9c09-40f3dbad5bde" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2145,7 +2126,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/event"
+    "http://localhost:8080/api/event"
 );
 
 const params = {
@@ -2296,7 +2277,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/knowledgeArea" \
+    --get "http://localhost:8080/api/knowledgeArea" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2304,7 +2285,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/knowledgeArea"
+    "http://localhost:8080/api/knowledgeArea"
 );
 
 const headers = {
@@ -2454,7 +2435,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/knowledgeArea" \
+    "http://localhost:8080/api/knowledgeArea" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -2467,7 +2448,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/knowledgeArea"
+    "http://localhost:8080/api/knowledgeArea"
 );
 
 const headers = {
@@ -2634,22 +2615,22 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/knowledgeArea/syncEvent" \
+    "http://localhost:8080/api/knowledgeArea/syncEvent" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        4
+        20
     ],
-    \"event_uuid\": \"64727a3f-2c92-35f1-9d47-c766eb00a95e\"
+    \"event_uuid\": \"ae453fa0-0a02-3d17-9327-c4122bf88b6d\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/knowledgeArea/syncEvent"
+    "http://localhost:8080/api/knowledgeArea/syncEvent"
 );
 
 const headers = {
@@ -2660,9 +2641,9 @@ const headers = {
 
 let body = {
     "area_ids": [
-        4
+        20
     ],
-    "event_uuid": "64727a3f-2c92-35f1-9d47-c766eb00a95e"
+    "event_uuid": "ae453fa0-0a02-3d17-9327-c4122bf88b6d"
 };
 
 fetch(url, {
@@ -2785,10 +2766,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
-               value="64727a3f-2c92-35f1-9d47-c766eb00a95e"
+               value="ae453fa0-0a02-3d17-9327-c4122bf88b6d"
                data-component="body">
     <br>
-<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>64727a3f-2c92-35f1-9d47-c766eb00a95e</code></p>
+<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>ae453fa0-0a02-3d17-9327-c4122bf88b6d</code></p>
         </div>
         </form>
 
@@ -2806,13 +2787,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/knowledgeArea/syncUser" \
+    "http://localhost:8080/api/knowledgeArea/syncUser" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        18
+        20
     ]
 }"
 </code></pre></div>
@@ -2820,7 +2801,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/knowledgeArea/syncUser"
+    "http://localhost:8080/api/knowledgeArea/syncUser"
 );
 
 const headers = {
@@ -2831,7 +2812,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        18
+        20
     ]
 };
 
@@ -2965,13 +2946,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/knowledgeArea/syncUser/46e7fa56-79d5-31b2-9b40-c5faaa86c18f" \
+    "http://localhost:8080/api/knowledgeArea/syncUser/1e414b61-3294-36e1-9f97-f238aad158d8" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        14
+        4
     ]
 }"
 </code></pre></div>
@@ -2979,7 +2960,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/knowledgeArea/syncUser/46e7fa56-79d5-31b2-9b40-c5faaa86c18f"
+    "http://localhost:8080/api/knowledgeArea/syncUser/1e414b61-3294-36e1-9f97-f238aad158d8"
 );
 
 const headers = {
@@ -2990,7 +2971,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        14
+        4
     ]
 };
 
@@ -3101,10 +3082,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
-               value="46e7fa56-79d5-31b2-9b40-c5faaa86c18f"
+               value="1e414b61-3294-36e1-9f97-f238aad158d8"
                data-component="url">
     <br>
-<p>Example: <code>46e7fa56-79d5-31b2-9b40-c5faaa86c18f</code></p>
+<p>Example: <code>1e414b61-3294-36e1-9f97-f238aad158d8</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -3140,7 +3121,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/project?perPage=20&amp;page=1" \
+    --get "http://localhost:8080/api/project?perPage=20&amp;page=1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3148,7 +3129,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/project"
+    "http://localhost:8080/api/project"
 );
 
 const params = {
@@ -3357,7 +3338,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/project" \
+    "http://localhost:8080/api/project" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -3390,7 +3371,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/project"
+    "http://localhost:8080/api/project"
 );
 
 const headers = {
@@ -3730,7 +3711,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/project/startsEvaluation" \
+    "http://localhost:8080/api/project/startsEvaluation" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -3743,7 +3724,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/project/startsEvaluation"
+    "http://localhost:8080/api/project/startsEvaluation"
 );
 
 const headers = {
@@ -3927,7 +3908,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/project/teachingLevel" \
+    --get "http://localhost:8080/api/project/teachingLevel" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3935,7 +3916,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/project/teachingLevel"
+    "http://localhost:8080/api/project/teachingLevel"
 );
 
 const headers = {
@@ -4068,7 +4049,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/project/category" \
+    --get "http://localhost:8080/api/project/category" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4076,7 +4057,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/project/category"
+    "http://localhost:8080/api/project/category"
 );
 
 const headers = {
@@ -4209,7 +4190,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/project/9a24b77b-3915-421a-9a38-64e6c87debf2" \
+    --get "http://localhost:8080/api/project/9a24b77b-3915-421a-9a38-64e6c87debf2" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4217,7 +4198,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/project/9a24b77b-3915-421a-9a38-64e6c87debf2"
+    "http://localhost:8080/api/project/9a24b77b-3915-421a-9a38-64e6c87debf2"
 );
 
 const headers = {
@@ -4426,7 +4407,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/report/exportRanking" \
+    --get "http://localhost:8080/api/report/exportRanking" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4434,7 +4415,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/report/exportRanking"
+    "http://localhost:8080/api/report/exportRanking"
 );
 
 const headers = {
@@ -4560,7 +4541,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/report/exportEvaluators" \
+    --get "http://localhost:8080/api/report/exportEvaluators" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4568,7 +4549,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/report/exportEvaluators"
+    "http://localhost:8080/api/report/exportEvaluators"
 );
 
 const headers = {
@@ -4698,7 +4679,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/user" \
+    --get "http://localhost:8080/api/user" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4706,7 +4687,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/user"
+    "http://localhost:8080/api/user"
 );
 
 const headers = {
@@ -4822,7 +4803,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
-                    <h2 id="user-POSTapi-user-createEvaluator">POST api/user/createEvaluator</h2>
+                    <h2 id="user-POSTapi-user-createEvaluator">Create a new evaluator</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -4836,18 +4817,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/user/createEvaluator" \
+    "http://localhost:8080/api/user/createEvaluator" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"name\": \"minus\",
-    \"email\": \"aschroeder@example.com\",
-    \"contact\": \"lxgyoyqqfix\",
-    \"document\": \"est\",
-    \"password\": \"yrlk\",
-    \"knowledgeAreas\": [
-        \"4\"
+    \"name\": \"Avaliador Teste\",
+    \"email\": \"test@example.com\",
+    \"contact\": \"67999999999\",
+    \"document\": \"12345678910\",
+    \"password\": \"password_test@123\",
+    \"knowledge_areas\": [
+        8
     ]
 }"
 </code></pre></div>
@@ -4855,7 +4836,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/user/createEvaluator"
+    "http://localhost:8080/api/user/createEvaluator"
 );
 
 const headers = {
@@ -4865,13 +4846,13 @@ const headers = {
 };
 
 let body = {
-    "name": "minus",
-    "email": "aschroeder@example.com",
-    "contact": "lxgyoyqqfix",
-    "document": "est",
-    "password": "yrlk",
-    "knowledgeAreas": [
-        "4"
+    "name": "Avaliador Teste",
+    "email": "test@example.com",
+    "contact": "67999999999",
+    "document": "12345678910",
+    "password": "password_test@123",
+    "knowledge_areas": [
+        8
     ]
 };
 
@@ -4884,7 +4865,33 @@ fetch(url, {
 </span>
 
 <span id="example-responses-POSTapi-user-createEvaluator">
-</span>
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Usu&aacute;rio criado!&quot;,
+    &quot;data&quot;: {
+        &quot;uuid&quot;: &quot;9d67af69-9053-4522-a127-6038dc3ac66c&quot;,
+        &quot;name&quot;: &quot;Avaliador Teste&quot;,
+        &quot;email&quot;: &quot;test@example.com&quot;,
+        &quot;contact&quot;: &quot;67999999999&quot;,
+        &quot;document&quot;: &quot;12345678910&quot;,
+        &quot;temporary_password&quot;: true,
+        &quot;role&quot;: &quot;Avaliador&quot;,
+        &quot;is_approved&quot;: true,
+        &quot;knowledge_areas&quot;: [
+            &quot;Ci&ecirc;ncias Biol&oacute;gicas e da Sa&uacute;de&quot;,
+            &quot;Ci&ecirc;ncias Exatas e da Terra&quot;,
+            &quot;Ci&ecirc;ncias Humanas, Sociais Aplicadas e Lingu&iacute;stica e Artes&quot;,
+            &quot;Ci&ecirc;ncias Agr&aacute;rias e Engenharias&quot;,
+            &quot;Multidisciplinar&quot;
+        ]
+    }
+}</code>
+ </pre>
+    </span>
 <span id="execution-results-POSTapi-user-createEvaluator" hidden>
     <blockquote>Received response<span
                 id="execution-response-status-POSTapi-user-createEvaluator"></span>:
@@ -4972,10 +4979,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="name"                data-endpoint="POSTapi-user-createEvaluator"
-               value="minus"
+               value="Avaliador Teste"
                data-component="body">
     <br>
-<p>Example: <code>minus</code></p>
+<p>Nome do usuário que está sendo cadastrado. Example: <code>Avaliador Teste</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
@@ -4983,10 +4990,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="POSTapi-user-createEvaluator"
-               value="aschroeder@example.com"
+               value="test@example.com"
                data-component="body">
     <br>
-<p>Example: <code>aschroeder@example.com</code></p>
+<p>Email do usuário que está sendo cadastrado. Example: <code>test@example.com</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>contact</code></b>&nbsp;&nbsp;
@@ -4994,10 +5001,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="contact"                data-endpoint="POSTapi-user-createEvaluator"
-               value="lxgyoyqqfix"
+               value="67999999999"
                data-component="body">
     <br>
-<p>value deve ter 11 caracteres. Example: <code>lxgyoyqqfix</code></p>
+<p>Telefone do usuário que está sendo cadastrado. Example: <code>67999999999</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>document</code></b>&nbsp;&nbsp;
@@ -5005,10 +5012,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="document"                data-endpoint="POSTapi-user-createEvaluator"
-               value="est"
+               value="12345678910"
                data-component="body">
     <br>
-<p>Example: <code>est</code></p>
+<p>Documento do usuário que está sendo cadastrado. Example: <code>12345678910</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -5016,23 +5023,23 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="password"                data-endpoint="POSTapi-user-createEvaluator"
-               value="yrlk"
+               value="password_test@123"
                data-component="body">
     <br>
-<p>value deve ter 4 caracteres. Example: <code>yrlk</code></p>
+<p>Senha do usuário que está sendo cadastrado. Example: <code>password_test@123</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>knowledgeAreas</code></b>&nbsp;&nbsp;
-<small>string[]</small>&nbsp;
+            <b style="line-height: 2;"><code>knowledge_areas</code></b>&nbsp;&nbsp;
+<small>integer[]</small>&nbsp;
  &nbsp;
-                <input type="text" style="display: none"
-                              name="knowledgeAreas[0]"                data-endpoint="POSTapi-user-createEvaluator"
+                <input type="number" style="display: none"
+               step="any"               name="knowledge_areas[0]"                data-endpoint="POSTapi-user-createEvaluator"
                data-component="body">
-        <input type="text" style="display: none"
-               name="knowledgeAreas[1]"                data-endpoint="POSTapi-user-createEvaluator"
+        <input type="number" style="display: none"
+               name="knowledge_areas[1]"                data-endpoint="POSTapi-user-createEvaluator"
                data-component="body">
     <br>
-<p>Must be one of <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>5</code>.</p>
+<p>Áreas de Conhecimento do usuário que deseja alterar.</p>
         </div>
         </form>
 
@@ -5050,7 +5057,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/user/email/email@example.com" \
+    --get "http://localhost:8080/api/user/email/email@example.com" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -5058,7 +5065,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/user/email/email@example.com"
+    "http://localhost:8080/api/user/email/email@example.com"
 );
 
 const headers = {
@@ -5260,7 +5267,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/user/ba162f4f-0a52-3a13-8b1d-8669834e8c4a" \
+    "http://localhost:8080/api/user/81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -5275,14 +5282,15 @@ You can check the Dev Tools console for debugging information.</code></pre>
         2,
         3
     ],
-    \"change_password\": true
+    \"change_password\": true,
+    \"is_approved\": true
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/user/ba162f4f-0a52-3a13-8b1d-8669834e8c4a"
+    "http://localhost:8080/api/user/81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c"
 );
 
 const headers = {
@@ -5302,7 +5310,8 @@ let body = {
         2,
         3
     ],
-    "change_password": true
+    "change_password": true,
+    "is_approved": true
 };
 
 fetch(url, {
@@ -5470,10 +5479,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="uuid"                data-endpoint="PUTapi-user--uuid-"
-               value="ba162f4f-0a52-3a13-8b1d-8669834e8c4a"
+               value="81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c"
                data-component="url">
     <br>
-<p>Example: <code>ba162f4f-0a52-3a13-8b1d-8669834e8c4a</code></p>
+<p>Example: <code>81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -5564,6 +5573,27 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </label>
     <br>
 <p>Define se o usuário vai possuir uma nova senha temporária. Example: <code>true</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>is_approved</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+ &nbsp;
+                <label data-endpoint="PUTapi-user--uuid-" style="display: none">
+            <input type="radio" name="is_approved"
+                   value="true"
+                   data-endpoint="PUTapi-user--uuid-"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="PUTapi-user--uuid-" style="display: none">
+            <input type="radio" name="is_approved"
+                   value="false"
+                   data-endpoint="PUTapi-user--uuid-"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Example: <code>true</code></p>
         </div>
         </form>
 
