@@ -81,8 +81,33 @@ class UserRepository extends RepositoryAbstract
             ->when(is_null($filters->get('is_approved')) == false,
                 function ($query) use ($filters) {
                     $query->where('is_approved', (int)($filters->get('is_approved') == 'true'));
-                });
+                })
+            ->when(is_null($filters->get('knowledge_areas')) == false,
+                function ($query) use ($filters) {
+                    $query->whereRelation('knowledgeAreas', 'id', $filters->get('knowledge_areas'));
+                })
+            ->when(is_null($filters->get('name')) == false,
+                function ($query) use ($filters) {
+                    $name = $filters->get('name');
+                    $query->where('name', 'like', "%$name%");
+                })
+            ->when(is_null($filters->get('email')) == false,
+                function ($query) use ($filters) {
+                    $email = $filters->get('email');
+                    if (strpos('@', $email) === false) {
+                        $email = "%$email%@%";
+                    } else {
+                        $email = "%$email%";
+                    }
 
+                    $query->where('email', 'like', $email);
+                })
+            ->when($filters->get('order_desc', false) == 1, function ($query) use ($filters) {
+                   $query->orderByDesc($filters->get('order_by', 'created_at'));
+            })
+            ->when(!$filters->get('order_desc') == 1, function ($query) use ($filters) {
+                   $query->orderBy($filters->get('order_by', 'created_at'));
+            });
 
         return $query->paginate($filters->get('per_page', 15), $filters->get('page', 1));
     }

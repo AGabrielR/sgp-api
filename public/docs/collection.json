@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Sistema de Avalia\u00e7\u00e3o de Feiras",
-        "_postman_id": "63290379-93da-4704-9691-40a32c592ac4",
+        "_postman_id": "e6d9dd1f-b9b1-4f16-b4c0-6cc3e3d4221c",
         "description": "Documenta\u00e7\u00e3o da API de Avalia\u00e7\u00e3o de Projetos e Gerenciamento de Feiras de Ci\u00eancias",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -41,7 +41,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"Avaliador Teste\",\"email\":\"test@example.com\",\"contact\":\"67999999999\",\"document\":\"12345678910\",\"password\":\"password_test@123\",\"confirm_password\":\"password_test@123\",\"knowledge_areas\":[10]}"
+                            "raw": "{\"name\":\"Avaliador Teste\",\"email\":\"test@example.com\",\"contact\":\"67999999999\",\"document\":\"12345678910\",\"password\":\"password_test@123\",\"confirm_password\":\"password_test@123\",\"knowledge_areas\":[6]}"
                         },
                         "description": "",
                         "auth": {
@@ -364,7 +364,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"validationCode\":\"minus\",\"project_uuid\":\"9a24b77b-3915-421a-9a38-64e6c87debf2\",\"evaluations\":[{\"sub_criterion_id\":1,\"score\":9.75}],\"validation_code\":\"d2c2e\"}"
+                            "raw": "{\"validationCode\":\"ea\",\"project_uuid\":\"9a24b77b-3915-421a-9a38-64e6c87debf2\",\"evaluations\":[{\"sub_criterion_id\":1,\"score\":9.75}],\"validation_code\":\"d2c2e\"}"
                         },
                         "description": ""
                     },
@@ -605,7 +605,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[20],\"event_uuid\":\"ae453fa0-0a02-3d17-9327-c4122bf88b6d\"}"
+                            "raw": "{\"area_ids\":[16],\"event_uuid\":\"8bdfb293-a8fc-37f6-9116-114563adc21a\"}"
                         },
                         "description": "Apenas adiciona ao evento, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no evento, apenas ignora"
                     },
@@ -640,7 +640,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[20]}"
+                            "raw": "{\"area_ids\":[14]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio logado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -665,7 +665,7 @@
                                 {
                                     "id": "user_uuid",
                                     "key": "user_uuid",
-                                    "value": "1e414b61-3294-36e1-9f97-f238aad158d8",
+                                    "value": "77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7",
                                     "description": ""
                                 }
                             ]
@@ -1010,13 +1010,74 @@
             "description": "",
             "item": [
                 {
-                    "name": "GET api\/user",
+                    "name": "List",
                     "request": {
                         "url": {
                             "host": "{{baseUrl}}",
                             "path": "api\/user",
-                            "query": [],
-                            "raw": "{{baseUrl}}\/api\/user"
+                            "query": [
+                                {
+                                    "key": "is_approved",
+                                    "value": "1",
+                                    "description": "Filtrar somente por usu\u00e1rios aprovados ou n\u00e3o.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "knowledge_areas[0]",
+                                    "value": 1,
+                                    "description": "Filtrar \u00e1reas de conhecimentos dos usu\u00e1rios.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "knowledge_areas[1]",
+                                    "value": 2,
+                                    "description": "Filtrar \u00e1reas de conhecimentos dos usu\u00e1rios.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "knowledge_areas[2]",
+                                    "value": 3,
+                                    "description": "Filtrar \u00e1reas de conhecimentos dos usu\u00e1rios.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "name",
+                                    "value": "Teste",
+                                    "description": "Trecho do nome do usu\u00e1rio.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "email",
+                                    "value": "test",
+                                    "description": "Trecho do email do usu\u00e1rio.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "order_desc",
+                                    "value": "1",
+                                    "description": "Se deve ordenar em ordem decrescente.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "order_by",
+                                    "value": "created_at",
+                                    "description": "Nome do campo que se deve ser ordenado.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "15",
+                                    "description": "Quantidade de itens por p\u00e1gina.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "N\u00famero da p\u00e1gina.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/user?is_approved=1&knowledge_areas[0]=1&knowledge_areas[1]=2&knowledge_areas[2]=3&name=Teste&email=test&order_desc=1&order_by=created_at&per_page=15&page=1"
                         },
                         "method": "GET",
                         "header": [
@@ -1034,22 +1095,9 @@
                     },
                     "response": [
                         {
-                            "header": [
-                                {
-                                    "key": "cache-control",
-                                    "value": "no-cache, private"
-                                },
-                                {
-                                    "key": "content-type",
-                                    "value": "application\/json"
-                                },
-                                {
-                                    "key": "access-control-allow-origin",
-                                    "value": "*"
-                                }
-                            ],
-                            "code": 403,
-                            "body": "{\"message\":\"Usu\\u00e1rio n\\u00e3o autenticado\"}",
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"message\": \"Usu\u00e1rios listados!\",\n     \"data\": [\n         {\n             \"uuid\": \"3632fa6d-605c-4a74-b472-b9a28395d16d\",\n             \"name\": \"SERTI\",\n             \"email\": \"serti@example.com\",\n             \"is_approved\": true,\n             \"contact\": null,\n             \"document\": null,\n             \"temporary_password\": false,\n             \"knowledge_areas\": [],\n             \"role\": {\n                 \"uuid\": \"4ace9486-e99e-4768-beaf-c4372ad1d3df\",\n                 \"name\": \"Administrador\",\n                 \"is_evaluator\": 0,\n                 \"is_admin\": 1\n             }\n         },\n         {\n             \"uuid\": \"9d634ed2-7aa3-4029-be19-73481320160c\",\n             \"name\": \"Orientador n\u00e3o informado\",\n             \"email\": \"orientador@mail.com\",\n             \"is_approved\": true,\n             \"contact\": null,\n             \"document\": null,\n             \"temporary_password\": false,\n             \"knowledge_areas\": [\n                 \"Ci\u00eancias Biol\u00f3gicas e da Sa\u00fade\",\n                 \"Ci\u00eancias Exatas e da Terra\",\n                 \"Ci\u00eancias Humanas, Sociais Aplicadas e Lingu\u00edstica e Artes\",\n                 \"Ci\u00eancias Agr\u00e1rias e Engenharias\",\n                 \"Multidisciplinar\"\n             ],\n             \"role\": {\n                 \"uuid\": \"ab60cffa-6f99-4f2c-a791-3b58f255e661\",\n                 \"name\": \"Avaliador\",\n                 \"is_evaluator\": 1,\n                 \"is_admin\": 0\n             }\n         }\n     ],\n     \"meta\": {\n         \"pages\": 13,\n         \"count\": 2,\n         \"per_page\": 2,\n         \"current_page\": 1,\n         \"first\": 1,\n         \"last\": 2,\n         \"total\": 26\n     },\n     \"links\": {\n         \"first_page\": \"http:\/\/localhost:8080\/api\/user?page=1\",\n         \"last_page\": \"http:\/\/localhost:8080\/api\/user?page=13\",\n         \"previous\": null,\n         \"next\": \"http:\/\/localhost:8080\/api\/user?page=2\"\n     }\n}",
                             "name": ""
                         }
                     ]
@@ -1076,7 +1124,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"Avaliador Teste\",\"email\":\"test@example.com\",\"contact\":\"67999999999\",\"document\":\"12345678910\",\"password\":\"password_test@123\",\"knowledge_areas\":[8]}"
+                            "raw": "{\"name\":\"Avaliador Teste\",\"email\":\"test@example.com\",\"contact\":\"67999999999\",\"document\":\"12345678910\",\"password\":\"password_test@123\",\"knowledge_areas\":[5]}"
                         },
                         "description": ""
                     },
@@ -1153,7 +1201,7 @@
                                 {
                                     "id": "uuid",
                                     "key": "uuid",
-                                    "value": "81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c",
+                                    "value": "85f282dd-eb0a-31e4-94c9-a562b3d6c685",
                                     "description": ""
                                 }
                             ]

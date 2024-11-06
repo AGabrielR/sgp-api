@@ -12,7 +12,7 @@ endpoints:
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: ''
+      title: List
       description: ''
       authenticated: true
       custom: []
@@ -22,26 +22,151 @@ endpoints:
       Accept: application/json
     urlParameters: []
     cleanUrlParameters: []
-    queryParameters: []
-    cleanQueryParameters: []
+    queryParameters:
+      is_approved:
+        name: is_approved
+        description: 'Filtrar somente por usuários aprovados ou não.'
+        required: false
+        example: true
+        type: boolean
+        custom: []
+      knowledge_areas:
+        name: knowledge_areas
+        description: 'Filtrar áreas de conhecimentos dos usuários.'
+        required: false
+        example:
+          - 1
+          - 2
+          - 3
+        type: 'integer[]'
+        custom: []
+      name:
+        name: name
+        description: 'Trecho do nome do usuário.'
+        required: false
+        example: Teste
+        type: string
+        custom: []
+      email:
+        name: email
+        description: 'Trecho do email do usuário.'
+        required: false
+        example: test
+        type: string
+        custom: []
+      order_desc:
+        name: order_desc
+        description: 'Se deve ordenar em ordem decrescente.'
+        required: false
+        example: true
+        type: boolean
+        custom: []
+      order_by:
+        name: order_by
+        description: 'Nome do campo que se deve ser ordenado.'
+        required: false
+        example: created_at
+        type: string
+        custom: []
+      per_page:
+        name: per_page
+        description: 'Quantidade de itens por página.'
+        required: false
+        example: 15
+        type: integer
+        custom: []
+      page:
+        name: page
+        description: 'Número da página.'
+        required: false
+        example: 1
+        type: integer
+        custom: []
+    cleanQueryParameters:
+      is_approved: true
+      knowledge_areas:
+        - 1
+        - 2
+        - 3
+      name: Teste
+      email: test
+      order_desc: true
+      order_by: created_at
+      per_page: 15
+      page: 1
     bodyParameters: []
     cleanBodyParameters: []
     fileParameters: []
     responses:
       -
-        status: 403
-        content: '{"message":"Usu\u00e1rio n\u00e3o autenticado"}'
-        headers:
-          cache-control: 'no-cache, private'
-          content-type: application/json
-          access-control-allow-origin: '*'
-        description: null
+        status: 200
+        content: |-
+          {
+               "message": "Usuários listados!",
+               "data": [
+                   {
+                       "uuid": "3632fa6d-605c-4a74-b472-b9a28395d16d",
+                       "name": "SERTI",
+                       "email": "serti@example.com",
+                       "is_approved": true,
+                       "contact": null,
+                       "document": null,
+                       "temporary_password": false,
+                       "knowledge_areas": [],
+                       "role": {
+                           "uuid": "4ace9486-e99e-4768-beaf-c4372ad1d3df",
+                           "name": "Administrador",
+                           "is_evaluator": 0,
+                           "is_admin": 1
+                       }
+                   },
+                   {
+                       "uuid": "9d634ed2-7aa3-4029-be19-73481320160c",
+                       "name": "Orientador não informado",
+                       "email": "orientador@mail.com",
+                       "is_approved": true,
+                       "contact": null,
+                       "document": null,
+                       "temporary_password": false,
+                       "knowledge_areas": [
+                           "Ciências Biológicas e da Saúde",
+                           "Ciências Exatas e da Terra",
+                           "Ciências Humanas, Sociais Aplicadas e Linguística e Artes",
+                           "Ciências Agrárias e Engenharias",
+                           "Multidisciplinar"
+                       ],
+                       "role": {
+                           "uuid": "ab60cffa-6f99-4f2c-a791-3b58f255e661",
+                           "name": "Avaliador",
+                           "is_evaluator": 1,
+                           "is_admin": 0
+                       }
+                   }
+               ],
+               "meta": {
+                   "pages": 13,
+                   "count": 2,
+                   "per_page": 2,
+                   "current_page": 1,
+                   "first": 1,
+                   "last": 2,
+                   "total": 26
+               },
+               "links": {
+                   "first_page": "http://localhost:8080/api/user?page=1",
+                   "last_page": "http://localhost:8080/api/user?page=13",
+                   "previous": null,
+                   "next": "http://localhost:8080/api/user?page=2"
+               }
+          }
+        headers: []
+        description: ''
         custom: []
     responseFields: []
     auth:
       - headers
       - Authorization
-      - 'Bearer 8DPgbEv61346ac5ZkeahfVd'
+      - 'Bearer Pd4vV53kfc866gDeEhaabZ1'
     controller: null
     method: null
     route: null
@@ -108,7 +233,7 @@ endpoints:
         description: 'Áreas de Conhecimento do usuário que deseja alterar.'
         required: true
         example:
-          - 8
+          - 5
         type: 'integer[]'
         custom: []
     cleanBodyParameters:
@@ -118,7 +243,7 @@ endpoints:
       document: '12345678910'
       password: password_test@123
       knowledge_areas:
-        - 8
+        - 5
     fileParameters: []
     responses:
       -
@@ -151,7 +276,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer Z84g1dkvaf6DVc3Ee5ahP6b'
+      - 'Bearer VEPgvDbd3h48Ze1aac656fk'
     controller: null
     method: null
     route: null
@@ -269,7 +394,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer k646Z3DacdbvE1aVge85fPh'
+      - 'Bearer f6a58164Vgdeav3cbPEkZDh'
     controller: null
     method: null
     route: null
@@ -296,11 +421,11 @@ endpoints:
         name: uuid
         description: ''
         required: true
-        example: 81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c
+        example: 85f282dd-eb0a-31e4-94c9-a562b3d6c685
         type: string
         custom: []
     cleanUrlParameters:
-      uuid: 81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c
+      uuid: 85f282dd-eb0a-31e4-94c9-a562b3d6c685
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -449,7 +574,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer g4abead3v8E1DPcfV65hk6Z'
+      - 'Bearer 3P6fbhDgEv5Za64Vadeck81'
     controller: null
     method: null
     route: null

@@ -71,7 +71,7 @@ endpoints:
         description: 'Áreas de Conhecimento do usuário que deseja alterar.'
         required: true
         example:
-          - 10
+          - 6
         type: 'integer[]'
         custom: []
     cleanBodyParameters:
@@ -82,7 +82,7 @@ endpoints:
       password: password_test@123
       confirm_password: password_test@123
       knowledge_areas:
-        - 10
+        - 6
     fileParameters: []
     responses:
       -
@@ -417,7 +417,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer bae1Vg6PDk85vhaZfcEd436'
+      - 'Bearer E8Dcb45vge61hPk6daZ3Vaf'
     controller: null
     method: null
     route: null
@@ -483,7 +483,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 4fEk8VcDd6bZaP5av3g61he'
+      - 'Bearer avEd3VZb6gf584hDaP16kec'
     controller: null
     method: null
     route: null

@@ -186,7 +186,7 @@
                 </li>
                                     <ul id="tocify-subheader-user" class="tocify-subheader">
                                                     <li class="tocify-item level-2" data-unique="user-GETapi-user">
-                                <a href="#user-GETapi-user">GET api/user</a>
+                                <a href="#user-GETapi-user">List</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="user-POSTapi-user-createEvaluator">
                                 <a href="#user-POSTapi-user-createEvaluator">Create a new evaluator</a>
@@ -208,7 +208,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 5, 2024</li>
+        <li>Last updated: November 6, 2024</li>
     </ul>
 </div>
 
@@ -257,7 +257,7 @@ You can switch the language used with the tabs at the top right (or from the nav
     \"password\": \"password_test@123\",
     \"confirm_password\": \"password_test@123\",
     \"knowledge_areas\": [
-        10
+        6
     ]
 }"
 </code></pre></div>
@@ -281,7 +281,7 @@ let body = {
     "password": "password_test@123",
     "confirm_password": "password_test@123",
     "knowledge_areas": [
-        10
+        6
     ]
 };
 
@@ -1522,7 +1522,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"validationCode\": \"minus\",
+    \"validationCode\": \"ea\",
     \"project_uuid\": \"9a24b77b-3915-421a-9a38-64e6c87debf2\",
     \"evaluations\": [
         {
@@ -1547,7 +1547,7 @@ const headers = {
 };
 
 let body = {
-    "validationCode": "minus",
+    "validationCode": "ea",
     "project_uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
     "evaluations": [
         {
@@ -1674,10 +1674,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="validationCode"                data-endpoint="POSTapi-evaluation"
-               value="minus"
+               value="ea"
                data-component="body">
     <br>
-<p>Example: <code>minus</code></p>
+<p>Example: <code>ea</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>project_uuid</code></b>&nbsp;&nbsp;
@@ -2621,9 +2621,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        20
+        16
     ],
-    \"event_uuid\": \"ae453fa0-0a02-3d17-9327-c4122bf88b6d\"
+    \"event_uuid\": \"8bdfb293-a8fc-37f6-9116-114563adc21a\"
 }"
 </code></pre></div>
 
@@ -2641,9 +2641,9 @@ const headers = {
 
 let body = {
     "area_ids": [
-        20
+        16
     ],
-    "event_uuid": "ae453fa0-0a02-3d17-9327-c4122bf88b6d"
+    "event_uuid": "8bdfb293-a8fc-37f6-9116-114563adc21a"
 };
 
 fetch(url, {
@@ -2766,10 +2766,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
-               value="ae453fa0-0a02-3d17-9327-c4122bf88b6d"
+               value="8bdfb293-a8fc-37f6-9116-114563adc21a"
                data-component="body">
     <br>
-<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>ae453fa0-0a02-3d17-9327-c4122bf88b6d</code></p>
+<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>8bdfb293-a8fc-37f6-9116-114563adc21a</code></p>
         </div>
         </form>
 
@@ -2793,7 +2793,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        20
+        14
     ]
 }"
 </code></pre></div>
@@ -2812,7 +2812,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        20
+        14
     ]
 };
 
@@ -2946,7 +2946,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8080/api/knowledgeArea/syncUser/1e414b61-3294-36e1-9f97-f238aad158d8" \
+    "http://localhost:8080/api/knowledgeArea/syncUser/77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -2960,7 +2960,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8080/api/knowledgeArea/syncUser/1e414b61-3294-36e1-9f97-f238aad158d8"
+    "http://localhost:8080/api/knowledgeArea/syncUser/77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7"
 );
 
 const headers = {
@@ -3082,10 +3082,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
-               value="1e414b61-3294-36e1-9f97-f238aad158d8"
+               value="77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7"
                data-component="url">
     <br>
-<p>Example: <code>1e414b61-3294-36e1-9f97-f238aad158d8</code></p>
+<p>Example: <code>77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -4665,7 +4665,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
     
 
-                                <h2 id="user-GETapi-user">GET api/user</h2>
+                                <h2 id="user-GETapi-user">List</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -4679,7 +4679,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8080/api/user" \
+    --get "http://localhost:8080/api/user?is_approved=1&amp;knowledge_areas[]=1&amp;knowledge_areas[]=2&amp;knowledge_areas[]=3&amp;name=Teste&amp;email=test&amp;order_desc=1&amp;order_by=created_at&amp;per_page=15&amp;page=1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4689,6 +4689,21 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <pre><code class="language-javascript">const url = new URL(
     "http://localhost:8080/api/user"
 );
+
+const params = {
+    "is_approved": "1",
+    "knowledge_areas[0]": "1",
+    "knowledge_areas[1]": "2",
+    "knowledge_areas[2]": "3",
+    "name": "Teste",
+    "email": "test",
+    "order_desc": "1",
+    "order_by": "created_at",
+    "per_page": "15",
+    "page": "1",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
 
 const headers = {
     "Authorization": "Bearer {YOUR_AUTH_KEY}",
@@ -4705,19 +4720,67 @@ fetch(url, {
 
 <span id="example-responses-GETapi-user">
             <blockquote>
-            <p>Example response (403):</p>
+            <p>Example response (200):</p>
         </blockquote>
-                <details class="annotation">
-            <summary style="cursor: pointer;">
-                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
-            </summary>
-            <pre><code class="language-http">cache-control: no-cache, private
-content-type: application/json
-access-control-allow-origin: *
- </code></pre></details>         <pre>
+                <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Usu&aacute;rio n&atilde;o autenticado&quot;
+    &quot;message&quot;: &quot;Usu&aacute;rios listados!&quot;,
+    &quot;data&quot;: [
+        {
+            &quot;uuid&quot;: &quot;3632fa6d-605c-4a74-b472-b9a28395d16d&quot;,
+            &quot;name&quot;: &quot;SERTI&quot;,
+            &quot;email&quot;: &quot;serti@example.com&quot;,
+            &quot;is_approved&quot;: true,
+            &quot;contact&quot;: null,
+            &quot;document&quot;: null,
+            &quot;temporary_password&quot;: false,
+            &quot;knowledge_areas&quot;: [],
+            &quot;role&quot;: {
+                &quot;uuid&quot;: &quot;4ace9486-e99e-4768-beaf-c4372ad1d3df&quot;,
+                &quot;name&quot;: &quot;Administrador&quot;,
+                &quot;is_evaluator&quot;: 0,
+                &quot;is_admin&quot;: 1
+            }
+        },
+        {
+            &quot;uuid&quot;: &quot;9d634ed2-7aa3-4029-be19-73481320160c&quot;,
+            &quot;name&quot;: &quot;Orientador n&atilde;o informado&quot;,
+            &quot;email&quot;: &quot;orientador@mail.com&quot;,
+            &quot;is_approved&quot;: true,
+            &quot;contact&quot;: null,
+            &quot;document&quot;: null,
+            &quot;temporary_password&quot;: false,
+            &quot;knowledge_areas&quot;: [
+                &quot;Ci&ecirc;ncias Biol&oacute;gicas e da Sa&uacute;de&quot;,
+                &quot;Ci&ecirc;ncias Exatas e da Terra&quot;,
+                &quot;Ci&ecirc;ncias Humanas, Sociais Aplicadas e Lingu&iacute;stica e Artes&quot;,
+                &quot;Ci&ecirc;ncias Agr&aacute;rias e Engenharias&quot;,
+                &quot;Multidisciplinar&quot;
+            ],
+            &quot;role&quot;: {
+                &quot;uuid&quot;: &quot;ab60cffa-6f99-4f2c-a791-3b58f255e661&quot;,
+                &quot;name&quot;: &quot;Avaliador&quot;,
+                &quot;is_evaluator&quot;: 1,
+                &quot;is_admin&quot;: 0
+            }
+        }
+    ],
+    &quot;meta&quot;: {
+        &quot;pages&quot;: 13,
+        &quot;count&quot;: 2,
+        &quot;per_page&quot;: 2,
+        &quot;current_page&quot;: 1,
+        &quot;first&quot;: 1,
+        &quot;last&quot;: 2,
+        &quot;total&quot;: 26
+    },
+    &quot;links&quot;: {
+        &quot;first_page&quot;: &quot;http://localhost:8080/api/user?page=1&quot;,
+        &quot;last_page&quot;: &quot;http://localhost:8080/api/user?page=13&quot;,
+        &quot;previous&quot;: null,
+        &quot;next&quot;: &quot;http://localhost:8080/api/user?page=2&quot;
+    }
 }</code>
  </pre>
     </span>
@@ -4801,7 +4864,118 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>Example: <code>application/json</code></p>
             </div>
-                        </form>
+                            <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>is_approved</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+                <label data-endpoint="GETapi-user" style="display: none">
+            <input type="radio" name="is_approved"
+                   value="1"
+                   data-endpoint="GETapi-user"
+                   data-component="query"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="GETapi-user" style="display: none">
+            <input type="radio" name="is_approved"
+                   value="0"
+                   data-endpoint="GETapi-user"
+                   data-component="query"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Filtrar somente por usuários aprovados ou não. Example: <code>true</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>knowledge_areas</code></b>&nbsp;&nbsp;
+<small>integer[]</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="knowledge_areas[0]"                data-endpoint="GETapi-user"
+               data-component="query">
+        <input type="number" style="display: none"
+               name="knowledge_areas[1]"                data-endpoint="GETapi-user"
+               data-component="query">
+    <br>
+<p>Filtrar áreas de conhecimentos dos usuários.</p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="name"                data-endpoint="GETapi-user"
+               value="Teste"
+               data-component="query">
+    <br>
+<p>Trecho do nome do usuário. Example: <code>Teste</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="email"                data-endpoint="GETapi-user"
+               value="test"
+               data-component="query">
+    <br>
+<p>Trecho do email do usuário. Example: <code>test</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>order_desc</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+                <label data-endpoint="GETapi-user" style="display: none">
+            <input type="radio" name="order_desc"
+                   value="1"
+                   data-endpoint="GETapi-user"
+                   data-component="query"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="GETapi-user" style="display: none">
+            <input type="radio" name="order_desc"
+                   value="0"
+                   data-endpoint="GETapi-user"
+                   data-component="query"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Se deve ordenar em ordem decrescente. Example: <code>true</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>order_by</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="order_by"                data-endpoint="GETapi-user"
+               value="created_at"
+               data-component="query">
+    <br>
+<p>Nome do campo que se deve ser ordenado. Example: <code>created_at</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>per_page</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="per_page"                data-endpoint="GETapi-user"
+               value="15"
+               data-component="query">
+    <br>
+<p>Quantidade de itens por página. Example: <code>15</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>page</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="page"                data-endpoint="GETapi-user"
+               value="1"
+               data-component="query">
+    <br>
+<p>Número da página. Example: <code>1</code></p>
+            </div>
+                </form>
 
                     <h2 id="user-POSTapi-user-createEvaluator">Create a new evaluator</h2>
 
@@ -4828,7 +5002,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"document\": \"12345678910\",
     \"password\": \"password_test@123\",
     \"knowledge_areas\": [
-        8
+        5
     ]
 }"
 </code></pre></div>
@@ -4852,7 +5026,7 @@ let body = {
     "document": "12345678910",
     "password": "password_test@123",
     "knowledge_areas": [
-        8
+        5
     ]
 };
 
@@ -5267,7 +5441,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8080/api/user/81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c" \
+    "http://localhost:8080/api/user/85f282dd-eb0a-31e4-94c9-a562b3d6c685" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -5290,7 +5464,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8080/api/user/81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c"
+    "http://localhost:8080/api/user/85f282dd-eb0a-31e4-94c9-a562b3d6c685"
 );
 
 const headers = {
@@ -5479,10 +5653,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="uuid"                data-endpoint="PUTapi-user--uuid-"
-               value="81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c"
+               value="85f282dd-eb0a-31e4-94c9-a562b3d6c685"
                data-component="url">
     <br>
-<p>Example: <code>81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c</code></p>
+<p>Example: <code>85f282dd-eb0a-31e4-94c9-a562b3d6c685</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">

@@ -1,17 +1,83 @@
-name: Event
-description: |-
-
-  APIs for Events
+name: KnowledgeArea
+description: ''
 endpoints:
   -
     httpMethods:
-      - POST
-    uri: api/event
+      - GET
+    uri: api/knowledgeArea
     metadata:
-      groupName: Event
-      groupDescription: |-
-
-        APIs for Events
+      groupName: KnowledgeArea
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: List
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Áreas de conhecimento listadas!",
+               "data": [
+                   {
+                       "id": 1,
+                       "prefix": "CBS",
+                       "description": "Ciências Biológicas e da Saúde"
+                   },
+                   {
+                       "id": 2,
+                       "prefix": "CET",
+                       "description": "Ciências Exatas e da Terra"
+                   },
+                   {
+                       "id": 3,
+                       "prefix": "CHSAL",
+                       "description": "Ciências Humanas, Sociais Aplicadas e Linguística e Artes"
+                   },
+                   {
+                       "id": 4,
+                       "prefix": "CAE",
+                       "description": "Ciências Agrárias e Engenharias"
+                   },
+                   {
+                       "id": 5,
+                       "prefix": "MDIS",
+                       "description": "Multidisciplinar"
+                   }
+               ]
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6hb1Pk3cvd8a456aDVZfEge'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: api/knowledgeArea
+    metadata:
+      groupName: KnowledgeArea
+      groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
       title: Create
@@ -27,47 +93,34 @@ endpoints:
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
+      prefix:
+        name: prefix
+        description: 'Prefixo definido para àquela área de conhecimento.'
+        required: true
+        example: MDIS
+        type: string
+        custom: []
       description:
         name: description
-        description: 'Descrição ou nome do Evento.'
+        description: 'Nome dado para àquela área de conhecimento.'
         required: true
-        example: 'FECITECX 2023'
-        type: string
-        custom: []
-      initial_date:
-        name: initial_date
-        description: 'Data de início do Evento em formato yyyy-mm-dd.'
-        required: true
-        example: '2023-10-01'
-        type: string
-        custom: []
-      final_date:
-        name: final_date
-        description: 'Data de término do Evento em formato yyyy-mm-dd.'
-        required: true
-        example: '2023-10-03'
+        example: Multidisciplinar
         type: string
         custom: []
     cleanBodyParameters:
-      description: 'FECITECX 2023'
-      initial_date: '2023-10-01'
-      final_date: '2023-10-03'
+      prefix: MDIS
+      description: Multidisciplinar
     fileParameters: []
     responses:
       -
         status: 200
         content: |-
           {
-               "message": "Evento criado!",
+               "message": "Área de conhecimento criada!",
                "data": {
-                   "event": {
-                       "uuid": "99fba612-e6bf-4c2d-896f-3908f6b53f86",
-                       "description": "FECITECX 2023",
-                       "period": {
-                           "initial_date": "01/10/2023 00:00:00",
-                           "final_date": "03/10/2023 23:59:59"
-                       }
-                   }
+                   "prefix": "TST",
+                   "description": "TESTE",
+                   "id": 6
                }
           }
         headers: []
@@ -78,7 +131,7 @@ endpoints:
         content: |-
           {
                "message": "Falha ao validar os campos",
-               "validation_error": "Data do início do evento não confere com o formato Y-m-d."
+               "validation_error": "prefix deve ser uma string"
           }
         headers: []
         description: 'Erro de validação'
@@ -87,24 +140,22 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer P3kDv86Zf5Vaa41hec6gdEb'
+      - 'Bearer c3eZEb6khd186DaVfa45Pgv'
     controller: null
     method: null
     route: null
     custom: []
   -
     httpMethods:
-      - GET
-    uri: api/event
+      - POST
+    uri: api/knowledgeArea/syncEvent
     metadata:
-      groupName: Event
-      groupDescription: |-
-
-        APIs for Events
+      groupName: KnowledgeArea
+      groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: List
-      description: ''
+      title: 'Sync on Event'
+      description: 'Apenas adiciona ao evento, não remove as que já estão atreladas. Se já está no evento, apenas ignora'
       authenticated: true
       custom: []
     headers:
@@ -113,31 +164,36 @@ endpoints:
       Accept: application/json
     urlParameters: []
     cleanUrlParameters: []
-    queryParameters:
-      userUuid:
-        name: userUuid
-        description: 'O uuid do usuário que deseja listar os eventos (caso não passe, será utilizado o do usuário logado).'
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      area_ids:
+        name: area_ids
+        description: 'Array com os ids das áreas a serem adicionadas. Example 1'
+        required: true
+        example:
+          - 16
+        type: 'integer[]'
+        custom: []
+      event_uuid:
+        name: event_uuid
+        description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
         required: false
-        example: cd7a6c99-a317-3af5-9c09-40f3dbad5bde
+        example: 8bdfb293-a8fc-37f6-9116-114563adc21a
         type: string
         custom: []
-    cleanQueryParameters:
-      userUuid: cd7a6c99-a317-3af5-9c09-40f3dbad5bde
-    bodyParameters: []
-    cleanBodyParameters: []
+    cleanBodyParameters:
+      area_ids:
+        - 16
+      event_uuid: 8bdfb293-a8fc-37f6-9116-114563adc21a
     fileParameters: []
     responses:
       -
         status: 200
         content: |-
           {
-               "message": "Eventos listados!",
-               "data": [
-                   {
-                       "text": "FECITECX 2023 - ADMIN",
-                       "value": "99fba26a-229b-466c-a2f5-8847784c3e5f"
-                   }
-               ]
+               "message": "Áreas de conhecimento adicionadas!",
+               "data": []
           }
         headers: []
         description: ''
@@ -146,7 +202,123 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer daa6185DVEf6Zc4vhP3gbke'
+      - 'Bearer 4g1aP3e5bv6dEhkaDV6cf8Z'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: api/knowledgeArea/syncUser
+    metadata:
+      groupName: KnowledgeArea
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Sync on Online User'
+      description: 'Apenas adiciona ao usuário logado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora'
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      area_ids:
+        name: area_ids
+        description: 'Array com os ids das áreas a serem adicionadas. Example 1'
+        required: true
+        example:
+          - 14
+        type: 'integer[]'
+        custom: []
+    cleanBodyParameters:
+      area_ids:
+        - 14
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Áreas de conhecimento adicionadas!",
+               "data": []
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 8fZaha516v4bgDed63VkcEP'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - PUT
+    uri: 'api/knowledgeArea/syncUser/{user_uuid}'
+    metadata:
+      groupName: KnowledgeArea
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Sync on Other User'
+      description: 'Apenas adiciona ao usuário especificado, não remove as que já estão atreladas. Se já está no usuário, apenas ignora'
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_uuid:
+        name: user_uuid
+        description: ''
+        required: true
+        example: 77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7
+        type: string
+        custom: []
+    cleanUrlParameters:
+      user_uuid: 77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      area_ids:
+        name: area_ids
+        description: 'Array com os ids das áreas a serem adicionadas. Example 1'
+        required: true
+        example:
+          - 4
+        type: 'integer[]'
+        custom: []
+    cleanBodyParameters:
+      area_ids:
+        - 4
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Áreas de conhecimento adicionadas!",
+               "data": []
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 41gEcf3eZadbvk5ahV8D66P'
     controller: null
     method: null
     route: null

@@ -127,7 +127,7 @@ paths:
                   type: array
                   description: 'Áreas de Conhecimento do usuário que deseja alterar.'
                   example:
-                    - 10
+                    - 6
                   items:
                     type: integer
               required:
@@ -618,7 +618,7 @@ paths:
                 validationCode:
                   type: string
                   description: ''
-                  example: minus
+                  example: ea
                 project_uuid:
                   type: string
                   description: 'Uuid do projeto o qual vai ser avaliado.'
@@ -1056,13 +1056,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 20
+                    - 16
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: ae453fa0-0a02-3d17-9327-c4122bf88b6d
+                  example: 8bdfb293-a8fc-37f6-9116-114563adc21a
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -1108,7 +1108,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 20
+                    - 14
                   items:
                     type: integer
               required:
@@ -1166,7 +1166,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: 1e414b61-3294-36e1-9f97-f238aad158d8
+        example: 77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7
         required: true
         schema:
           type: string
@@ -1854,10 +1854,98 @@ paths:
         - Project
   /api/user:
     get:
-      summary: ''
-      operationId: getApiUser
+      summary: List
+      operationId: list
       description: ''
       parameters:
+        -
+          in: query
+          name: is_approved
+          description: 'Filtrar somente por usuários aprovados ou não.'
+          example: true
+          required: false
+          schema:
+            type: boolean
+            description: 'Filtrar somente por usuários aprovados ou não.'
+            example: true
+        -
+          in: query
+          name: knowledge_areas
+          description: 'Filtrar áreas de conhecimentos dos usuários.'
+          example:
+            - 1
+            - 2
+            - 3
+          required: false
+          schema:
+            type: array
+            description: 'Filtrar áreas de conhecimentos dos usuários.'
+            example:
+              - 1
+              - 2
+              - 3
+            items:
+              type: integer
+        -
+          in: query
+          name: name
+          description: 'Trecho do nome do usuário.'
+          example: Teste
+          required: false
+          schema:
+            type: string
+            description: 'Trecho do nome do usuário.'
+            example: Teste
+        -
+          in: query
+          name: email
+          description: 'Trecho do email do usuário.'
+          example: test
+          required: false
+          schema:
+            type: string
+            description: 'Trecho do email do usuário.'
+            example: test
+        -
+          in: query
+          name: order_desc
+          description: 'Se deve ordenar em ordem decrescente.'
+          example: true
+          required: false
+          schema:
+            type: boolean
+            description: 'Se deve ordenar em ordem decrescente.'
+            example: true
+        -
+          in: query
+          name: order_by
+          description: 'Nome do campo que se deve ser ordenado.'
+          example: created_at
+          required: false
+          schema:
+            type: string
+            description: 'Nome do campo que se deve ser ordenado.'
+            example: created_at
+        -
+          in: query
+          name: per_page
+          description: 'Quantidade de itens por página.'
+          example: 15
+          required: false
+          schema:
+            type: integer
+            description: 'Quantidade de itens por página.'
+            example: 15
+        -
+          in: query
+          name: page
+          description: 'Número da página.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Número da página.'
+            example: 1
         -
           in: header
           name: Authorization
@@ -1866,18 +1954,182 @@ paths:
           schema:
             type: string
       responses:
-        403:
+        200:
           description: ''
           content:
             application/json:
               schema:
                 type: object
                 example:
-                  message: 'Usuário não autenticado'
+                  message: 'Usuários listados!'
+                  data:
+                    -
+                      uuid: 3632fa6d-605c-4a74-b472-b9a28395d16d
+                      name: SERTI
+                      email: serti@example.com
+                      is_approved: true
+                      contact: null
+                      document: null
+                      temporary_password: false
+                      knowledge_areas: []
+                      role:
+                        uuid: 4ace9486-e99e-4768-beaf-c4372ad1d3df
+                        name: Administrador
+                        is_evaluator: 0
+                        is_admin: 1
+                    -
+                      uuid: 9d634ed2-7aa3-4029-be19-73481320160c
+                      name: 'Orientador não informado'
+                      email: orientador@mail.com
+                      is_approved: true
+                      contact: null
+                      document: null
+                      temporary_password: false
+                      knowledge_areas:
+                        - 'Ciências Biológicas e da Saúde'
+                        - 'Ciências Exatas e da Terra'
+                        - 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
+                        - 'Ciências Agrárias e Engenharias'
+                        - Multidisciplinar
+                      role:
+                        uuid: ab60cffa-6f99-4f2c-a791-3b58f255e661
+                        name: Avaliador
+                        is_evaluator: 1
+                        is_admin: 0
+                  meta:
+                    pages: 13
+                    count: 2
+                    per_page: 2
+                    current_page: 1
+                    first: 1
+                    last: 2
+                    total: 26
+                  links:
+                    first_page: 'http://localhost:8080/api/user?page=1'
+                    last_page: 'http://localhost:8080/api/user?page=13'
+                    previous: null
+                    next: 'http://localhost:8080/api/user?page=2'
                 properties:
                   message:
                     type: string
-                    example: 'Usuário não autenticado'
+                    example: 'Usuários listados!'
+                  data:
+                    type: array
+                    example:
+                      -
+                        uuid: 3632fa6d-605c-4a74-b472-b9a28395d16d
+                        name: SERTI
+                        email: serti@example.com
+                        is_approved: true
+                        contact: null
+                        document: null
+                        temporary_password: false
+                        knowledge_areas: []
+                        role:
+                          uuid: 4ace9486-e99e-4768-beaf-c4372ad1d3df
+                          name: Administrador
+                          is_evaluator: 0
+                          is_admin: 1
+                      -
+                        uuid: 9d634ed2-7aa3-4029-be19-73481320160c
+                        name: 'Orientador não informado'
+                        email: orientador@mail.com
+                        is_approved: true
+                        contact: null
+                        document: null
+                        temporary_password: false
+                        knowledge_areas:
+                          - 'Ciências Biológicas e da Saúde'
+                          - 'Ciências Exatas e da Terra'
+                          - 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
+                          - 'Ciências Agrárias e Engenharias'
+                          - Multidisciplinar
+                        role:
+                          uuid: ab60cffa-6f99-4f2c-a791-3b58f255e661
+                          name: Avaliador
+                          is_evaluator: 1
+                          is_admin: 0
+                    items:
+                      type: object
+                      properties:
+                        uuid:
+                          type: string
+                          example: 3632fa6d-605c-4a74-b472-b9a28395d16d
+                        name:
+                          type: string
+                          example: SERTI
+                        email:
+                          type: string
+                          example: serti@example.com
+                        is_approved:
+                          type: boolean
+                          example: true
+                        contact:
+                          type: string
+                          example: null
+                        document:
+                          type: string
+                          example: null
+                        temporary_password:
+                          type: boolean
+                          example: false
+                        knowledge_areas:
+                          type: array
+                          example: []
+                        role:
+                          type: object
+                          properties:
+                            uuid:
+                              type: string
+                              example: 4ace9486-e99e-4768-beaf-c4372ad1d3df
+                            name:
+                              type: string
+                              example: Administrador
+                            is_evaluator:
+                              type: integer
+                              example: 0
+                            is_admin:
+                              type: integer
+                              example: 1
+                  meta:
+                    type: object
+                    properties:
+                      pages:
+                        type: integer
+                        example: 13
+                      count:
+                        type: integer
+                        example: 2
+                      per_page:
+                        type: integer
+                        example: 2
+                      current_page:
+                        type: integer
+                        example: 1
+                      first:
+                        type: integer
+                        example: 1
+                      last:
+                        type: integer
+                        example: 2
+                      total:
+                        type: integer
+                        example: 26
+                  links:
+                    type: object
+                    properties:
+                      first_page:
+                        type: string
+                        example: 'http://localhost:8080/api/user?page=1'
+                      last_page:
+                        type: string
+                        example: 'http://localhost:8080/api/user?page=13'
+                      previous:
+                        type: string
+                        example: null
+                      next:
+                        type: string
+                        example: 'http://localhost:8080/api/user?page=2'
       tags:
         - User
   /api/user/createEvaluator:
@@ -1991,7 +2243,7 @@ paths:
                   type: array
                   description: 'Áreas de Conhecimento do usuário que deseja alterar.'
                   example:
-                    - 8
+                    - 5
                   items:
                     type: integer
               required:
@@ -2286,7 +2538,7 @@ paths:
         in: path
         name: uuid
         description: ''
-        example: 81b990f2-a2ab-3c27-9d15-a3f3d2c0f84c
+        example: 85f282dd-eb0a-31e4-94c9-a562b3d6c685
         required: true
         schema:
           type: string

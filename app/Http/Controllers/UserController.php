@@ -59,7 +59,7 @@ class UserController extends Controller
      *         ]
      *     }
      * }
-     * 
+     *
      */
     public function createEvaluator(CreateEvaluatorRequest $request): JsonResponse
     {
@@ -271,6 +271,76 @@ class UserController extends Controller
         return $this->buildSuccessResponse(__('message.user.updated'), $user);
     }
 
+    /**
+     * List
+     * @queryParam is_approved bool Filtrar somente por usuários aprovados ou não. Example: 1
+     * @queryParam knowledge_areas int[] Filtrar áreas de conhecimentos dos usuários. Example: [1, 2, 3]
+     * @queryParam name string Trecho do nome do usuário. Example: Teste
+     * @queryParam email string Trecho do email do usuário. Example: test
+     * @queryParam order_desc bool Se deve ordenar em ordem decrescente. Example: 1
+     * @queryParam order_by string Nome do campo que se deve ser ordenado. Example: created_at
+     * @queryParam per_page int Quantidade de itens por página. Example: 15
+     * @queryParam page int Número da página. Example: 1
+     *
+     * @response 200 {
+     *      "message": "Usuários listados!",
+     *      "data": [
+     *          {
+     *              "uuid": "3632fa6d-605c-4a74-b472-b9a28395d16d",
+     *              "name": "SERTI",
+     *              "email": "serti@example.com",
+     *              "is_approved": true,
+     *              "contact": null,
+     *              "document": null,
+     *              "temporary_password": false,
+     *              "knowledge_areas": [],
+     *              "role": {
+     *                  "uuid": "4ace9486-e99e-4768-beaf-c4372ad1d3df",
+     *                  "name": "Administrador",
+     *                  "is_evaluator": 0,
+     *                  "is_admin": 1
+     *              }
+     *          },
+     *          {
+     *              "uuid": "9d634ed2-7aa3-4029-be19-73481320160c",
+     *              "name": "Orientador não informado",
+     *              "email": "orientador@mail.com",
+     *              "is_approved": true,
+     *              "contact": null,
+     *              "document": null,
+     *              "temporary_password": false,
+     *              "knowledge_areas": [
+     *                  "Ciências Biológicas e da Saúde",
+     *                  "Ciências Exatas e da Terra",
+     *                  "Ciências Humanas, Sociais Aplicadas e Linguística e Artes",
+     *                  "Ciências Agrárias e Engenharias",
+     *                  "Multidisciplinar"
+     *              ],
+     *              "role": {
+     *                  "uuid": "ab60cffa-6f99-4f2c-a791-3b58f255e661",
+     *                  "name": "Avaliador",
+     *                  "is_evaluator": 1,
+     *                  "is_admin": 0
+     *              }
+     *          }
+     *      ],
+     *      "meta": {
+     *          "pages": 13,
+     *          "count": 2,
+     *          "per_page": 2,
+     *          "current_page": 1,
+     *          "first": 1,
+     *          "last": 2,
+     *          "total": 26
+     *      },
+     *      "links": {
+     *          "first_page": "http://localhost:8080/api/user?page=1",
+     *          "last_page": "http://localhost:8080/api/user?page=13",
+     *          "previous": null,
+     *          "next": "http://localhost:8080/api/user?page=2"
+     *      }
+     * }
+     */
     public function listUsers(Request $request): JsonResponse
     {
         try {
