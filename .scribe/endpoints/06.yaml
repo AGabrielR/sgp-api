@@ -164,7 +164,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer Pd4vV53kfc866gDeEhaabZ1'
+      - 'Bearer 6gZbhP8daD4Eave1f56kcV3'
     controller: null
     method: null
     route: null
@@ -231,7 +231,7 @@ endpoints:
         description: 'Áreas de Conhecimento do usuário que deseja alterar.'
         required: true
         example:
-          - 5
+          - 8
         type: 'integer[]'
         custom: []
     cleanBodyParameters:
@@ -241,7 +241,7 @@ endpoints:
       document: '12345678910'
       password: password_test@123
       knowledge_areas:
-        - 5
+        - 8
     fileParameters: []
     responses:
       -
@@ -259,12 +259,27 @@ endpoints:
                   "role": "Avaliador",
                   "is_approved": true,
                   "knowledge_areas": [
-                      "Ciências Biológicas e da Saúde",
-                      "Ciências Exatas e da Terra",
-                      "Ciências Humanas, Sociais Aplicadas e Linguística e Artes",
-                      "Ciências Agrárias e Engenharias",
-                      "Multidisciplinar"
-                  ]
+                       {
+                           "prefix": "CBS",
+                           "description": "Ciências Biológicas e da Saúde"
+                       },
+                       {
+                           "prefix": "CET",
+                           "description": "Ciências Exatas e da Terra"
+                       },
+                       {
+                           "prefix": "CHSAL",
+                           "description": "Ciências Humanas, Sociais Aplicadas e Linguística e Artes"
+                       },
+                       {
+                           "prefix": "CAE",
+                           "description": "Ciências Agrárias e Engenharias"
+                       },
+                       {
+                           "prefix": "MDIS",
+                           "description": "Multidisciplinar"
+                       }
+                   ]
               }
           }
         headers: []
@@ -274,7 +289,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer VEPgvDbd3h48Ze1aac656fk'
+      - 'Bearer V8f1va365Pe64EZDcakgbdh'
     controller: null
     method: null
     route: null
@@ -282,13 +297,13 @@ endpoints:
   -
     httpMethods:
       - GET
-    uri: 'api/user/email/{email}'
+    uri: 'api/user/{uuid}'
     metadata:
       groupName: User
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'Verify By Email'
+      title: 'Verify By Uuid'
       description: ''
       authenticated: true
       custom: []
@@ -297,15 +312,15 @@ endpoints:
       Content-Type: application/json
       Accept: application/json
     urlParameters:
-      email:
-        name: email
-        description: 'O email que você está buscando um usuário.'
+      uuid:
+        name: uuid
+        description: 'O uuid que você está buscando um usuário.'
         required: true
-        example: email@example.com
+        example: 9a491f95-f194-44e3-92d0-cd7d51047a80
         type: string
         custom: []
     cleanUrlParameters:
-      email: email@example.com
+      uuid: 9a491f95-f194-44e3-92d0-cd7d51047a80
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -392,7 +407,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer f6a58164Vgdeav3cbPEkZDh'
+      - 'Bearer 6EPa6gZD4ch3fk58bvd1Vae'
     controller: null
     method: null
     route: null
@@ -419,11 +434,11 @@ endpoints:
         name: uuid
         description: ''
         required: true
-        example: 85f282dd-eb0a-31e4-94c9-a562b3d6c685
+        example: 880c3315-c1ba-3a10-83a8-7f6a16e8c104
         type: string
         custom: []
     cleanUrlParameters:
-      uuid: 85f282dd-eb0a-31e4-94c9-a562b3d6c685
+      uuid: 880c3315-c1ba-3a10-83a8-7f6a16e8c104
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -572,7 +587,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 3P6fbhDgEv5Za64Vadeck81'
+      - 'Bearer g4vcV6ZEkab85P1Da6dhfe3'
     controller: null
     method: null
     route: null

@@ -12,7 +12,10 @@ class ListUsersResource extends JsonResource
         $knowledgeAreas = [];
 
         foreach ($this->knowledgeAreas as $knowledgeArea) {
-            $knowledgeAreas[] = $knowledgeArea['description'];
+            $knowledgeAreas[] = [
+                'prefix'      => $knowledgeArea['prefix'],
+                'description' => $knowledgeArea['description'],
+            ];
         }
 
         return [

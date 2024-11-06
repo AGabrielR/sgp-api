@@ -5,6 +5,7 @@ namespace Database\Seeders\ProjectsImport;
 use App\Domain\Enum\KnowledgeAreasEnum;
 use App\Domain\Enum\ProjectCategoryEnum;
 use App\Domain\Enum\ProjectTeachingLevelEnum;
+use App\Domain\Services\UserService;
 use League\Csv\Reader;
 
 class FormatProjectsImport
@@ -31,7 +32,7 @@ class FormatProjectsImport
         $data->setDelimiter(',');
 
         foreach ($data as $row) {
-            if (!$row['ID']) {
+            if (!$row['id']) {
                 continue;
             }
 
@@ -41,35 +42,34 @@ class FormatProjectsImport
             $eventUuid       = '9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2';
 //            $studentsName    = explode(';', $row['Alunos']);
 
-//            $advisorProfessorName = $row['Orientador'];
+            $advisorProfessorName = $row['Orientador'];
+            $advisorProfessorMail = $row['E-mail Orientador'];
 
-//            if ($row['Coorientador'] == 'NULL' || is_null($row['Coorientador'])) {
-//                $row['Coorientador'] = $row['Orientador'];
-//            }
+            if ($row['Coorientador'] == 'NULL' || $row['Coorientador'] == '-' || is_null($row['Coorientador'])) {
+                $row['Coorientador']        = $row['Orientador'];
+                $row['E-mail Coorientador'] = $row['E-mail Orientador'];
+            }
 
-//            $coAdvisorProfessorName = $row['Coorientador'];
-
-//            array_map(function ($value) {
-//                return mb_strtoupper(trim($value));
-//            }, $studentsName);
+            $coAdvisorProfessorName = $row['Coorientador'];
+            $coAdvisorProfessorMail = $row['E-mail Coorientador'];
 
             $formatted[] = [
                 'title'                     => trim(mb_strtoupper($row['Título'])),
                 //                'institution'               => mb_strtoupper($row['Instituicao']),
                 'advisor_professor'         => [
-                    'name'  => 'Orientador não informado',
-                    'email' => 'orientador@mail.com',
+                    'name'  => $advisorProfessorName,
+                    'email' => $advisorProfessorMail,
                 ],
                 'co_advisor_professor'      => [
-                    'name'  => 'Orientador não informado',
-                    'email' => 'orientador@mail.com',
+                    'name'  => $coAdvisorProfessorName,
+                    'email' => $coAdvisorProfessorMail,
                 ],
                 //                'students_name'             => $studentsName,
                 'event_uuid'                => $eventUuid,
                 'knowledge_area_id'         => $knowledgeArea->value,
                 'project_category_id'       => $projectCategory->value,
                 'project_teaching_level_id' => $teachingLevel->value,
-                //                'location'                  => $row['Local'],
+                'location'                  => $row['SALA'],
             ];
         }
 

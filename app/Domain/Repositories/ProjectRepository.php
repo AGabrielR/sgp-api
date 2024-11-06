@@ -30,9 +30,17 @@ class ProjectRepository extends RepositoryAbstract
     public function existsProjectByTitleAndEvent(string $projectTitle, string $eventUuid): ?bool
     {
         return $this->createModel()
-            ->where('project_code', $projectTitle)
+            ->where('title', $projectTitle)
             ->where('event_uuid', $eventUuid)
             ->exists();
+    }
+
+    public function findProjectByTitleAndEvent(string $projectTitle, string $eventUuid): ?Project
+    {
+        return $this->createModel()
+            ->where('title', $projectTitle)
+            ->where('event_uuid', $eventUuid)
+            ->first();
     }
 
     public function findProjectByCodeUuidAndEvent(string $code, string $projectUuid, string $eventUuid): ?Project

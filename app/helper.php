@@ -99,3 +99,11 @@ if (!function_exists('debugBuilderToSql')) {
         Log::debug($query);
     }
 }
+
+if (!function_exists('printLog')) {
+    function printLog(
+        mixed $print
+    ): void {
+        Log::debug($print);
+    }
+}

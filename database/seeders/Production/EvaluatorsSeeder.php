@@ -18,9 +18,10 @@ class EvaluatorsSeeder extends Seeder
         $evaluatorsToImport = $evaluatorImport->importFromFile();
 
         foreach ($evaluatorsToImport as $evaluator) {
-            $userService->import(
+            $user = $userService->import(
                 $evaluator,
             );
+            $userService->sendEmailWelcome($user);
         }
     }
 }

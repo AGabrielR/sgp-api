@@ -5,6 +5,7 @@ namespace App\Domain\Export;
 use App\Domain\Services\ProjectService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
+use League\Csv\CharsetConverter;
 use League\Csv\Reader;
 use League\Csv\Writer;
 
@@ -35,7 +36,7 @@ class BasicInfoProjectsExport
         $pathExport = "{$this->filePath}/{$fileName}.csv";
 
         $file = Writer::createFromPath($pathExport, 'w');
-        $file->setOutputBOM(Reader::BOM_UTF8);
+        CharsetConverter::addTo($file, 'utf-8', 'iso-8859-15');
         $file->setDelimiter(';');
 
         $projects = $this->projectService

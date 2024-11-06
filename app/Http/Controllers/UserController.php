@@ -6,7 +6,7 @@ use App\Domain\Services\UserService;
 use App\Http\Requests\User\CreateEvaluatorRequest;
 use App\Http\Requests\User\EditUserRequest;
 use App\Http\Resources\User\CreateUserResource;
-use App\Http\Resources\User\FindUserByEmailResource;
+use App\Http\Resources\User\FindUserByUuidResource;
 use App\Http\Resources\User\ListUsersResourceCollection;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
@@ -51,12 +51,27 @@ class UserController extends Controller
      *         "role": "Avaliador",
      *         "is_approved": true,
      *         "knowledge_areas": [
-     *             "Ciências Biológicas e da Saúde",
-     *             "Ciências Exatas e da Terra",
-     *             "Ciências Humanas, Sociais Aplicadas e Linguística e Artes",
-     *             "Ciências Agrárias e Engenharias",
-     *             "Multidisciplinar"
-     *         ]
+     *              {
+     *                  "prefix": "CBS",
+     *                  "description": "Ciências Biológicas e da Saúde"
+     *              },
+     *              {
+     *                  "prefix": "CET",
+     *                  "description": "Ciências Exatas e da Terra"
+     *              },
+     *              {
+     *                  "prefix": "CHSAL",
+     *                  "description": "Ciências Humanas, Sociais Aplicadas e Linguística e Artes"
+     *              },
+     *              {
+     *                  "prefix": "CAE",
+     *                  "description": "Ciências Agrárias e Engenharias"
+     *              },
+     *              {
+     *                  "prefix": "MDIS",
+     *                  "description": "Multidisciplinar"
+     *              }
+     *          ]
      *     }
      * }
      *
@@ -77,9 +92,9 @@ class UserController extends Controller
     }
 
     /**
-     * Verify By Email
+     * Verify By Uuid
      *
-     * @urlParam email string required O email que você está buscando um usuário. Example: email@example.com
+     * @urlParam uuid string required O uuid que você está buscando um usuário. Example: 9a491f95-f194-44e3-92d0-cd7d51047a80
      *
      * @response 200 scenario = "Usuário encontrado"
      * {
@@ -145,15 +160,15 @@ class UserController extends Controller
      * }
      *
      */
-    public function verifyUserByEmail(string $email): JsonResponse
+    public function verifyUserByUuid(string $uuid): JsonResponse
     {
         try {
             $validator = Validator::make(
                 [
-                    'email' => $email,
+                    'uuid' => $uuid,
                 ],
                 [
-                    'email' => 'email',
+                    'uuid' => 'uuid',
                 ],
             );
 
@@ -168,9 +183,9 @@ class UserController extends Controller
                 throw new UnprocessableEntityHttpException(__($message));
             }
 
-            $user = $this->userService->verifyUserByEmail($email);
+            $user = $this->userService->verifyUserByUuid($uuid);
 
-            $user = FindUserByEmailResource::make($user);
+            $user = FindUserByUuidResource::make($user);
 
         } catch (NotFoundHttpException $exception) {
             return $this->buildErrorResponse($exception->getMessage(), HttpResponse::HTTP_NOT_FOUND);

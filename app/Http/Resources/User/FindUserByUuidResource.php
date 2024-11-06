@@ -7,7 +7,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class FindUserByEmailResource extends JsonResource
+class FindUserByUuidResource extends JsonResource
 {
     public function toArray(Request $request)
     {

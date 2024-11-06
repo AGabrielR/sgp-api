@@ -23,6 +23,8 @@ class ProjectSeeder extends Seeder
                 $project['event_uuid']
             )) {
                 $projectService->create($project);
+            } else {
+                $projectService->update($project);
             }
         }
     }

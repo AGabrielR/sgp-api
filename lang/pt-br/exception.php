@@ -19,8 +19,9 @@ return [
         'failed' => 'Falha ao validar os campos',
     ],
     'event'          => [
-        'not_found' => 'Evento não encontrado!',
-        'finished'  => 'Evento já finalizado!',
+        'not_found'   => 'Evento não encontrado!',
+        'hasnt_start' => 'Evento ainda não iniciou!',
+        'finished'    => 'Evento já finalizado!',
     ],
     'project'        => [
         'already_exists_code'     => 'Neste evento já existe um projeto com o código :code',

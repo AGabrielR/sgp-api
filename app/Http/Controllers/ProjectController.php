@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Export\BasicInfoProjectsExport;
 use App\Domain\Export\BestProjectsExport;
 use App\Domain\Export\EvaluatorsExport;
 use App\Domain\Services\ProjectService;

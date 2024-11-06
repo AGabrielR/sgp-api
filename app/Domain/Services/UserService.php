@@ -7,6 +7,7 @@ use App\Domain\Repositories\KnowledgeAreaRepository;
 use App\Domain\Repositories\PasswordTokenRepository;
 use App\Domain\Repositories\UserRepository;
 use App\Mail\GenerateTokenResetPasswordMail;
+use App\Mail\WelcomeMail;
 use App\Models\PasswordToken;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
@@ -43,9 +44,9 @@ class UserService
         ];
     }
 
-    public function verifyUserByEmail(string $email): ?User
+    public function verifyUserByUuid(string $uuid): ?User
     {
-        $user = $this->userRepository->getUserDataByEmail($email);
+        $user = $this->userRepository->getUserDataByUuid($uuid);
 
         if (is_null($user)) {
             throw new NotFoundHttpException(__('exception.user.not_found'));
@@ -129,6 +130,12 @@ class UserService
 
         Mail::to($user->email)
             ->queue(new GenerateTokenResetPasswordMail($tokenData, $user));
+    }
+
+    public function sendEmailWelcome(User $user)
+    {
+        Mail::to($user->email)
+            ->queue(new WelcomeMail($user));
     }
 
     public function changeUserPassword(string $userUuid, string $newPassword, bool $needsToBeTemporaryPass = false): User

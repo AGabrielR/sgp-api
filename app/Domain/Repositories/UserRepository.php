@@ -53,7 +53,7 @@ class UserRepository extends RepositoryAbstract
         ]);
     }
 
-    public function getUserDataByEmail(string $email): ?User
+    public function getUserDataByUuid(string $uuid): ?User
     {
         return $this->createModel()
             ->select('*')
@@ -63,7 +63,7 @@ class UserRepository extends RepositoryAbstract
                 'role',
                 'role.permissions',
             ])
-            ->where('email', $email)
+            ->where('uuid', $uuid)
             ->get()
             ->first();
     }

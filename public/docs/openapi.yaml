@@ -127,7 +127,7 @@ paths:
                   type: array
                   description: 'Áreas de Conhecimento do usuário que deseja alterar.'
                   example:
-                    - 6
+                    - 17
                   items:
                     type: integer
               required:
@@ -618,7 +618,7 @@ paths:
                 validationCode:
                   type: string
                   description: ''
-                  example: ea
+                  example: explicabo
                 project_uuid:
                   type: string
                   description: 'Uuid do projeto o qual vai ser avaliado.'
@@ -1056,13 +1056,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 16
+                    - 17
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 8bdfb293-a8fc-37f6-9116-114563adc21a
+                  example: 53812ee9-c196-3bae-bf8a-74cdaed0c8db
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -1108,7 +1108,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 14
+                    - 15
                   items:
                     type: integer
               required:
@@ -1156,7 +1156,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 4
+                    - 6
                   items:
                     type: integer
               required:
@@ -1166,7 +1166,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: 77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7
+        example: e008b114-b465-3faa-a9ba-5173ac968a82
         required: true
         schema:
           type: string
@@ -2164,11 +2164,21 @@ paths:
                     role: Avaliador
                     is_approved: true
                     knowledge_areas:
-                      - 'Ciências Biológicas e da Saúde'
-                      - 'Ciências Exatas e da Terra'
-                      - 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
-                      - 'Ciências Agrárias e Engenharias'
-                      - Multidisciplinar
+                      -
+                        prefix: CBS
+                        description: 'Ciências Biológicas e da Saúde'
+                      -
+                        prefix: CET
+                        description: 'Ciências Exatas e da Terra'
+                      -
+                        prefix: CHSAL
+                        description: 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
+                      -
+                        prefix: CAE
+                        description: 'Ciências Agrárias e Engenharias'
+                      -
+                        prefix: MDIS
+                        description: Multidisciplinar
                 properties:
                   message:
                     type: string
@@ -2203,13 +2213,30 @@ paths:
                       knowledge_areas:
                         type: array
                         example:
-                          - 'Ciências Biológicas e da Saúde'
-                          - 'Ciências Exatas e da Terra'
-                          - 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
-                          - 'Ciências Agrárias e Engenharias'
-                          - Multidisciplinar
+                          -
+                            prefix: CBS
+                            description: 'Ciências Biológicas e da Saúde'
+                          -
+                            prefix: CET
+                            description: 'Ciências Exatas e da Terra'
+                          -
+                            prefix: CHSAL
+                            description: 'Ciências Humanas, Sociais Aplicadas e Linguística e Artes'
+                          -
+                            prefix: CAE
+                            description: 'Ciências Agrárias e Engenharias'
+                          -
+                            prefix: MDIS
+                            description: Multidisciplinar
                         items:
-                          type: string
+                          type: object
+                          properties:
+                            prefix:
+                              type: string
+                              example: CBS
+                            description:
+                              type: string
+                              example: 'Ciências Biológicas e da Saúde'
       tags:
         - User
       requestBody:
@@ -2243,7 +2270,7 @@ paths:
                   type: array
                   description: 'Áreas de Conhecimento do usuário que deseja alterar.'
                   example:
-                    - 5
+                    - 8
                   items:
                     type: integer
               required:
@@ -2253,10 +2280,10 @@ paths:
                 - document
                 - password
                 - knowledge_areas
-  '/api/user/email/{email}':
+  '/api/user/{uuid}':
     get:
-      summary: 'Verify By Email'
-      operationId: verifyByEmail
+      summary: 'Verify By Uuid'
+      operationId: verifyByUuid
       description: ''
       parameters:
         -
@@ -2304,16 +2331,6 @@ paths:
                     example: 'email deve ser um endereço de e-mail válido.'
       tags:
         - User
-    parameters:
-      -
-        in: path
-        name: email
-        description: 'O email que você está buscando um usuário.'
-        example: email@example.com
-        required: true
-        schema:
-          type: string
-  '/api/user/{uuid}':
     put:
       summary: 'Update user info'
       operationId: updateUserInfo
@@ -2537,8 +2554,8 @@ paths:
       -
         in: path
         name: uuid
-        description: ''
-        example: 85f282dd-eb0a-31e4-94c9-a562b3d6c685
+        description: 'O uuid que você está buscando um usuário.'
+        example: 9a491f95-f194-44e3-92d0-cd7d51047a80
         required: true
         schema:
           type: string

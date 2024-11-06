@@ -191,8 +191,8 @@
                                                                                 <li class="tocify-item level-2" data-unique="user-POSTapi-user-createEvaluator">
                                 <a href="#user-POSTapi-user-createEvaluator">Create a new evaluator</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="user-GETapi-user-email--email-">
-                                <a href="#user-GETapi-user-email--email-">Verify By Email</a>
+                                                                                <li class="tocify-item level-2" data-unique="user-GETapi-user--uuid-">
+                                <a href="#user-GETapi-user--uuid-">Verify By Uuid</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="user-PUTapi-user--uuid-">
                                 <a href="#user-PUTapi-user--uuid-">Update user info</a>
@@ -257,7 +257,7 @@ You can switch the language used with the tabs at the top right (or from the nav
     \"password\": \"password_test@123\",
     \"confirm_password\": \"password_test@123\",
     \"knowledge_areas\": [
-        6
+        17
     ]
 }"
 </code></pre></div>
@@ -281,7 +281,7 @@ let body = {
     "password": "password_test@123",
     "confirm_password": "password_test@123",
     "knowledge_areas": [
-        6
+        17
     ]
 };
 
@@ -1522,7 +1522,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"validationCode\": \"ea\",
+    \"validationCode\": \"explicabo\",
     \"project_uuid\": \"9a24b77b-3915-421a-9a38-64e6c87debf2\",
     \"evaluations\": [
         {
@@ -1547,7 +1547,7 @@ const headers = {
 };
 
 let body = {
-    "validationCode": "ea",
+    "validationCode": "explicabo",
     "project_uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
     "evaluations": [
         {
@@ -1674,10 +1674,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="validationCode"                data-endpoint="POSTapi-evaluation"
-               value="ea"
+               value="explicabo"
                data-component="body">
     <br>
-<p>Example: <code>ea</code></p>
+<p>Example: <code>explicabo</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>project_uuid</code></b>&nbsp;&nbsp;
@@ -2621,9 +2621,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        16
+        17
     ],
-    \"event_uuid\": \"8bdfb293-a8fc-37f6-9116-114563adc21a\"
+    \"event_uuid\": \"53812ee9-c196-3bae-bf8a-74cdaed0c8db\"
 }"
 </code></pre></div>
 
@@ -2641,9 +2641,9 @@ const headers = {
 
 let body = {
     "area_ids": [
-        16
+        17
     ],
-    "event_uuid": "8bdfb293-a8fc-37f6-9116-114563adc21a"
+    "event_uuid": "53812ee9-c196-3bae-bf8a-74cdaed0c8db"
 };
 
 fetch(url, {
@@ -2766,10 +2766,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
-               value="8bdfb293-a8fc-37f6-9116-114563adc21a"
+               value="53812ee9-c196-3bae-bf8a-74cdaed0c8db"
                data-component="body">
     <br>
-<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>8bdfb293-a8fc-37f6-9116-114563adc21a</code></p>
+<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>53812ee9-c196-3bae-bf8a-74cdaed0c8db</code></p>
         </div>
         </form>
 
@@ -2793,7 +2793,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        14
+        15
     ]
 }"
 </code></pre></div>
@@ -2812,7 +2812,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        14
+        15
     ]
 };
 
@@ -2946,13 +2946,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8080/api/knowledgeArea/syncUser/77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7" \
+    "http://localhost:8080/api/knowledgeArea/syncUser/e008b114-b465-3faa-a9ba-5173ac968a82" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        4
+        6
     ]
 }"
 </code></pre></div>
@@ -2960,7 +2960,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8080/api/knowledgeArea/syncUser/77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7"
+    "http://localhost:8080/api/knowledgeArea/syncUser/e008b114-b465-3faa-a9ba-5173ac968a82"
 );
 
 const headers = {
@@ -2971,7 +2971,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        4
+        6
     ]
 };
 
@@ -3082,10 +3082,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
-               value="77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7"
+               value="e008b114-b465-3faa-a9ba-5173ac968a82"
                data-component="url">
     <br>
-<p>Example: <code>77316ba5-23aa-3aa5-a3f4-5e5dd15c0da7</code></p>
+<p>Example: <code>e008b114-b465-3faa-a9ba-5173ac968a82</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -5002,7 +5002,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"document\": \"12345678910\",
     \"password\": \"password_test@123\",
     \"knowledge_areas\": [
-        5
+        8
     ]
 }"
 </code></pre></div>
@@ -5026,7 +5026,7 @@ let body = {
     "document": "12345678910",
     "password": "password_test@123",
     "knowledge_areas": [
-        5
+        8
     ]
 };
 
@@ -5056,11 +5056,26 @@ fetch(url, {
         &quot;role&quot;: &quot;Avaliador&quot;,
         &quot;is_approved&quot;: true,
         &quot;knowledge_areas&quot;: [
-            &quot;Ci&ecirc;ncias Biol&oacute;gicas e da Sa&uacute;de&quot;,
-            &quot;Ci&ecirc;ncias Exatas e da Terra&quot;,
-            &quot;Ci&ecirc;ncias Humanas, Sociais Aplicadas e Lingu&iacute;stica e Artes&quot;,
-            &quot;Ci&ecirc;ncias Agr&aacute;rias e Engenharias&quot;,
-            &quot;Multidisciplinar&quot;
+            {
+                &quot;prefix&quot;: &quot;CBS&quot;,
+                &quot;description&quot;: &quot;Ci&ecirc;ncias Biol&oacute;gicas e da Sa&uacute;de&quot;
+            },
+            {
+                &quot;prefix&quot;: &quot;CET&quot;,
+                &quot;description&quot;: &quot;Ci&ecirc;ncias Exatas e da Terra&quot;
+            },
+            {
+                &quot;prefix&quot;: &quot;CHSAL&quot;,
+                &quot;description&quot;: &quot;Ci&ecirc;ncias Humanas, Sociais Aplicadas e Lingu&iacute;stica e Artes&quot;
+            },
+            {
+                &quot;prefix&quot;: &quot;CAE&quot;,
+                &quot;description&quot;: &quot;Ci&ecirc;ncias Agr&aacute;rias e Engenharias&quot;
+            },
+            {
+                &quot;prefix&quot;: &quot;MDIS&quot;,
+                &quot;description&quot;: &quot;Multidisciplinar&quot;
+            }
         ]
     }
 }</code>
@@ -5217,7 +5232,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
-                    <h2 id="user-GETapi-user-email--email-">Verify By Email</h2>
+                    <h2 id="user-GETapi-user--uuid-">Verify By Uuid</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -5225,13 +5240,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 
 
-<span id="example-requests-GETapi-user-email--email-">
+<span id="example-requests-GETapi-user--uuid-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8080/api/user/email/email@example.com" \
+    --get "http://localhost:8080/api/user/9a491f95-f194-44e3-92d0-cd7d51047a80" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -5239,7 +5254,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8080/api/user/email/email@example.com"
+    "http://localhost:8080/api/user/9a491f95-f194-44e3-92d0-cd7d51047a80"
 );
 
 const headers = {
@@ -5255,7 +5270,7 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-user-email--email-">
+<span id="example-responses-GETapi-user--uuid-">
             <blockquote>
             <p>Example response (200):</p>
         </blockquote>
@@ -5333,43 +5348,43 @@ fetch(url, {
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-user-email--email-" hidden>
+<span id="execution-results-GETapi-user--uuid-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-user-email--email-"></span>:
+                id="execution-response-status-GETapi-user--uuid-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-user-email--email-"
+    <pre class="json"><code id="execution-response-content-GETapi-user--uuid-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-user-email--email-" hidden>
+<span id="execution-error-GETapi-user--uuid-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-user-email--email-">
+    <pre><code id="execution-error-message-GETapi-user--uuid-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-user-email--email-" data-method="GET"
-      data-path="api/user/email/{email}"
+<form id="form-GETapi-user--uuid-" data-method="GET"
+      data-path="api/user/{uuid}"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-user-email--email-', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-user--uuid-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-user-email--email-"
-                    onclick="tryItOut('GETapi-user-email--email-');">Try it out ⚡
+                    id="btn-tryout-GETapi-user--uuid-"
+                    onclick="tryItOut('GETapi-user--uuid-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-user-email--email-"
-                    onclick="cancelTryOut('GETapi-user-email--email-');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-user--uuid-"
+                    onclick="cancelTryOut('GETapi-user--uuid-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-user-email--email-"
+                    id="btn-executetryout-GETapi-user--uuid-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -5377,7 +5392,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/user/email/{email}</code></b>
+            <b><code>api/user/{uuid}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -5385,7 +5400,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-user-email--email-"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-user--uuid-"
                value="Bearer {YOUR_AUTH_KEY}"
                data-component="header">
     <br>
@@ -5396,7 +5411,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-user-email--email-"
+                              name="Content-Type"                data-endpoint="GETapi-user--uuid-"
                value="application/json"
                data-component="header">
     <br>
@@ -5407,7 +5422,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-user-email--email-"
+                              name="Accept"                data-endpoint="GETapi-user--uuid-"
                value="application/json"
                data-component="header">
     <br>
@@ -5415,15 +5430,15 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
                     <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
+                <b style="line-height: 2;"><code>uuid</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="email"                data-endpoint="GETapi-user-email--email-"
-               value="email@example.com"
+                              name="uuid"                data-endpoint="GETapi-user--uuid-"
+               value="9a491f95-f194-44e3-92d0-cd7d51047a80"
                data-component="url">
     <br>
-<p>O email que você está buscando um usuário. Example: <code>email@example.com</code></p>
+<p>O uuid que você está buscando um usuário. Example: <code>9a491f95-f194-44e3-92d0-cd7d51047a80</code></p>
             </div>
                     </form>
 
@@ -5441,7 +5456,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8080/api/user/85f282dd-eb0a-31e4-94c9-a562b3d6c685" \
+    "http://localhost:8080/api/user/880c3315-c1ba-3a10-83a8-7f6a16e8c104" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -5464,7 +5479,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8080/api/user/85f282dd-eb0a-31e4-94c9-a562b3d6c685"
+    "http://localhost:8080/api/user/880c3315-c1ba-3a10-83a8-7f6a16e8c104"
 );
 
 const headers = {
@@ -5653,10 +5668,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="uuid"                data-endpoint="PUTapi-user--uuid-"
-               value="85f282dd-eb0a-31e4-94c9-a562b3d6c685"
+               value="880c3315-c1ba-3a10-83a8-7f6a16e8c104"
                data-component="url">
     <br>
-<p>Example: <code>85f282dd-eb0a-31e4-94c9-a562b3d6c685</code></p>
+<p>Example: <code>880c3315-c1ba-3a10-83a8-7f6a16e8c104</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
