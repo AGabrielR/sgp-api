@@ -84,7 +84,7 @@ class UserService
         }
 
         if ($attributes['change_password']) {
-            $attributes['password']           = Hash::make('0465');
+            $attributes['password']           = Hash::make(substr($user->document, 0, 4));
             $attributes['temporary_password'] = true;
         }
 
