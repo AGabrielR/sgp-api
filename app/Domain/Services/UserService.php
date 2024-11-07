@@ -152,7 +152,7 @@ class UserService
 
         $user->fill([
             'password'           => Hash::make($newPassword),
-            'temporary_password' => !$user->temporary_password,
+            'temporary_password' => false,
         ])->save();
 
         if (!$needsToBeTemporaryPass) {
