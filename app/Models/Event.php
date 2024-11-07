@@ -12,11 +12,13 @@ class Event extends BaseModelWithUuid
         'description',
         'initial_date',
         'final_date',
+        'email_sent',
     ];
 
     protected $casts = [
-        'initial_date'    => 'datetime',
-        'final_date_date' => 'datetime',
+        'initial_date' => 'datetime',
+        'final_date'   => 'datetime',
+        'email_sent'   => 'bool',
     ];
 
     public function criteria(): BelongsToMany
