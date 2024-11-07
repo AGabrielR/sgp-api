@@ -33,15 +33,16 @@ class SendFeedbackMailCommand extends Command
 
         $users = $userService->getUsersEvaluatedByEvent($eventUuid);
 
-        $this->info(now() . ' - Iniciando envio dos emails');
+        $this->info(now()->timestamp . ' - Iniciando envio dos emails');
         foreach ($users as $user) {
+            $this->info(now()->timestamp . ' - ' . $user->email);
             Mail::to($user->email)
                 ->queue(new FeedbackMail($user));
         }
 
         $eventService->changeSentMail($eventUuid);
 
-        $this->info(now() . ' - Finalizando envio dos emails');
+        $this->info(now()->timestamp . ' - Finalizando envio dos emails');
         return 0;
     }
 }
