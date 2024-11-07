@@ -81,4 +81,10 @@ class EventService
         return $this->eventRepository
             ->getLastEventUuidSendMail();
     }
+
+    public function changeSentMail(string $eventUuid)
+    {
+        return $this->eventRepository
+            ->changeSentMail($eventUuid);
+    }
 }

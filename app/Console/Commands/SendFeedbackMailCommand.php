@@ -39,6 +39,8 @@ class SendFeedbackMailCommand extends Command
                 ->queue(new FeedbackMail($user));
         }
 
+        $eventService->changeSentMail($eventUuid);
+
         $this->info(now() . ' - Finalizando envio dos emails');
         return 0;
     }

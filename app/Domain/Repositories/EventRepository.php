@@ -59,9 +59,18 @@ class EventRepository extends RepositoryAbstract
     {
         return $this->createModel()
             ->where('final_date', '<', now('America/Manaus'))
-            ->where('email_sent', 0)
+            ->where('email_sent', false)
             ->get()
             ->first()
             ?->uuid;
+    }
+
+    public function changeSentMail(string $eventUuid)
+    {
+        return $this->createModel()
+            ->where('uuid', $eventUuid)
+            ->update([
+                'email_sent' => true,
+            ]);
     }
 }
