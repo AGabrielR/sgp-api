@@ -68,7 +68,7 @@
         <p>Olá, {{ $user->name }}!</p>
 
         <p>Estamos felizes em tê-lo(a) conosco para este evento. Na data da feira, pedimos que acesse o nosso site:</p>
-        <p><a href="https://ifmscx.pro.br" target="_blank">https://ifmscx.pro.br</a></p>
+        <p><a href="http://ifmscx.pro.br" target="_blank">http://ifmscx.pro.br</a></p>
 
         <p>Utilize as seguintes credenciais para acessar o sistema:</p>
         <div class="credentials">
