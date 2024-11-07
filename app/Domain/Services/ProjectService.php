@@ -366,7 +366,7 @@ class ProjectService
             'title' => 'Melhor projeto de nível fundamental:',
         ];
 
-        $projects = array_merge($this->projectRepository
+        $projects = array_merge($projects, $this->projectRepository
             ->getBestProjectsByTeachingLevel(
                 ProjectTeachingLevelEnum::ELEMENTARY_SCHOOL,
                 $eventUuid,
