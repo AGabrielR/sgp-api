@@ -75,4 +75,10 @@ class EventService
             'permissions' => $permissionsArrayFormatted,
         ];
     }
+
+    public function getLastEventUuidSendMail(): ?string
+    {
+        return $this->eventRepository
+            ->getLastEventUuidSendMail();
+    }
 }

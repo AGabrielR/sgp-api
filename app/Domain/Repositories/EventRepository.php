@@ -54,4 +54,14 @@ class EventRepository extends RepositoryAbstract
         DB::table('criterion_event')
             ->insert($values);
     }
+
+    public function getLastEventUuidSendMail(): ?string
+    {
+        $this->createModel()
+            ->where('final_date', '<', now('America/Manaus'))
+            ->where('email_sent', 0)
+            ->get()
+            ->first
+            ?->uuid;
+    }
 }

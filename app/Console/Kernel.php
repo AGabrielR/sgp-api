@@ -12,8 +12,11 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        $schedule->command('sgp:send-feedback-mail-command')
+            ->timezone('America/Manaus') // Horário de Manaus (Amazonas)
+            ->dailyAt('17:00');
     }
+
 
     /**
      * Register the commands for the application.

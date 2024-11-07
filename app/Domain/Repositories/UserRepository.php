@@ -110,4 +110,21 @@ class UserRepository extends RepositoryAbstract
 
         return $query->paginate($filters->get('per_page', 15), $filters->get('page', 1));
     }
+
+    public function getUsersEvaluatedByEvent(string $eventUuid): Collection
+    {
+        return $this->createModel()
+            ->select('*')
+            ->whereExists(function ($query) use ($eventUuid) {
+                $query->select(DB::raw(1))
+                    ->from('evaluations')
+                    ->join('projects', 'projects.uuid', 'evaluations.project_uuid')
+                    ->whereRaw('created_by = users.uuid')
+                    ->where('evaluations.active', 1)
+                    ->where('projects.event_uuid', $eventUuid)
+                    ->groupBy('evaluations.project_uuid')
+                ;
+            })
+            ->get();
+    }
 }

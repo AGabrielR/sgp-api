@@ -201,4 +201,10 @@ class UserService
 
         return $user;
     }
+
+    public function getUsersEvaluatedByEvent(string $eventUuid): Collection
+    {
+        return $this->userRepository
+            ->getUsersEvaluatedByEvent($eventUuid);
+    }
 }
