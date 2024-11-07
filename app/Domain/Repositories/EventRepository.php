@@ -58,7 +58,7 @@ class EventRepository extends RepositoryAbstract
     public function getLastEventUuidSendMail(): ?string
     {
         return $this->createModel()
-            ->where('final_date', '<', now('America/Manaus'))
+            ->where('start_date', '<', now('America/Manaus'))
             ->where('email_sent', false)
             ->get()
             ->first()
