@@ -27,19 +27,25 @@ class EvaluatorImport
         $formattedToInsert = [];
 
         foreach ($data as $row) {
-            $knowledgeAreasArray = explode(', ', $row['areas']);
+            $knowledgeAreasArray = explode(', ', $row['Área']);
 
             $knowledgeAreas = array_map(function ($value) {
-                return KnowledgeAreasEnum::findByName($value)?->value;
+                $prefix = explode(' - ', $value)[1];
+                return KnowledgeAreasEnum::findByPrefix($prefix)?->value;
             }, $knowledgeAreasArray);
 
+            //Ajustando caso específico que me procurou
+            if ($row['E-mail'] == 'avaliador@example.com') {
+                $knowledgeAreas = KnowledgeAreasEnum::values();
+            }
+
             $formattedToInsert[] = [
-                'name'           => mb_strtoupper($row['nome']),
-                'email'          => $row['email'],
-                'password'       => substr(unmask($row['cpf']), 0, 4),
+                'name'           => mb_strtoupper($row['Nome']),
+                'email'          => $row['E-mail'],
+                'password'       => substr(unmask($row['CPF']), 0, 4),
                 'knowledgeAreas' => $knowledgeAreas,
-                'contact'        => unmask($row['telefone']),
-                'document'       => unmask($row['cpf']),
+                'contact'        => unmask($row['Telefone']),
+                'document'       => unmask($row['CPF']),
             ];
         }
 
