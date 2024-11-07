@@ -29,16 +29,17 @@ class FindUserByUuidResource extends JsonResource
         }
 
         return [
-            'uuid'          => $this->uuid,
-            'name'          => $this->name,
-            'email'         => $this->email,
-            'contact'       => $this->contact,
-            'document'      => $this->document,
-            'created_at'    => $this->created_at?->toDateTimeString(),
-            'updated_at'    => $this->updated_at?->toDateTimeString(),
-            'events'        => $event,
-            'knowledgeArea' => $this->knowledgeAreas,
-            'role'         => [
+            'uuid'            => $this->uuid,
+            'name'            => $this->name,
+            'email'           => $this->email,
+            'contact'         => $this->contact,
+            'document'        => $this->document,
+            'created_at'      => $this->created_at?->toDateTimeString(),
+            'updated_at'      => $this->updated_at?->toDateTimeString(),
+            'events'          => $event,
+            'knowledge_areas' => $this->knowledgeAreas,
+            'is_approved'     => $this->is_approved,
+            'role'            => [
                 'uuid'       => $this->role->uuid,
                 'name'       => $this->role->name,
                 'searchable' => $this->role->searchable,
