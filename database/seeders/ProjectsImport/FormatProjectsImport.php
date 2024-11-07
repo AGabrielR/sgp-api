@@ -53,7 +53,7 @@ class FormatProjectsImport
             $coAdvisorProfessorName = $row['Coorientador'];
             $coAdvisorProfessorMail = $row['E-mail Coorientador'];
 
-            $location = strpos($row['SALA'], '55') ? str_replace('55', '45', $row['SALA']) : $row['SALA'];
+            $location = str_replace('55', '45', $row['SALA']);
 
             $formatted[] = [
                 'title'                     => trim(mb_strtoupper($row['Título'])),
@@ -71,7 +71,7 @@ class FormatProjectsImport
                 'knowledge_area_id'         => $knowledgeArea->value,
                 'project_category_id'       => $projectCategory->value,
                 'project_teaching_level_id' => $teachingLevel->value,
-                'location'                  => $location,
+                'location'                  => $row['SALA'],
             ];
         }
 
