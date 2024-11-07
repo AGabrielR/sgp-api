@@ -11,14 +11,14 @@ class FindUserByUuidResource extends JsonResource
 {
     public function toArray(Request $request)
     {
-        foreach ($this->events as &$event) {
+        /*foreach ($this->events as &$event) {
             $event = [
                 'uuid'         => $event->uuid,
                 'description'  => $event->description,
                 'initial_date' => Carbon::createFromFormat('Y-m-d H:i:s', $event->initial_date)->toDateTimeString(),
                 'final_date'   => Carbon::createFromFormat('Y-m-d H:i:s', $event->final_date)->toDateTimeString(),
             ];
-        }
+        }*/
 
         foreach ($this->knowledgeAreas as $key => $knowledgeArea) {
             $this->knowledgeAreas[$key] = [
@@ -36,7 +36,7 @@ class FindUserByUuidResource extends JsonResource
             'document'        => $this->document,
             'created_at'      => $this->created_at?->toDateTimeString(),
             'updated_at'      => $this->updated_at?->toDateTimeString(),
-            'events'          => $event,
+//            'events'          => $event,
             'knowledge_areas' => $this->knowledgeAreas,
             'is_approved'     => $this->is_approved,
             'role'            => [

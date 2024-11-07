@@ -58,8 +58,7 @@ class UserRepository extends RepositoryAbstract
         return $this->createModel()
             ->select('*')
             ->with([
-                'knowledgeArea',
-                'events',
+                'knowledgeAreas',
                 'role',
                 'role.permissions',
             ])
