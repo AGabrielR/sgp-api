@@ -137,6 +137,7 @@ class EvaluationRepository extends RepositoryAbstract
 
     public function changeUserApprove(string $userUuid, bool $approvedChange = true, bool $isApproved = false): void
     {
+        /** @var ProjectRepository $projectRepository */
         $projectRepository = app(ProjectRepository::class);
         $projectsEvaluated = $this->createModel()
             ->where('created_by', $userUuid)

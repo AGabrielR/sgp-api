@@ -349,6 +349,7 @@ class ProjectController extends Controller
     public function exportRanking(): JsonResponse
     {
         try {
+            /** @var BestProjectsExport $projectsExport */
             $projectsExport = app(BestProjectsExport::class);
             $data['url']    = $projectsExport->generateDataAndExport();
             return $this->buildSuccessResponse(__('message.project.exported'), $data);
@@ -370,6 +371,7 @@ class ProjectController extends Controller
     public function exportEvaluators(): JsonResponse
     {
         try {
+            /** @var EvaluatorsExport $evaluatorsExport */
             $evaluatorsExport = app(EvaluatorsExport::class);
             $data['url']    = $evaluatorsExport->generateDataAndExport();
             return $this->buildSuccessResponse(__('message.evaluator.exported'), $data);

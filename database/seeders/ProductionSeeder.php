@@ -20,19 +20,19 @@ use Illuminate\Database\Seeder;
 class ProductionSeeder extends Seeder
 {
     private array $seeders = [
-//        RoleSeeder::class,
-//        UserSeeder::class,
-//        ModuleSeeder::class,
-//        PermissionSeeder::class,
-//        EventSeeder::class,
- //       RolePermissionSeeder::class,
-  //      KnowledgeAreaSeeder::class,
-   //     ProjectTeachingLevelSeeder::class,
-   //     ProjectCategorySeeder::class,
-   //     CriterionSeeder::class,
-   //     SubCriterionSeeder::class,
+       RoleSeeder::class,
+       UserSeeder::class,
+       ModuleSeeder::class,
+       PermissionSeeder::class,
+       EventSeeder::class,
+       RolePermissionSeeder::class,
+       KnowledgeAreaSeeder::class,
+       ProjectTeachingLevelSeeder::class,
+       ProjectCategorySeeder::class,
+       CriterionSeeder::class,
+       SubCriterionSeeder::class,
         ProjectSeeder::class,
-   //     EvaluatorsSeeder::class,
+       EvaluatorsSeeder::class,
     ];
 
     public function run()

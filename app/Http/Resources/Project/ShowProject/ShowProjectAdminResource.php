@@ -12,6 +12,7 @@ class ShowProjectAdminResource extends ShowProjectResource
     {
         $resource = parent::toArray($request);
 
+        /** @var EvaluationRepository $evaluationRepository */
         $evaluationRepository = app(EvaluationRepository::class);
 
         $evaluationsFormatted = [];

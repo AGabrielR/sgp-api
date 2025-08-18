@@ -11,10 +11,13 @@ class ProjectSeeder extends Seeder
 {
     public function run(): void
     {
+        /** @var FormatProjectsImport $formatProjectsImport */
         $formatProjectsImport = app(FormatProjectsImport::class);
         $projects             = $formatProjectsImport->format();
 
+        /** @var ProjectService $projectService */
         $projectService    = app(ProjectService::class);
+        /** @var ProjectRepository $projectRepository */
         $projectRepository = app(ProjectRepository::class);
 
         foreach ($projects as $project) {

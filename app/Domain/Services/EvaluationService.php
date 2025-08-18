@@ -33,7 +33,7 @@ class EvaluationService
             throw new NotFoundHttpException(__('exception.project.not_found'));
         }
 
-/*        if (config('app.env', 'production') == 'production') {
+        if (App::isProduction()) {
             $validationCode = $data['validationCode'];
 
             $validationCodeVerify = generateValidationCode($project->project_code);
@@ -41,7 +41,7 @@ class EvaluationService
                 throw new UnauthorizedHttpException('', __('exception.project.validation_code_invalid'));
             }
         }
-*/
+
         $knowledgeAreas = Arr::map($userSession['knowledgeAreas'], function ($value) {
             return $value['id'];
         });

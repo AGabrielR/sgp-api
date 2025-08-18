@@ -88,7 +88,7 @@ class UserService
             $attributes['temporary_password'] = true;
         }
 
-        $approvedChanged = $user->is_approved == $attributes['is_approved'];
+        $approvedChanged = ! $user->is_approved == $attributes['is_approved'];
 
         $user->fill($attributes)->save();
 

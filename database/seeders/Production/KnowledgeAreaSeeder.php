@@ -22,6 +22,7 @@ class KnowledgeAreaSeeder extends Seeder
                     ],
                 );
 
+            /** @var ProjectRepository $projectRepository */
             $projectRepository = app(ProjectRepository::class);
 
             $projectsEvent = $projectRepository->findBy('event_uuid', '6e54a1a8-99ec-45a1-9c9e-61c01f89117b');
