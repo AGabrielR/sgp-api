@@ -7,8 +7,8 @@ if [ ! -f .env ]; then
     DB_PASSWORD=$(openssl rand -base64 16)
     REDIS_PASSWORD=$(openssl rand -base64 16)
 
-    sed -i "s/^DB_PASSWORD=.*/DB_PASSWORD=${DB_PASSWORD}/" .env
-    sed -i "s/^REDIS_PASSWORD=.*/REDIS_PASSWORD=${REDIS_PASSWORD}/" .env
+    sed -i "s|^DB_PASSWORD=.*|DB_PASSWORD=${DB_PASSWORD}|" .env
+    sed -i "s|^REDIS_PASSWORD=.*|REDIS_PASSWORD=${REDIS_PASSWORD}|" .env
 
     echo "Senhas geradas para DB e Redis"
 else
