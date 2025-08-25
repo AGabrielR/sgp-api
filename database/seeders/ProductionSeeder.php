@@ -31,7 +31,7 @@ class ProductionSeeder extends Seeder
        ProjectCategorySeeder::class,
        CriterionSeeder::class,
        SubCriterionSeeder::class,
-        ProjectSeeder::class,
+       ProjectSeeder::class,
        EvaluatorsSeeder::class,
     ];
 

@@ -35,14 +35,34 @@ alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'
 echo "Iniciando containers em segundo plano"
 ./vendor/bin/sail up -d
 
-echo "Executando migrations"
-./vendor/bin/sail artisan migrate
+export $(grep -v '^#' .env | xargs)
 
-echo "Executando seeders"
-./vendor/bin/sail artisan db:seed --class=ProductionSeeder
+echo "Aguardando MySQL iniciar..."
+until ./vendor/bin/sail exec -T mysql mysqladmin ping -h"127.0.0.1" -u"$DB_USERNAME" -p"$DB_PASSWORD" --silent; do
+    sleep 2
+done
+echo "MySQL está pronto!"
 
-echo "Parando containers temporários"
-./vendor/bin/sail down
+SQL_DIR="./docker/mysql"
+if ls "$SQL_DIR"/*.sql >/dev/null 2>&1; then
+    echo "Arquivos .sql encontrados, importando..."
+    for sql_file in "$SQL_DIR"/*.sql; do
+        echo "Importando $sql_file ..."
 
-echo "Iniciando ambiente normalmente"
-./vendor/bin/sail up
+        ./vendor/bin/sail cp "$sql_file" mysql:/tmp/dump.sql
+
+        ./vendor/bin/sail exec -T mysql bash -c "export MYSQL_PWD='$DB_PASSWORD'; mysql -u'$DB_USERNAME' '$DB_DATABASE' < /tmp/dump.sql"
+
+        ./vendor/bin/sail exec -T mysql rm /tmp/dump.sql
+    done
+    echo "Importação concluída."
+else
+    echo "Nenhum arquivo .sql encontrado"
+fi
+
+
+echo "Rodando migrations"
+./vendor/bin/sail artisan migrate --force
+
+echo "Rodando seeders"
+./vendor/bin/sail artisan db:seed --class=ProductionSeeder --force
