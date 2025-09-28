@@ -102,11 +102,11 @@ class ProjectService
         return $this->projectRepository->create([
             'project_code'              => $attributes['project_code'],
             'title'                     => mb_strtoupper($attributes['title'], 'UTF-8'),
-            //            'institution'               => $attributes['institution'],
+            'institution'               => $attributes['institution'] ?? '',
             'location'                  => $attributes['location'] ?? '',
             'advisor_professor_uuid'    => $advisorProfessorModel->uuid,
             'co_advisor_professor_uuid' => $coAdvisorProfessorModel->uuid,
-            //            'students_name'             => $attributes['students_name'],
+            'students_name'             => $attributes['students_name'],
             'event_uuid'                => $attributes['event_uuid'],
             'knowledge_area_id'         => $attributes['knowledge_area_id'],
             'project_category_id'       => $attributes['project_category_id'],
@@ -180,11 +180,11 @@ class ProjectService
 
         return $this->projectRepository->update($project, [
             'title'                     => mb_strtoupper($attributes['title'], 'UTF-8'),
-            //            'institution'               => $attributes['institution'],
+            'institution'               => $attributes['institution'] ?? '',
             'location'                  => $attributes['location'] ?? '',
             'advisor_professor_uuid'    => $advisorProfessorModel->uuid,
             'co_advisor_professor_uuid' => $coAdvisorProfessorModel->uuid,
-            //            'students_name'             => $attributes['students_name'],
+            'students_name'             => $attributes['students_name'],
             'event_uuid'                => $attributes['event_uuid'],
             'knowledge_area_id'         => $attributes['knowledge_area_id'],
             'project_category_id'       => $attributes['project_category_id'],
