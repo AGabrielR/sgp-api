@@ -157,9 +157,9 @@ class ProjectRepository extends RepositoryAbstract
             ->slice(0,5);
     }
 
-    public function listForAdmins(string $eventUuid): Builder
+    public function listForAdmins(?string $eventUuid = null): Builder
     {
-        return $this->createModel()
+        $builder = $this->createModel()
             ->select([
                 'projects.*',
                 'project_categories.description as category_description',
@@ -169,10 +169,15 @@ class ProjectRepository extends RepositoryAbstract
             ->join('project_categories', 'projects.project_category_id', 'project_categories.id')
             ->join('project_teaching_level', 'projects.project_teaching_level_id', 'project_teaching_level.id')
             ->join('knowledge_areas', 'projects.knowledge_area_id', 'knowledge_areas.id')
-            ->whereRelation('event', 'uuid', $eventUuid)
             ->orderBy('evaluations_quantity', 'DESC')
             ->orderBy(DB::raw('length(project_code)'), 'ASC')
             ->orderBy('project_code', 'ASC');
+
+        if ($eventUuid) {
+            $builder->whereRelation('event', 'uuid', $eventUuid);
+        }
+
+        return $builder;
     }
 
     public function show(string $projectUuid, string $eventUuid, bool $isAdmin = false): Builder

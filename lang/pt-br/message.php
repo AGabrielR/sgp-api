@@ -8,6 +8,7 @@ return [
     'event'          => [
         'created' => 'Evento criado!',
         'listed'  => 'Eventos listados!',
+        'updated' => 'Evento atualizado.',
     ],
     'knowledge_area' => [
         'created' => 'Área de conhecimento criada!',

@@ -13,7 +13,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         $schedule->command('sgp:send-feedback-mail-command')
-            ->timezone('America/Manaus') // Horário de Manaus (Amazonas)
+            ->timezone('America/Manaus')
             ->dailyAt('17:00');
     }
 

@@ -27,7 +27,7 @@ endpoints:
         name: validationCode
         description: ''
         required: true
-        example: explicabo
+        example: nihil
         type: string
         custom: []
       project_uuid:
@@ -67,7 +67,7 @@ endpoints:
         type: string
         custom: []
     cleanBodyParameters:
-      validationCode: explicabo
+      validationCode: nihil
       project_uuid: 9a24b77b-3915-421a-9a38-64e6c87debf2
       evaluations:
         -
@@ -92,7 +92,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 8163VdfP6bZagkvEDea4c5h'
+      - 'Bearer k1865vZeaDfPd3Vh6gaEc4b'
     controller: null
     method: null
     route: null
@@ -148,7 +148,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer gca6fP1E6hkba8deV3Z4vD5'
+      - 'Bearer EaD66b15g3kZ8eaVdcvP4fh'
     controller: null
     method: null
     route: null

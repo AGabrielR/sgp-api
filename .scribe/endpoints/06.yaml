@@ -164,7 +164,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 6gZbhP8daD4Eave1f56kcV3'
+      - 'Bearer dP16bVa4g6Zehc58fk3EavD'
     controller: null
     method: null
     route: null
@@ -231,7 +231,7 @@ endpoints:
         description: 'Áreas de Conhecimento do usuário que deseja alterar.'
         required: true
         example:
-          - 8
+          - 19
         type: 'integer[]'
         custom: []
     cleanBodyParameters:
@@ -241,7 +241,7 @@ endpoints:
       document: '12345678910'
       password: password_test@123
       knowledge_areas:
-        - 8
+        - 19
     fileParameters: []
     responses:
       -
@@ -289,7 +289,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer V8f1va365Pe64EZDcakgbdh'
+      - 'Bearer P41D38dZgcveaE6Vabh6kf5'
     controller: null
     method: null
     route: null
@@ -407,7 +407,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 6EPa6gZD4ch3fk58bvd1Vae'
+      - 'Bearer 51a66kZ4cbvaVP38ehgdEfD'
     controller: null
     method: null
     route: null
@@ -434,11 +434,11 @@ endpoints:
         name: uuid
         description: ''
         required: true
-        example: 880c3315-c1ba-3a10-83a8-7f6a16e8c104
+        example: e31110dd-3dd7-310b-b42c-3e27bb364eba
         type: string
         custom: []
     cleanUrlParameters:
-      uuid: 880c3315-c1ba-3a10-83a8-7f6a16e8c104
+      uuid: e31110dd-3dd7-310b-b42c-3e27bb364eba
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -587,7 +587,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer g4vcV6ZEkab85P1Da6dhfe3'
+      - 'Bearer f61Dvachk8EbagPVeZd4653'
     controller: null
     method: null
     route: null

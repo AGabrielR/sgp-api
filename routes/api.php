@@ -28,6 +28,7 @@ Route::middleware('auth:api')->group(function () {
         Route::post('/', [EventController::class, 'create'])->name('event.create')->middleware('permission:events.create');
         Route::get('/', [EventController::class, 'listUserEvents'])->name('event.list-user-events');
         Route::post('/savePermissions', [AuthController::class, 'savePermissionsByEvent'])->name('event.save-permissions');
+        Route::put('/{uuid}', [EventController::class, 'update'])->name('event.update')->middleware('permission:events.update');
     });
 
     Route::prefix('/knowledgeArea')->group(function () {

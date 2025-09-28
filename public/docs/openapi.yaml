@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: 'Sistema de Avaliação de Feiras'
+  title: Laravel
   description: 'Documentação da API de Avaliação de Projetos e Gerenciamento de Feiras de Ciências'
   version: 1.0.0
 servers:
@@ -127,7 +127,7 @@ paths:
                   type: array
                   description: 'Áreas de Conhecimento do usuário que deseja alterar.'
                   example:
-                    - 17
+                    - 14
                   items:
                     type: integer
               required:
@@ -618,7 +618,7 @@ paths:
                 validationCode:
                   type: string
                   description: ''
-                  example: explicabo
+                  example: nihil
                 project_uuid:
                   type: string
                   description: 'Uuid do projeto o qual vai ser avaliado.'
@@ -852,6 +852,111 @@ paths:
                           example: 99fba26a-229b-466c-a2f5-8847784c3e5f
       tags:
         - Event
+  '/api/event/{uuid}':
+    put:
+      summary: Update
+      operationId: update
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Evento atualizado.'
+                  data:
+                    uuid: 9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2
+                    description: 'FECITECX 2025'
+                    period:
+                      initial_date: '03/10/2025 08:00:00'
+                      final_date: '03/10/2025 17:00:00'
+                properties:
+                  message:
+                    type: string
+                    example: 'Evento atualizado.'
+                  data:
+                    type: object
+                    properties:
+                      uuid:
+                        type: string
+                        example: 9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2
+                      description:
+                        type: string
+                        example: 'FECITECX 2025'
+                      period:
+                        type: object
+                        properties:
+                          initial_date:
+                            type: string
+                            example: '03/10/2025 08:00:00'
+                          final_date:
+                            type: string
+                            example: '03/10/2025 17:00:00'
+        422:
+          description: 'Erro de validação'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Falha ao validar os campos'
+                  validation_error: 'Data do início do evento não confere com o formato Y-m-d H:i:s.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Falha ao validar os campos'
+                  validation_error:
+                    type: string
+                    example: 'Data do início do evento não confere com o formato Y-m-d H:i:s.'
+      tags:
+        - Event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                uuid:
+                  type: string
+                  description: validation.uuid.
+                  example: 4871a61c-3122-3d71-9efe-fa5b42125d8c
+                description:
+                  type: string
+                  description: 'Descrição ou nome do Evento.'
+                  example: 'FECITECX 2025'
+                initial_date:
+                  type: string
+                  description: 'Data de início do Evento em formato yyyy-mm-dd hh:ii:ss'
+                  example: '2025-10-03 08:00:00'
+                final_date:
+                  type: string
+                  description: 'Data de término do Evento em formato yyyy-mm-dd hh:ii:ss.'
+                  example: '2025-10-03 17:00:00'
+              required:
+                - uuid
+                - description
+                - initial_date
+                - final_date
+    parameters:
+      -
+        in: path
+        name: uuid
+        description: 'Uuid do evento:'
+        example: 9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2
+        required: true
+        schema:
+          type: string
   /api/knowledgeArea:
     get:
       summary: List
@@ -1056,13 +1161,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 17
+                    - 14
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 53812ee9-c196-3bae-bf8a-74cdaed0c8db
+                  example: 98520afa-44c1-329b-8db8-035070811bd3
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -1108,7 +1213,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 15
+                    - 13
                   items:
                     type: integer
               required:
@@ -1156,7 +1261,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 6
+                    - 17
                   items:
                     type: integer
               required:
@@ -1166,7 +1271,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: e008b114-b465-3faa-a9ba-5173ac968a82
+        example: e4b3be73-a442-336b-a12a-cb1928924fe4
         required: true
         schema:
           type: string
@@ -2270,7 +2375,7 @@ paths:
                   type: array
                   description: 'Áreas de Conhecimento do usuário que deseja alterar.'
                   example:
-                    - 8
+                    - 19
                   items:
                     type: integer
               required:

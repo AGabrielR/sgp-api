@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Domain\Services\EventService;
 use App\Http\Requests\Event\CreateEventRequest;
+use App\Http\Requests\Event\UpdateEventRequest;
 use App\Http\Resources\Event\CreateEventResource;
 use App\Http\Resources\Event\ListUserEventsResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * @group Event
@@ -91,5 +93,47 @@ class EventController extends Controller
         }
 
         return $this->buildSuccessResponse(__('message.event.listed'), ListUserEventsResource::collection($events));
+    }
+
+
+    /**
+     * Update
+     *
+     * @urlParam uuid string required Uuid do evento: Example: 9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2
+     * @bodyParam description string required Descrição ou nome do Evento. Example: FECITECX 2025
+     * @bodyParam initial_date string required Data de início do Evento em formato yyyy-mm-dd hh:ii:ss Example: 2025-10-03 08:00:00
+     * @bodyParam final_date string required Data de término do Evento em formato yyyy-mm-dd hh:ii:ss. Example: 2025-10-03 17:00:00
+     *
+     * @response 200 {
+     *          "message": "Evento atualizado.",
+     *          "data": {
+     *              "uuid": "9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2",
+     *              "description": "FECITECX 2025",
+     *              "period": {
+     *                  "initial_date": "03/10/2025 08:00:00",
+     *                  "final_date": "03/10/2025 17:00:00"
+     *              }
+     *          }
+     *      }
+     *
+     * @response status=422 scenario="Erro de validação"
+     * {
+     *      "message": "Falha ao validar os campos",
+     *      "validation_error": "Data do início do evento não confere com o formato Y-m-d H:i:s."
+     * }
+     */
+    public function update(UpdateEventRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+
+        try {
+            $event = $this->eventService->update($data);
+        } catch (NotFoundHttpException $exception) {
+            return $this->buildErrorResponse($exception->getMessage(), HttpResponse::HTTP_NOT_FOUND);
+        } catch (\Exception $exception) {
+            return $this->buildErrorResponse($exception->getMessage(), HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
+        }
+
+        return $this->buildSuccessResponse(__('message.event.updated'), new CreateEventResource($event));
     }
 }

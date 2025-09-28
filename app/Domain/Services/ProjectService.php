@@ -226,7 +226,11 @@ class ProjectService
     public function list(?int $perPage = 15, ?int $page = 1): LengthAwarePaginator|Collection
     {
         $userSession    = getRedisSession();
-        $eventUuid      = $userSession['event']['event_uuid'];
+        $eventUuid      = null;
+        
+        if (array_key_exists('event', $userSession)) {
+            $eventUuid  = $userSession['event']['event_uuid'];
+        }
         $knowledgeAreas = $userSession['knowledgeAreas'];
 
         $knowledgeAreas = array_map(function ($value) {

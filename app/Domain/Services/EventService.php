@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Redis;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
 class EventService
@@ -27,6 +28,21 @@ class EventService
 
         $this->eventRepository->saveKnowledgeAreasToEvent($event->uuid);
         $this->eventRepository->saveCriterionToEvent($event->uuid);
+
+        return $event;
+    }
+
+    public function update(array $attributes): Model
+    {
+        $event = $this->eventRepository->findOneBy('uuid', $attributes['uuid']);
+
+        if (! $event) {
+            throw new NotFoundHttpException(__('exception.event.not_found'));
+        }
+
+        $event->fill($attributes);
+
+        $event->save();
 
         return $event;
     }

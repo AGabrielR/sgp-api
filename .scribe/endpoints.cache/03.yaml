@@ -89,7 +89,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 68b31EvhZfV6aegD54Pkcda'
+      - 'Bearer aDdhgcZbe6V43v68akfP51E'
     controller: null
     method: null
     route: null
@@ -148,7 +148,110 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ZdVkD6avagfb86P1h43ce5E'
+      - 'Bearer hPdf3aVgc8E6bDak415eZv6'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - PUT
+    uri: 'api/event/{uuid}'
+    metadata:
+      groupName: Event
+      groupDescription: |-
+
+        APIs for Events
+      subgroup: ''
+      subgroupDescription: ''
+      title: Update
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      uuid:
+        name: uuid
+        description: 'Uuid do evento:'
+        required: true
+        example: 9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2
+        type: string
+        custom: []
+    cleanUrlParameters:
+      uuid: 9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      uuid:
+        name: uuid
+        description: validation.uuid.
+        required: true
+        example: 4871a61c-3122-3d71-9efe-fa5b42125d8c
+        type: string
+        custom: []
+      description:
+        name: description
+        description: 'Descrição ou nome do Evento.'
+        required: true
+        example: 'FECITECX 2025'
+        type: string
+        custom: []
+      initial_date:
+        name: initial_date
+        description: 'Data de início do Evento em formato yyyy-mm-dd hh:ii:ss'
+        required: true
+        example: '2025-10-03 08:00:00'
+        type: string
+        custom: []
+      final_date:
+        name: final_date
+        description: 'Data de término do Evento em formato yyyy-mm-dd hh:ii:ss.'
+        required: true
+        example: '2025-10-03 17:00:00'
+        type: string
+        custom: []
+    cleanBodyParameters:
+      uuid: 4871a61c-3122-3d71-9efe-fa5b42125d8c
+      description: 'FECITECX 2025'
+      initial_date: '2025-10-03 08:00:00'
+      final_date: '2025-10-03 17:00:00'
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+                   "message": "Evento atualizado.",
+                   "data": {
+                       "uuid": "9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2",
+                       "description": "FECITECX 2025",
+                       "period": {
+                           "initial_date": "03/10/2025 08:00:00",
+                           "final_date": "03/10/2025 17:00:00"
+                       }
+                   }
+               }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 422
+        content: |-
+          {
+               "message": "Falha ao validar os campos",
+               "validation_error": "Data do início do evento não confere com o formato Y-m-d H:i:s."
+          }
+        headers: []
+        description: 'Erro de validação'
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer cVaafZbP5dE136heDk68v4g'
     controller: null
     method: null
     route: null

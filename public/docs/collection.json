@@ -9,8 +9,8 @@
         }
     ],
     "info": {
-        "name": "Sistema de Avalia\u00e7\u00e3o de Feiras",
-        "_postman_id": "6f4d335d-a2b7-439d-9541-a0f25c24eaf4",
+        "name": "Laravel",
+        "_postman_id": "7b8edd44-d726-4bde-9af6-da3e2ccf74f9",
         "description": "Documenta\u00e7\u00e3o da API de Avalia\u00e7\u00e3o de Projetos e Gerenciamento de Feiras de Ci\u00eancias",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -41,7 +41,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"Avaliador Teste\",\"email\":\"test@example.com\",\"contact\":\"67999999999\",\"document\":\"12345678910\",\"password\":\"password_test@123\",\"confirm_password\":\"password_test@123\",\"knowledge_areas\":[17]}"
+                            "raw": "{\"name\":\"Avaliador Teste\",\"email\":\"test@example.com\",\"contact\":\"67999999999\",\"document\":\"12345678910\",\"password\":\"password_test@123\",\"confirm_password\":\"password_test@123\",\"knowledge_areas\":[14]}"
                         },
                         "description": "",
                         "auth": {
@@ -364,7 +364,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"validationCode\":\"explicabo\",\"project_uuid\":\"9a24b77b-3915-421a-9a38-64e6c87debf2\",\"evaluations\":[{\"sub_criterion_id\":1,\"score\":9.75}],\"validation_code\":\"d2c2e\"}"
+                            "raw": "{\"validationCode\":\"nihil\",\"project_uuid\":\"9a24b77b-3915-421a-9a38-64e6c87debf2\",\"evaluations\":[{\"sub_criterion_id\":1,\"score\":9.75}],\"validation_code\":\"d2c2e\"}"
                         },
                         "description": ""
                     },
@@ -503,6 +503,55 @@
                             "name": ""
                         }
                     ]
+                },
+                {
+                    "name": "Update",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/event\/:uuid",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/event\/:uuid",
+                            "variable": [
+                                {
+                                    "id": "uuid",
+                                    "key": "uuid",
+                                    "value": "9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2",
+                                    "description": "Uuid do evento:"
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"uuid\":\"4871a61c-3122-3d71-9efe-fa5b42125d8c\",\"description\":\"FECITECX 2025\",\"initial_date\":\"2025-10-03 08:00:00\",\"final_date\":\"2025-10-03 17:00:00\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n         \"message\": \"Evento atualizado.\",\n         \"data\": {\n             \"uuid\": \"9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2\",\n             \"description\": \"FECITECX 2025\",\n             \"period\": {\n                 \"initial_date\": \"03\/10\/2025 08:00:00\",\n                 \"final_date\": \"03\/10\/2025 17:00:00\"\n             }\n         }\n     }",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\n     \"message\": \"Falha ao validar os campos\",\n     \"validation_error\": \"Data do in\u00edcio do evento n\u00e3o confere com o formato Y-m-d H:i:s.\"\n}",
+                            "name": "Erro de valida\u00e7\u00e3o"
+                        }
+                    ]
                 }
             ]
         },
@@ -605,7 +654,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[17],\"event_uuid\":\"53812ee9-c196-3bae-bf8a-74cdaed0c8db\"}"
+                            "raw": "{\"area_ids\":[14],\"event_uuid\":\"98520afa-44c1-329b-8db8-035070811bd3\"}"
                         },
                         "description": "Apenas adiciona ao evento, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no evento, apenas ignora"
                     },
@@ -640,7 +689,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[15]}"
+                            "raw": "{\"area_ids\":[13]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio logado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -665,7 +714,7 @@
                                 {
                                     "id": "user_uuid",
                                     "key": "user_uuid",
-                                    "value": "e008b114-b465-3faa-a9ba-5173ac968a82",
+                                    "value": "e4b3be73-a442-336b-a12a-cb1928924fe4",
                                     "description": ""
                                 }
                             ]
@@ -683,7 +732,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"area_ids\":[6]}"
+                            "raw": "{\"area_ids\":[17]}"
                         },
                         "description": "Apenas adiciona ao usu\u00e1rio especificado, n\u00e3o remove as que j\u00e1 est\u00e3o atreladas. Se j\u00e1 est\u00e1 no usu\u00e1rio, apenas ignora"
                     },
@@ -1124,7 +1173,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"Avaliador Teste\",\"email\":\"test@example.com\",\"contact\":\"67999999999\",\"document\":\"12345678910\",\"password\":\"password_test@123\",\"knowledge_areas\":[8]}"
+                            "raw": "{\"name\":\"Avaliador Teste\",\"email\":\"test@example.com\",\"contact\":\"67999999999\",\"document\":\"12345678910\",\"password\":\"password_test@123\",\"knowledge_areas\":[19]}"
                         },
                         "description": ""
                     },
@@ -1201,7 +1250,7 @@
                                 {
                                     "id": "uuid",
                                     "key": "uuid",
-                                    "value": "880c3315-c1ba-3a10-83a8-7f6a16e8c104",
+                                    "value": "e31110dd-3dd7-310b-b42c-3e27bb364eba",
                                     "description": ""
                                 }
                             ]

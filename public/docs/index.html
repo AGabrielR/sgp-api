@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <title>Sistema de Avaliação de Feiras Documentation</title>
+    <title>Laravel Documentation</title>
 
     <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
 
@@ -125,6 +125,9 @@
                                                                                 <li class="tocify-item level-2" data-unique="event-GETapi-event">
                                 <a href="#event-GETapi-event">List</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="event-PUTapi-event--uuid-">
+                                <a href="#event-PUTapi-event--uuid-">Update</a>
+                            </li>
                                                                         </ul>
                             </ul>
                     <ul id="tocify-header-knowledgearea" class="tocify-header">
@@ -208,7 +211,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 6, 2024</li>
+        <li>Last updated: September 28, 2025</li>
     </ul>
 </div>
 
@@ -257,7 +260,7 @@ You can switch the language used with the tabs at the top right (or from the nav
     \"password\": \"password_test@123\",
     \"confirm_password\": \"password_test@123\",
     \"knowledge_areas\": [
-        17
+        14
     ]
 }"
 </code></pre></div>
@@ -281,7 +284,7 @@ let body = {
     "password": "password_test@123",
     "confirm_password": "password_test@123",
     "knowledge_areas": [
-        17
+        14
     ]
 };
 
@@ -1522,7 +1525,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"validationCode\": \"explicabo\",
+    \"validationCode\": \"nihil\",
     \"project_uuid\": \"9a24b77b-3915-421a-9a38-64e6c87debf2\",
     \"evaluations\": [
         {
@@ -1547,7 +1550,7 @@ const headers = {
 };
 
 let body = {
-    "validationCode": "explicabo",
+    "validationCode": "nihil",
     "project_uuid": "9a24b77b-3915-421a-9a38-64e6c87debf2",
     "evaluations": [
         {
@@ -1674,10 +1677,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="validationCode"                data-endpoint="POSTapi-evaluation"
-               value="explicabo"
+               value="nihil"
                data-component="body">
     <br>
-<p>Example: <code>explicabo</code></p>
+<p>Example: <code>nihil</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>project_uuid</code></b>&nbsp;&nbsp;
@@ -2259,6 +2262,227 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                 </form>
 
+                    <h2 id="event-PUTapi-event--uuid-">Update</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-PUTapi-event--uuid-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "http://localhost:8080/api/event/9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"uuid\": \"4871a61c-3122-3d71-9efe-fa5b42125d8c\",
+    \"description\": \"FECITECX 2025\",
+    \"initial_date\": \"2025-10-03 08:00:00\",
+    \"final_date\": \"2025-10-03 17:00:00\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8080/api/event/9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "uuid": "4871a61c-3122-3d71-9efe-fa5b42125d8c",
+    "description": "FECITECX 2025",
+    "initial_date": "2025-10-03 08:00:00",
+    "final_date": "2025-10-03 17:00:00"
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-event--uuid-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Evento atualizado.&quot;,
+    &quot;data&quot;: {
+        &quot;uuid&quot;: &quot;9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2&quot;,
+        &quot;description&quot;: &quot;FECITECX 2025&quot;,
+        &quot;period&quot;: {
+            &quot;initial_date&quot;: &quot;03/10/2025 08:00:00&quot;,
+            &quot;final_date&quot;: &quot;03/10/2025 17:00:00&quot;
+        }
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (422, Erro de validação):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Falha ao validar os campos&quot;,
+    &quot;validation_error&quot;: &quot;Data do in&iacute;cio do evento n&atilde;o confere com o formato Y-m-d H:i:s.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-PUTapi-event--uuid-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-event--uuid-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-event--uuid-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-event--uuid-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-event--uuid-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-event--uuid-" data-method="PUT"
+      data-path="api/event/{uuid}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-event--uuid-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-event--uuid-"
+                    onclick="tryItOut('PUTapi-event--uuid-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-event--uuid-"
+                    onclick="cancelTryOut('PUTapi-event--uuid-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-event--uuid-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/event/{uuid}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-event--uuid-"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-event--uuid-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-event--uuid-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>uuid</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="uuid"                data-endpoint="PUTapi-event--uuid-"
+               value="9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2"
+               data-component="url">
+    <br>
+<p>Uuid do evento: Example: <code>9d5cfbeb-ff2c-423e-bdb6-5d8291d6c7e2</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>uuid</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="uuid"                data-endpoint="PUTapi-event--uuid-"
+               value="4871a61c-3122-3d71-9efe-fa5b42125d8c"
+               data-component="body">
+    <br>
+<p>validation.uuid. Example: <code>4871a61c-3122-3d71-9efe-fa5b42125d8c</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="PUTapi-event--uuid-"
+               value="FECITECX 2025"
+               data-component="body">
+    <br>
+<p>Descrição ou nome do Evento. Example: <code>FECITECX 2025</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>initial_date</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="initial_date"                data-endpoint="PUTapi-event--uuid-"
+               value="2025-10-03 08:00:00"
+               data-component="body">
+    <br>
+<p>Data de início do Evento em formato yyyy-mm-dd hh:ii:ss Example: <code>2025-10-03 08:00:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>final_date</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="final_date"                data-endpoint="PUTapi-event--uuid-"
+               value="2025-10-03 17:00:00"
+               data-component="body">
+    <br>
+<p>Data de término do Evento em formato yyyy-mm-dd hh:ii:ss. Example: <code>2025-10-03 17:00:00</code></p>
+        </div>
+        </form>
+
                 <h1 id="knowledgearea">KnowledgeArea</h1>
 
     
@@ -2621,9 +2845,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        17
+        14
     ],
-    \"event_uuid\": \"53812ee9-c196-3bae-bf8a-74cdaed0c8db\"
+    \"event_uuid\": \"98520afa-44c1-329b-8db8-035070811bd3\"
 }"
 </code></pre></div>
 
@@ -2641,9 +2865,9 @@ const headers = {
 
 let body = {
     "area_ids": [
-        17
+        14
     ],
-    "event_uuid": "53812ee9-c196-3bae-bf8a-74cdaed0c8db"
+    "event_uuid": "98520afa-44c1-329b-8db8-035070811bd3"
 };
 
 fetch(url, {
@@ -2766,10 +2990,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="event_uuid"                data-endpoint="POSTapi-knowledgeArea-syncEvent"
-               value="53812ee9-c196-3bae-bf8a-74cdaed0c8db"
+               value="98520afa-44c1-329b-8db8-035070811bd3"
                data-component="body">
     <br>
-<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>53812ee9-c196-3bae-bf8a-74cdaed0c8db</code></p>
+<p>optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a Example: <code>98520afa-44c1-329b-8db8-035070811bd3</code></p>
         </div>
         </form>
 
@@ -2793,7 +3017,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        15
+        13
     ]
 }"
 </code></pre></div>
@@ -2812,7 +3036,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        15
+        13
     ]
 };
 
@@ -2946,13 +3170,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8080/api/knowledgeArea/syncUser/e008b114-b465-3faa-a9ba-5173ac968a82" \
+    "http://localhost:8080/api/knowledgeArea/syncUser/e4b3be73-a442-336b-a12a-cb1928924fe4" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"area_ids\": [
-        6
+        17
     ]
 }"
 </code></pre></div>
@@ -2960,7 +3184,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8080/api/knowledgeArea/syncUser/e008b114-b465-3faa-a9ba-5173ac968a82"
+    "http://localhost:8080/api/knowledgeArea/syncUser/e4b3be73-a442-336b-a12a-cb1928924fe4"
 );
 
 const headers = {
@@ -2971,7 +3195,7 @@ const headers = {
 
 let body = {
     "area_ids": [
-        6
+        17
     ]
 };
 
@@ -3082,10 +3306,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="user_uuid"                data-endpoint="PUTapi-knowledgeArea-syncUser--user_uuid-"
-               value="e008b114-b465-3faa-a9ba-5173ac968a82"
+               value="e4b3be73-a442-336b-a12a-cb1928924fe4"
                data-component="url">
     <br>
-<p>Example: <code>e008b114-b465-3faa-a9ba-5173ac968a82</code></p>
+<p>Example: <code>e4b3be73-a442-336b-a12a-cb1928924fe4</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -5002,7 +5226,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"document\": \"12345678910\",
     \"password\": \"password_test@123\",
     \"knowledge_areas\": [
-        8
+        19
     ]
 }"
 </code></pre></div>
@@ -5026,7 +5250,7 @@ let body = {
     "document": "12345678910",
     "password": "password_test@123",
     "knowledge_areas": [
-        8
+        19
     ]
 };
 
@@ -5456,7 +5680,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8080/api/user/880c3315-c1ba-3a10-83a8-7f6a16e8c104" \
+    "http://localhost:8080/api/user/e31110dd-3dd7-310b-b42c-3e27bb364eba" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -5479,7 +5703,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8080/api/user/880c3315-c1ba-3a10-83a8-7f6a16e8c104"
+    "http://localhost:8080/api/user/e31110dd-3dd7-310b-b42c-3e27bb364eba"
 );
 
 const headers = {
@@ -5668,10 +5892,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="uuid"                data-endpoint="PUTapi-user--uuid-"
-               value="880c3315-c1ba-3a10-83a8-7f6a16e8c104"
+               value="e31110dd-3dd7-310b-b42c-3e27bb364eba"
                data-component="url">
     <br>
-<p>Example: <code>880c3315-c1ba-3a10-83a8-7f6a16e8c104</code></p>
+<p>Example: <code>e31110dd-3dd7-310b-b42c-3e27bb364eba</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">

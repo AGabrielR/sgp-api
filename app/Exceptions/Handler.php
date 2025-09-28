@@ -30,13 +30,17 @@ class Handler extends ExceptionHandler
     public function register(): void
     {
         $this->reportable(function (Throwable $e) {
-            //
+            Log::error($e->getMessage(), [
+                'exception' => $e,
+                'url'       => request()->fullUrl(),
+                'user_id'   => auth()?->user()?->uuid,
+            ]);
         });
+
     }
 
     public function render($request, Throwable $e)
     {
-        Log::error($e->getMessage());
         if ($e instanceof NotFoundHttpException) {
             return response()->json(
                 [
