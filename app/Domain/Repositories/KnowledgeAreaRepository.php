@@ -37,7 +37,7 @@ class KnowledgeAreaRepository extends RepositoryAbstract
         }
 
         DB::table('user_knowledge_areas')
-            ->where('user_uuid')
+            ->where('user_uuid', $userUuid)
             ->delete();
 
         DB::table('user_knowledge_areas')
