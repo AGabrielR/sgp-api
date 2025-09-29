@@ -4,6 +4,7 @@ namespace App\Domain\Repositories;
 
 use App\Domain\Enum\KnowledgeAreasEnum;
 use App\Models\KnowledgeArea;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 class KnowledgeAreaRepository extends RepositoryAbstract
@@ -25,23 +26,13 @@ class KnowledgeAreaRepository extends RepositoryAbstract
             ->insertOrIgnore($syncsToInsert);
     }
 
-    public function syncForUser(array $knowledgeAreaIds, string $userUuid): void
+     public function syncForUser(array $knowledgeAreaIds, string $userUuid): void
     {
-        $syncsToInsert = [];
+        $knowledgeAreas = KnowledgeArea::whereIn('id', $knowledgeAreaIds)->get();
 
-        foreach ($knowledgeAreaIds as &$knowledgeAreaId) {
-            $syncsToInsert[] = [
-                'user_uuid'        => $userUuid,
-                'knowledge_area_id' => $knowledgeAreaId,
-            ];
-        }
+        $user = User::where('uuid', $userUuid)->firstOrFail();
 
-        DB::table('user_knowledge_areas')
-            ->where('user_uuid', $userUuid)
-            ->delete();
-
-        DB::table('user_knowledge_areas')
-            ->insertOrIgnore($syncsToInsert);
+        $user->knowledgeAreas()->sync($knowledgeAreas->pluck('id')->all());
     }
 
     public function getLastInserted(int|KnowledgeAreasEnum $knowledgeArea, string $eventUuid): int
