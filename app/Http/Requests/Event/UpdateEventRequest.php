@@ -19,8 +19,8 @@ class UpdateEventRequest extends FormRequestAbstract
         return [
             'uuid'         => 'required|uuid|exists:events,uuid',
             'description'  => 'required|string',
-            'initial_date' => 'required|date|date_format:Y-m-d H:i:s',
-            'final_date'   => 'required|date|date_format:Y-m-d H:i:s',
+            'initial_date' => 'required|date_format:Y-m-d H:i:s',
+            'final_date'   => 'required|date_format:Y-m-d H:i:s',
         ];
     }
 

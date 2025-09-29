@@ -10,8 +10,8 @@ class CreateEventRequest extends FormRequestAbstract
     {
         return [
             'description'  => 'required|string',
-            'initial_date' => 'required|date|date_format:Y-m-d',
-            'final_date'   => 'required|date|date_format:Y-m-d',
+            'initial_date' => 'required|date_format:Y-m-d H:i:s',
+            'final_date'   => 'required|date_format:Y-m-d H:i:s',
         ];
     }
 
