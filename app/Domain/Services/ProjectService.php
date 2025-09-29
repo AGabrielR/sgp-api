@@ -120,6 +120,12 @@ class ProjectService
 
         $knowledgeArea = KnowledgeAreasEnum::tryFrom($attributes['knowledge_area_id']);
 
+        if (!array_key_exists('project_code', $attributes)) {
+            $lastInserted               = $this->knowledgeAreaRepository->getLastInserted($attributes['knowledge_area_id'], $attributes['event_uuid']) + 1;
+            $attributes['project_code'] = $knowledgeArea->prefix() . '-' . $lastInserted;
+            $this->knowledgeAreaRepository->incrementLastInserted($attributes['knowledge_area_id'], $attributes['event_uuid']);
+        }
+
         if (array_key_exists('project_code', $attributes) && $this->projectRepository->existsProjectByCodeAndEvent($attributes['project_code'], $attributes['event_uuid'])) {
             throw new UnprocessableEntityHttpException(__('exception.project.already_exists_code', [
                 'code' => $attributes['project_code'],

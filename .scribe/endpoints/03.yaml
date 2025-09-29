@@ -87,7 +87,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer aDdhgcZbe6V43v68akfP51E'
+      - 'Bearer f486ahk1EDeZvb5g63aVdcP'
     controller: null
     method: null
     route: null
@@ -146,7 +146,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer hPdf3aVgc8E6bDak415eZv6'
+      - 'Bearer E4v31Vabafked66hg8Pc5ZD'
     controller: null
     method: null
     route: null
@@ -187,7 +187,7 @@ endpoints:
         name: uuid
         description: validation.uuid.
         required: true
-        example: 4871a61c-3122-3d71-9efe-fa5b42125d8c
+        example: 299c45cb-9c66-305c-bb75-102aa0ac44cd
         type: string
         custom: []
       description:
@@ -212,7 +212,7 @@ endpoints:
         type: string
         custom: []
     cleanBodyParameters:
-      uuid: 4871a61c-3122-3d71-9efe-fa5b42125d8c
+      uuid: 299c45cb-9c66-305c-bb75-102aa0ac44cd
       description: 'FECITECX 2025'
       initial_date: '2025-10-03 08:00:00'
       final_date: '2025-10-03 17:00:00'
@@ -249,7 +249,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer cVaafZbP5dE136heDk68v4g'
+      - 'Bearer 6kh1EgeDZ8ca3f465bdvPaV'
     controller: null
     method: null
     route: null

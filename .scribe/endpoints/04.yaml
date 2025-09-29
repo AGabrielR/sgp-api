@@ -115,7 +115,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 8fa3daE6cV61h54DePZvgkb'
+      - 'Bearer P4cZDfVa6dgae6h8k53bE1v'
     controller: null
     method: null
     route: null
@@ -207,6 +207,13 @@ endpoints:
         example: 'FEC - Fundação Educacional de Coxim'
         type: string
         custom: []
+      location:
+        name: location
+        description: ''
+        required: false
+        example: veniam
+        type: string
+        custom: []
       project_teaching_level_id:
         name: project_teaching_level_id
         description: 'Nível de ensino do projeto.'
@@ -257,6 +264,7 @@ endpoints:
         name: 'Antonio Gabriel'
         email: antonio@teste.com
       institution: 'FEC - Fundação Educacional de Coxim'
+      location: veniam
       project_teaching_level_id: 1
       students_name:
         - 'Aluno de teste primeiro'
@@ -316,7 +324,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ZVEDbc3haekvfa8g4d5P661'
+      - 'Bearer EgfZPhkVaD4adb66c8ev135'
     controller: null
     method: null
     route: null
@@ -406,7 +414,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer gdkc8DPab3a61fh4VE6v5eZ'
+      - 'Bearer aEh46PVb5cfd6g1vZ3eD8ka'
     controller: null
     method: null
     route: null
@@ -461,7 +469,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer DZaE5vP6b4c8gkfhe3V1da6'
+      - 'Bearer a6Pg1D6fhvbaZ3k8EVe4d5c'
     controller: null
     method: null
     route: null
@@ -516,7 +524,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer d5cf6ahgEvVeZb8aD3P4k61'
+      - 'Bearer 85vaD416Eage3d6bhkZfVPc'
     controller: null
     method: null
     route: null
@@ -643,7 +651,232 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 48ab63hZ5ck6dgaEv1PeVfD'
+      - 'Bearer 8V4Pcv6Ebk3d6Zf5Daghea1'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - PUT
+    uri: 'api/project/{project_uuid}'
+    metadata:
+      groupName: Project
+      groupDescription: |-
+
+        APIs for Projects
+      subgroup: ''
+      subgroupDescription: ''
+      title: Update
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      project_uuid:
+        name: project_uuid
+        description: ''
+        required: true
+        example: 9cc22645-bd8a-34e6-9745-f8627c8300e4
+        type: string
+        custom: []
+    cleanUrlParameters:
+      project_uuid: 9cc22645-bd8a-34e6-9745-f8627c8300e4
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      uuid:
+        name: uuid
+        description: validation.uuid.
+        required: true
+        example: f67c8ce2-940a-3279-adaa-83d0851867ac
+        type: string
+        custom: []
+      project_code:
+        name: project_code
+        description: 'Código do projeto.'
+        required: false
+        example: MDIS-1
+        type: string
+        custom: []
+      title:
+        name: title
+        description: 'Título do Projeto.'
+        required: true
+        example: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+        type: string
+        custom: []
+      advisor_professor:
+        name: advisor_professor
+        description: 'Informações do professor orientador'
+        required: true
+        example: []
+        type: object
+        custom: []
+      advisor_professor.name:
+        name: advisor_professor.name
+        description: 'Nome do professor orientador.'
+        required: true
+        example: 'Kauana Santos de Lima Cipriano'
+        type: string
+        custom: []
+      advisor_professor.email:
+        name: advisor_professor.email
+        description: 'Email do professor orientador.'
+        required: true
+        example: kauana@teste.com
+        type: string
+        custom: []
+      co_advisor_professor:
+        name: co_advisor_professor
+        description: 'optional Informações do professor co-orientador (caso haja, se não, não precisa enviar)'
+        required: false
+        example: []
+        type: object
+        custom: []
+      co_advisor_professor.name:
+        name: co_advisor_professor.name
+        description: 'Nome do professor co-orientador.'
+        required: true
+        example: 'Antonio Gabriel'
+        type: string
+        custom: []
+      co_advisor_professor.email:
+        name: co_advisor_professor.email
+        description: 'Email do professor co-orientador.'
+        required: true
+        example: antonio@teste.com
+        type: string
+        custom: []
+      institution:
+        name: institution
+        description: 'Nome da instituição dos alunos e professor do projeto.'
+        required: true
+        example: 'FEC - Fundação Educacional de Coxim'
+        type: string
+        custom: []
+      location:
+        name: location
+        description: ''
+        required: false
+        example: quia
+        type: string
+        custom: []
+      project_teaching_level_id:
+        name: project_teaching_level_id
+        description: 'Nível de ensino do projeto.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+      students_name:
+        name: students_name
+        description: 'Array com os nomes dos estudantes.'
+        required: true
+        example:
+          - 'Aluno de teste primeiro'
+          - 'Aluno de teste segundo'
+          - 'Aluno de teste terceiro'
+          - 'Aluno de teste quarto'
+          - 'Aluno de teste quinto'
+        type: 'string[]'
+        custom: []
+      event_uuid:
+        name: event_uuid
+        description: 'Uuid do evento selecionado.'
+        required: true
+        example: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
+        type: string
+        custom: []
+      knowledge_area_id:
+        name: knowledge_area_id
+        description: 'Id da área de conhecimento do projeto.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+      project_category_id:
+        name: project_category_id
+        description: 'Id da categoria do projeto.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    cleanBodyParameters:
+      uuid: f67c8ce2-940a-3279-adaa-83d0851867ac
+      project_code: MDIS-1
+      title: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+      advisor_professor:
+        name: 'Kauana Santos de Lima Cipriano'
+        email: kauana@teste.com
+      co_advisor_professor:
+        name: 'Antonio Gabriel'
+        email: antonio@teste.com
+      institution: 'FEC - Fundação Educacional de Coxim'
+      location: quia
+      project_teaching_level_id: 1
+      students_name:
+        - 'Aluno de teste primeiro'
+        - 'Aluno de teste segundo'
+        - 'Aluno de teste terceiro'
+        - 'Aluno de teste quarto'
+        - 'Aluno de teste quinto'
+      event_uuid: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
+      knowledge_area_id: 1
+      project_category_id: 1
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Projeto atualizado no sistema!",
+               "data": {
+                   "uuid": "9a1cd24f-2ac3-4b94-b42d-7586e683a40d",
+                   "code": "MDIS-1",
+                   "title": "DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS",
+                   "institution": "FEC - Fundação Educacional de Coxim",
+                   "advisor_professor": {
+                       "uuid": "9a1cd1bc-dcb6-4404-a7c4-c75bf9a062d2",
+                       "name": "Kauana Santos de Lima Cipriano",
+                       "email": "kauana@teste.com"
+                   },
+                   "students": [
+                       "Aluno de teste primeiro",
+                       "Aluno de teste segundo",
+                       "Aluno de teste terceiro",
+                       "Aluno de teste quarto",
+                       "Aluno de teste quinto"
+                   ],
+                   "event": {
+                       "uuid": "6e54a1a8-99ec-45a1-9c9e-61c01f89117b",
+                       "description": "Fecitecx 2023"
+                   },
+                   "category": {
+                       "id": 1,
+                       "description": "Pesquisa Científica"
+                   },
+                   "teaching_level": {
+                       "id": 1,
+                       "description": "Ensino Fundamental"
+                   },
+                   "knowledge_area": {
+                       "id": 5,
+                       "description": "Multidisciplinar"
+                   }
+               }
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer PkEabv61Ve4g3fhc5D8Zad6'
     controller: null
     method: null
     route: null
@@ -691,7 +924,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 84v1cagf5eEV6PDdah36kZb'
+      - 'Bearer ZafE4h3PaV16egD6vcbd8k5'
     controller: null
     method: null
     route: null
@@ -739,7 +972,55 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 16ahkVZ3vcaDe8fE46gPb5d'
+      - 'Bearer ach1bgVkv3Zf46P5d8Eae6D'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - GET
+    uri: api/report/exportBasicInfo
+    metadata:
+      groupName: Project
+      groupDescription: |-
+
+        APIs for Projects
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Export Basic Info'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+               "message": "Classificação de projetos exportada!",
+               "data": {
+                   "url": "http://localhost/public/tmp/export/projects_ranking/projects_ranking_1695952183.csv"
+               }
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer e43fEg6vdVD1aZ56ha8cPkb'
     controller: null
     method: null
     route: null

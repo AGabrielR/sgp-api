@@ -164,7 +164,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer dP16bVa4g6Zehc58fk3EavD'
+      - 'Bearer 6vP36DZh85fEgaVa1d4ckbe'
     controller: null
     method: null
     route: null
@@ -231,7 +231,7 @@ endpoints:
         description: 'Áreas de Conhecimento do usuário que deseja alterar.'
         required: true
         example:
-          - 19
+          - 8
         type: 'integer[]'
         custom: []
     cleanBodyParameters:
@@ -241,7 +241,7 @@ endpoints:
       document: '12345678910'
       password: password_test@123
       knowledge_areas:
-        - 19
+        - 8
     fileParameters: []
     responses:
       -
@@ -289,7 +289,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer P41D38dZgcveaE6Vabh6kf5'
+      - 'Bearer fd6ZcaD514368hEegvbVPka'
     controller: null
     method: null
     route: null
@@ -407,7 +407,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 51a66kZ4cbvaVP38ehgdEfD'
+      - 'Bearer 8v46g1ZhcVeadfa3kP6DE5b'
     controller: null
     method: null
     route: null
@@ -434,11 +434,11 @@ endpoints:
         name: uuid
         description: ''
         required: true
-        example: e31110dd-3dd7-310b-b42c-3e27bb364eba
+        example: 6003aa17-0ae8-3e7b-8b98-703d4b834779
         type: string
         custom: []
     cleanUrlParameters:
-      uuid: e31110dd-3dd7-310b-b42c-3e27bb364eba
+      uuid: 6003aa17-0ae8-3e7b-8b98-703d4b834779
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -498,7 +498,7 @@ endpoints:
         name: is_approved
         description: ''
         required: true
-        example: true
+        example: false
         type: boolean
         custom: []
     cleanBodyParameters:
@@ -512,7 +512,7 @@ endpoints:
         - 2
         - 3
       change_password: true
-      is_approved: true
+      is_approved: false
     fileParameters: []
     responses:
       -
@@ -587,7 +587,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer f61Dvachk8EbagPVeZd4653'
+      - 'Bearer bZa3Vfhgc6aEke85vP614Dd'
     controller: null
     method: null
     route: null

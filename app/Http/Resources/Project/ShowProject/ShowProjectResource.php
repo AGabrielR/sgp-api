@@ -14,8 +14,14 @@ class ShowProjectResource extends JsonResource
             'code'                 => $this->project_code,
             'title'                => $this->title,
             'location'             => $this->location,
-            'advisor_professor'    => $this->advisorProfessor->name,
-            'co_advisor_professor' => $this->coAdvisorProfessor->name,
+            'advisor_professor'    => [
+                'name'  => $this->advisorProfessor->name,
+                'email' => $this->advisorProfessor->email,
+            ],
+            'co_advisor_professor' => [
+                'name'  => $this->coAdvisorProfessor->name,
+                'email' => $this->coAdvisorProfessor->email,
+            ],
             'institution'          => $this->institution,
             'teaching_level'       => $this->project_teaching_level_id->name(),
             'students_name'        => $this->students_name,

@@ -127,7 +127,7 @@ paths:
                   type: array
                   description: 'Áreas de Conhecimento do usuário que deseja alterar.'
                   example:
-                    - 14
+                    - 4
                   items:
                     type: integer
               required:
@@ -618,7 +618,7 @@ paths:
                 validationCode:
                   type: string
                   description: ''
-                  example: nihil
+                  example: dolores
                 project_uuid:
                   type: string
                   description: 'Uuid do projeto o qual vai ser avaliado.'
@@ -930,7 +930,7 @@ paths:
                 uuid:
                   type: string
                   description: validation.uuid.
-                  example: 4871a61c-3122-3d71-9efe-fa5b42125d8c
+                  example: 299c45cb-9c66-305c-bb75-102aa0ac44cd
                 description:
                   type: string
                   description: 'Descrição ou nome do Evento.'
@@ -1161,13 +1161,13 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 14
+                    - 2
                   items:
                     type: integer
                 event_uuid:
                   type: string
                   description: 'optional Uuid do evento. Caso não venha, utiliza o da sessão. Example 9a1442dc-72fd-442d-8e2e-3ad5b685607a'
-                  example: 98520afa-44c1-329b-8db8-035070811bd3
+                  example: 776dfd06-8219-301e-ab61-3f66ae0c54a7
               required:
                 - area_ids
   /api/knowledgeArea/syncUser:
@@ -1213,7 +1213,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 13
+                    - 7
                   items:
                     type: integer
               required:
@@ -1261,7 +1261,7 @@ paths:
                   type: array
                   description: 'Array com os ids das áreas a serem adicionadas. Example 1'
                   example:
-                    - 17
+                    - 14
                   items:
                     type: integer
               required:
@@ -1271,7 +1271,7 @@ paths:
         in: path
         name: user_uuid
         description: ''
-        example: e4b3be73-a442-336b-a12a-cb1928924fe4
+        example: 090a5e86-8059-3ea1-85ea-73469b9ca5d8
         required: true
         schema:
           type: string
@@ -1520,6 +1520,10 @@ paths:
                   type: string
                   description: 'Nome da instituição dos alunos e professor do projeto.'
                   example: 'FEC - Fundação Educacional de Coxim'
+                location:
+                  type: string
+                  description: ''
+                  example: veniam
                 project_teaching_level_id:
                   type: integer
                   description: 'Nível de ensino do projeto.'
@@ -1876,6 +1880,223 @@ paths:
                         example: 'Pesquisa Científica'
       tags:
         - Project
+    put:
+      summary: Update
+      operationId: update
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Projeto atualizado no sistema!'
+                  data:
+                    uuid: 9a1cd24f-2ac3-4b94-b42d-7586e683a40d
+                    code: MDIS-1
+                    title: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+                    institution: 'FEC - Fundação Educacional de Coxim'
+                    advisor_professor:
+                      uuid: 9a1cd1bc-dcb6-4404-a7c4-c75bf9a062d2
+                      name: 'Kauana Santos de Lima Cipriano'
+                      email: kauana@teste.com
+                    students:
+                      - 'Aluno de teste primeiro'
+                      - 'Aluno de teste segundo'
+                      - 'Aluno de teste terceiro'
+                      - 'Aluno de teste quarto'
+                      - 'Aluno de teste quinto'
+                    event:
+                      uuid: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
+                      description: 'Fecitecx 2023'
+                    category:
+                      id: 1
+                      description: 'Pesquisa Científica'
+                    teaching_level:
+                      id: 1
+                      description: 'Ensino Fundamental'
+                    knowledge_area:
+                      id: 5
+                      description: Multidisciplinar
+                properties:
+                  message:
+                    type: string
+                    example: 'Projeto atualizado no sistema!'
+                  data:
+                    type: object
+                    properties:
+                      uuid:
+                        type: string
+                        example: 9a1cd24f-2ac3-4b94-b42d-7586e683a40d
+                      code:
+                        type: string
+                        example: MDIS-1
+                      title:
+                        type: string
+                        example: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+                      institution:
+                        type: string
+                        example: 'FEC - Fundação Educacional de Coxim'
+                      advisor_professor:
+                        type: object
+                        properties:
+                          uuid:
+                            type: string
+                            example: 9a1cd1bc-dcb6-4404-a7c4-c75bf9a062d2
+                          name:
+                            type: string
+                            example: 'Kauana Santos de Lima Cipriano'
+                          email:
+                            type: string
+                            example: kauana@teste.com
+                      students:
+                        type: array
+                        example:
+                          - 'Aluno de teste primeiro'
+                          - 'Aluno de teste segundo'
+                          - 'Aluno de teste terceiro'
+                          - 'Aluno de teste quarto'
+                          - 'Aluno de teste quinto'
+                        items:
+                          type: string
+                      event:
+                        type: object
+                        properties:
+                          uuid:
+                            type: string
+                            example: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
+                          description:
+                            type: string
+                            example: 'Fecitecx 2023'
+                      category:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          description:
+                            type: string
+                            example: 'Pesquisa Científica'
+                      teaching_level:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          description:
+                            type: string
+                            example: 'Ensino Fundamental'
+                      knowledge_area:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 5
+                          description:
+                            type: string
+                            example: Multidisciplinar
+      tags:
+        - Project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                uuid:
+                  type: string
+                  description: validation.uuid.
+                  example: f67c8ce2-940a-3279-adaa-83d0851867ac
+                project_code:
+                  type: string
+                  description: 'Código do projeto.'
+                  example: MDIS-1
+                title:
+                  type: string
+                  description: 'Título do Projeto.'
+                  example: 'DESENVOLVIMENTO DE CALCULADORA EM PYTHON PARA CÁLCULOS TOPOGRÁFICOS'
+                advisor_professor:
+                  type: object
+                  description: 'Informações do professor orientador'
+                  example: []
+                  properties:
+                    name:
+                      type: string
+                      description: 'Nome do professor orientador.'
+                      example: 'Kauana Santos de Lima Cipriano'
+                    email:
+                      type: string
+                      description: 'Email do professor orientador.'
+                      example: kauana@teste.com
+                co_advisor_professor:
+                  type: object
+                  description: 'optional Informações do professor co-orientador (caso haja, se não, não precisa enviar)'
+                  example: []
+                  properties:
+                    name:
+                      type: string
+                      description: 'Nome do professor co-orientador.'
+                      example: 'Antonio Gabriel'
+                    email:
+                      type: string
+                      description: 'Email do professor co-orientador.'
+                      example: antonio@teste.com
+                institution:
+                  type: string
+                  description: 'Nome da instituição dos alunos e professor do projeto.'
+                  example: 'FEC - Fundação Educacional de Coxim'
+                location:
+                  type: string
+                  description: ''
+                  example: quia
+                project_teaching_level_id:
+                  type: integer
+                  description: 'Nível de ensino do projeto.'
+                  example: 1
+                students_name:
+                  type: array
+                  description: 'Array com os nomes dos estudantes.'
+                  example:
+                    - 'Aluno de teste primeiro'
+                    - 'Aluno de teste segundo'
+                    - 'Aluno de teste terceiro'
+                    - 'Aluno de teste quarto'
+                    - 'Aluno de teste quinto'
+                  items:
+                    type: string
+                event_uuid:
+                  type: string
+                  description: 'Uuid do evento selecionado.'
+                  example: 6e54a1a8-99ec-45a1-9c9e-61c01f89117b
+                knowledge_area_id:
+                  type: integer
+                  description: 'Id da área de conhecimento do projeto.'
+                  example: 1
+                project_category_id:
+                  type: integer
+                  description: 'Id da categoria do projeto.'
+                  example: 1
+              required:
+                - uuid
+                - title
+                - advisor_professor
+                - institution
+                - project_teaching_level_id
+                - students_name
+                - event_uuid
+                - knowledge_area_id
+                - project_category_id
     parameters:
       -
         in: path
@@ -1925,6 +2146,42 @@ paths:
     get:
       summary: 'Export Evaluators'
       operationId: exportEvaluators
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Classificação de projetos exportada!'
+                  data:
+                    url: 'http://localhost/public/tmp/export/projects_ranking/projects_ranking_1695952183.csv'
+                properties:
+                  message:
+                    type: string
+                    example: 'Classificação de projetos exportada!'
+                  data:
+                    type: object
+                    properties:
+                      url:
+                        type: string
+                        example: 'http://localhost/public/tmp/export/projects_ranking/projects_ranking_1695952183.csv'
+      tags:
+        - Project
+  /api/report/exportBasicInfo:
+    get:
+      summary: 'Export Basic Info'
+      operationId: exportBasicInfo
       description: ''
       parameters:
         -
@@ -2375,7 +2632,7 @@ paths:
                   type: array
                   description: 'Áreas de Conhecimento do usuário que deseja alterar.'
                   example:
-                    - 19
+                    - 8
                   items:
                     type: integer
               required:
@@ -2645,7 +2902,7 @@ paths:
                 is_approved:
                   type: boolean
                   description: ''
-                  example: true
+                  example: false
               required:
                 - uuid
                 - name

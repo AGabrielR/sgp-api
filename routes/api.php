@@ -49,6 +49,7 @@ Route::middleware('auth:api')->group(function () {
             Route::get('/', [ProjectCategoryController::class, 'list'])->name('project-category.list');
         });
         Route::get('/{project_uuid}', [ProjectController::class, 'showProject'])->name('project.show')->middleware('permission:evaluations.create');
+        Route::put('/{project_uuid}', [ProjectController::class, 'update'])->name('project.update')->middleware('permission:projects.create');
     });
 
     Route::prefix('/evaluation')->group(function () {
@@ -59,6 +60,7 @@ Route::middleware('auth:api')->group(function () {
     Route::prefix('/report')->group(function () {
         Route::get('/exportRanking', [ProjectController::class, 'exportRanking'])->name('report.export-ranking')->middleware('permission:reports.access');
         Route::get('/exportEvaluators', [ProjectController::class, 'exportEvaluators'])->name('report.export-evaluators')->middleware('permission:reports.access');
+        Route::get('/exportBasicInfo', [ProjectController::class, 'exportBasicInfo'])->name('report.export-basic-info')->middleware('permission:reports.access');
     });
 
     Route::prefix('/user')->group(function () {

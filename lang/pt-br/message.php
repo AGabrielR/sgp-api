@@ -18,6 +18,7 @@ return [
     'project'        => [
         'created'        => 'Projeto inserido no sistema!',
         'listed'         => 'Projetos Listados!',
+        'updated'        => 'Projeto atualizado no sistema!',
         'found'          => 'Projeto encontrado!',
         'teaching_level' => [
             'listed' => 'Níveis de conhecimento listados!',

@@ -16,12 +16,6 @@ class CreateProjectRequest extends FormRequestAbstract
         $knowledgeArea      = $request->input('knowledge_area_id');
         $knowledgeAreas     = KnowledgeArea::all();
         $codePrefixesString = $knowledgeAreas->where('id', $knowledgeArea)->first()?->prefix;
-        $teachingLevel    = $request->input('project_teaching_level_id');
-
-        $isHighSchoolProject = ProjectTeachingLevelEnum::tryFrom($teachingLevel) === ProjectTeachingLevelEnum::HIGH_SCHOOL;
-
-        $maxStudents = $isHighSchoolProject ? 3 : 5;
-
         $request->mergeIfMissing([
             'co_advisor_professor' => $request->input('advisor_professor'),
         ]);
@@ -36,12 +30,13 @@ class CreateProjectRequest extends FormRequestAbstract
             'co_advisor_professor.name'  => 'required_with:co_advisor_professor|string',
             'co_advisor_professor.email' => 'required_with:co_advisor_professor|email',
             'institution'                => 'required|string',
+            'location'                   => 'sometimes|string',
             'project_teaching_level_id'  => [
                 'required',
                 'integer',
                 Rule::in(ProjectTeachingLevelEnum::values()),
             ],
-            'students_name'              => 'required|array|max:' . $maxStudents,
+            'students_name'              => 'required|array',
             'event_uuid'                 => 'sometimes|uuid|exists:events,uuid',
             'knowledge_area_id'          => [
                 'required',
