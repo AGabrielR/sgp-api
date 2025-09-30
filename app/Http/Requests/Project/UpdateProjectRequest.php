@@ -13,7 +13,7 @@ class UpdateProjectRequest extends FormRequestAbstract
 	protected function prepareForValidation()
     {
         $this->merge([
-            'uuid'     => $this->uuid,
+            'uuid'     => $this->project_uuid,
         ]);
     }
 
