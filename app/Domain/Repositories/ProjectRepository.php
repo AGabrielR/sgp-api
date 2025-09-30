@@ -114,7 +114,7 @@ class ProjectRepository extends RepositoryAbstract
 
     public function listForEvaluator(string $userUuid, array $knowledgeAreas, string $eventUuid): Collection
     {
-        $query = $this->createModel()
+        $baseQuery = $this->createModel()
             ->select([
                 'projects.uuid as project_uuid',
                 'projects.location',
@@ -147,14 +147,23 @@ class ProjectRepository extends RepositoryAbstract
                         'knowledge_area_id' => DB::raw('projects.knowledge_area_id'),
                     ]),
             )
-        ->where('evaluations_quantity', '<', DB::raw('event_knowledge_areas.minimum_evaluations'))
-	    ->groupBy('projects.uuid')
-        ->orderBy('projects.evaluations_quantity', 'ASC');
+            ->groupBy('projects.uuid')
+            ->orderBy('projects.evaluations_quantity', 'ASC');
 
-        return $query
+        $withFilter = (clone $baseQuery)
+            ->where('evaluations_quantity', '<', DB::raw('event_knowledge_areas.minimum_evaluations'))
             ->get()
             ->shuffle()
-            ->slice(0,5);
+            ->slice(0, 5);
+
+        if ($withFilter->isNotEmpty()) {
+            return $withFilter;
+        }
+
+        return $baseQuery
+            ->get()
+            ->shuffle()
+            ->slice(0, 5);
     }
 
     public function listForAdmins(?string $eventUuid = null): Builder
