@@ -189,7 +189,7 @@ class ProjectService
         }
 
         return $this->projectRepository->update($project, [
-            'project_code'              => $attribudes['project_code'],
+            'project_code'              => $attributes['project_code'],
             'title'                     => mb_strtoupper($attributes['title'], 'UTF-8'),
             'institution'               => $attributes['institution'] ?? '',
             'location'                  => $attributes['location'] ?? '',
