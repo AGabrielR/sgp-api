@@ -212,6 +212,10 @@ class ProjectService
         if (Carbon::createFromFormat('Y-m-d H:i:s', $event->initial_date)->isFuture()) {
             throw new UnauthorizedHttpException('', __('exception.event.hasnt_start'));
         }
+        
+        if (Carbon::createFromFormat('Y-m-d H:i:s', $event->initial_date)->isPast()) {
+            throw new UnauthorizedHttpException('', __('exception.event.finished'));
+        }
 
         $project = $this->projectRepository->findProjectByCodeUuidAndEvent($code, $projectUuid, $eventUuid);
 
