@@ -118,18 +118,25 @@ class ProjectService
     {
         $attributes['event_uuid'] = $attributes['event_uuid'] ?? getRedisSession()['event']['event_uuid'];
 
+        $project = $this->projectRepository
+            ->findProjectByUuidAndEvent($attributes['uuid'], $attributes['event_uuid']);
+
         $knowledgeArea = KnowledgeAreasEnum::tryFrom($attributes['knowledge_area_id']);
 
-        if (!array_key_exists('project_code', $attributes)) {
-            $lastInserted               = $this->knowledgeAreaRepository->getLastInserted($attributes['knowledge_area_id'], $attributes['event_uuid']) + 1;
-            $attributes['project_code'] = $knowledgeArea->prefix() . '-' . $lastInserted;
-            $this->knowledgeAreaRepository->incrementLastInserted($attributes['knowledge_area_id'], $attributes['event_uuid']);
-        }
+        if ($knowledgeArea !== $project->knowledge_area_id) {
+            if (array_key_exists('project_code', $attributes) && $this->projectRepository->existsProjectByCodeAndEvent($attributes['project_code'], $attributes['event_uuid'])) {
+                throw new UnprocessableEntityHttpException(__('exception.project.already_exists_code', [
+                    'code' => $attributes['project_code'],
+                ]));
+            }
 
-        if (array_key_exists('project_code', $attributes) && $this->projectRepository->existsProjectByCodeAndEvent($attributes['project_code'], $attributes['event_uuid'])) {
-            throw new UnprocessableEntityHttpException(__('exception.project.already_exists_code', [
-                'code' => $attributes['project_code'],
-            ]));
+            if (!array_key_exists('project_code', $attributes)) {
+                $lastInserted               = $this->knowledgeAreaRepository->getLastInserted($attributes['knowledge_area_id'], $attributes['event_uuid']) + 1;
+                $attributes['project_code'] = $knowledgeArea->prefix() . '-' . $lastInserted;
+                $this->knowledgeAreaRepository->incrementLastInserted($attributes['knowledge_area_id'], $attributes['event_uuid']);
+            }
+        } else {
+            $attributes['project_code'] = $project->project_code;
         }
 
         $advisorProfessor   = $attributes['advisor_professor'];
@@ -181,10 +188,8 @@ class ProjectService
             );
         }
 
-        $project = $this->projectRepository
-            ->findProjectByUuidAndEvent($attributes['uuid'], $attributes['event_uuid']);
-
         return $this->projectRepository->update($project, [
+            'project_code'              => $attribudes['project_code'],
             'title'                     => mb_strtoupper($attributes['title'], 'UTF-8'),
             'institution'               => $attributes['institution'] ?? '',
             'location'                  => $attributes['location'] ?? '',
