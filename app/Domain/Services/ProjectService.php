@@ -182,7 +182,7 @@ class ProjectService
         }
 
         $project = $this->projectRepository
-            ->findProjectByTitleAndEvent($attributes['title'], $attributes['event_uuid']);
+            ->findProjectByUuidAndEvent($attributes['uuid'], $attributes['event_uuid']);
 
         return $this->projectRepository->update($project, [
             'title'                     => mb_strtoupper($attributes['title'], 'UTF-8'),
