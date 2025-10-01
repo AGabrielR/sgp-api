@@ -20,6 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
+use Illuminate\Support\Facades\DB;
 
 /**
  * @group Project
@@ -97,16 +98,21 @@ class ProjectController extends Controller
     public function create(CreateProjectRequest $request): JsonResponse
     {
         try {
+            DB::beginTransaction();
             $data = $request->validated();
 
             $project = $this->projectService->create($data);
 
+            DB::commit();
             return $this->buildSuccessResponse(__('message.project.created'), new CreateProjectResource($project));
         } catch (UnauthorizedHttpException $exception) {
+            DB::rollback();
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
         } catch (UnprocessableEntityHttpException $exception) {
+            DB::commit();
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
         } catch (\Exception $exception) {
+            DB::commit();
             return $this->buildErrorResponse($exception->getMessage());
         }
     }
@@ -176,16 +182,20 @@ class ProjectController extends Controller
     public function update(UpdateProjectRequest $request): JsonResponse
     {
         try {
+            DB::beginTransaction();
             $data = $request->validated();
 
             $project = $this->projectService->update($data);
-
+            DB::commit();
             return $this->buildSuccessResponse(__('message.project.updated'), new CreateProjectResource($project));
         } catch (UnauthorizedHttpException $exception) {
+            DB::rollback();
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNAUTHORIZED);
         } catch (UnprocessableEntityHttpException $exception) {
+            DB::rollback();
             return $this->buildErrorResponse($exception->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
         } catch (\Exception $exception) {
+            DB::rollback();
             return $this->buildErrorResponse($exception->getMessage());
         }
     }
