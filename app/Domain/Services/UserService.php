@@ -92,8 +92,8 @@ class UserService
 
         $user->fill($attributes)->save();
 
-        if (array_key_exists('knowledge_areas', $attributes) && !empty($attributes['knowledgeAreas'])) {
-            $this->knowledgeAreaRepository->syncForUser($attributes['knowledgeAreas'], $user->uuid);
+        if (array_key_exists('knowledge_areas', $attributes) && !empty($attributes['knowledge_areas'])) {
+            $this->knowledgeAreaRepository->syncForUser($attributes['knowledge_areas'], $user->uuid);
         }
 
         $this->evaluationRepository
