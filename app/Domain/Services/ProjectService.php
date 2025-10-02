@@ -210,12 +210,16 @@ class ProjectService
         $eventUuid   = $userSession['event']['event_uuid'];
         $event       = $this->eventRepository->findOneBy('uuid', $eventUuid);
 
-        if (Carbon::createFromFormat('Y-m-d H:i:s', $event->initial_date)->isFuture()) {
-            throw new UnauthorizedHttpException('', __('exception.event.hasnt_start'));
-        }
-        
-        if (Carbon::createFromFormat('Y-m-d H:i:s', $event->initial_date)->isPast()) {
+        $finalDate = Carbon::createFromFormat('Y-m-d H:i:s', $event->final_date, 'America/Manaus');
+
+        if ($finalDate->isPast()) {
             throw new UnauthorizedHttpException('', __('exception.event.finished'));
+        }
+
+        $initialDate = Carbon::createFromFormat('Y-m-d H:i:s', $event->initial_date, 'America/Manaus');
+
+        if ($initialDate->isFuture()) {
+            throw new UnauthorizedHttpException('', __('exception.event.hasnt_start'));
         }
 
         $project = $this->projectRepository->findProjectByCodeUuidAndEvent($code, $projectUuid, $eventUuid);

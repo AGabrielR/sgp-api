@@ -24,7 +24,7 @@ class EventRepository extends RepositoryAbstract
                 'events.final_date as final_datetime',
             ])
             ->when(getRedisSession()['role']['is_evaluator'], function ($query) {
-                $query->where('final_date', '>=', Carbon::now()->startOfYear()->format('Y-m-d H:i:s'));
+                $query->where('initial_date', '>=', Carbon::now()->startOfYear()->format('Y-m-d H:i:s'));
             })
             ->get();
     }
