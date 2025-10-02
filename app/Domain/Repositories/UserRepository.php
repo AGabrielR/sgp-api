@@ -93,11 +93,7 @@ class UserRepository extends RepositoryAbstract
             ->when(is_null($filters->get('email')) == false,
                 function ($query) use ($filters) {
                     $email = $filters->get('email');
-                    if (strpos('@', $email) === false) {
-                        $email = "%$email%@%";
-                    } else {
-                        $email = "%$email%";
-                    }
+                    $email = "%$email%";
 
                     $query->where('email', 'like', $email);
                 })
