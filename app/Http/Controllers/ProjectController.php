@@ -254,6 +254,20 @@ class ProjectController extends Controller
         }
     }
 
+    public function listEvaluationStarted(): JsonResponse
+    {
+        try {
+            $evaluations = $this->projectService->listEvaluationStarted();
+
+            return $this->buildSuccessResponse(
+                __('message.project.listed'),
+                ListProjectEvaluatorResource::collection($evaluations),
+            );
+        } catch (\Exception $exception) {
+            return $this->buildErrorResponse($exception->getMessage());
+        }
+    }
+
     /**
      * ListProjects
      *

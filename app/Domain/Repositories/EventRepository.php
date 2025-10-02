@@ -6,6 +6,7 @@ use App\Domain\Enum\EvaluationCriterionEnum;
 use App\Domain\Enum\KnowledgeAreasEnum;
 use App\Domain\Enum\RoleEnum;
 use App\Models\Event;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -22,6 +23,9 @@ class EventRepository extends RepositoryAbstract
                 'events.initial_date as initial_datetime',
                 'events.final_date as final_datetime',
             ])
+            ->when(getRedisSession()['role']['is_evaluator'], function ($query) {
+                $query->where('final_date', '>', Carbon::now()->endOfDay()->format('Y-m-d H:i:s'));
+            })
             ->get();
     }
 

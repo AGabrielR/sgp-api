@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
+use App\Models\UserEvaluationStarted;
 
 class ProjectService
 {
@@ -232,10 +233,53 @@ class ProjectService
                 'knowledgeArea' => $project->knowledgeArea->description,
             ]));
         }
+        UserEvaluationStarted::query()
+            ->where('user_uuid', $userSession['uuid'])
+            ->delete();
 
-        addToRedisSession('project_started_uuid', $projectUuid);
+        UserEvaluationStarted::create([
+            'user_uuid'    => $userSession['uuid'],
+            'project_uuid' => $projectUuid,
+        ]);
 
         return $this->criterionRepository->listQuestions($project->project_category_id, $eventUuid);
+    }
+
+    public function listEvaluationStarted(): Collection
+    {
+        $userSession = getRedisSession();
+
+        $projectUuid = UserEvaluationStarted::query()
+            ->where('user_uuid', $userSession['uuid'])
+            ->get()
+            ?->first()
+            ?->project_uuid;
+
+        if (!$projectUuid) {
+            return UserEvaluationStarted::query()
+                ->whereRaw('0')
+                ->get();
+        }
+
+        $eventUuid      = null;
+        
+        if (array_key_exists('event', $userSession)) {
+            $eventUuid  = $userSession['event']['event_uuid'];
+        }
+
+        $knowledgeAreas = $userSession['knowledgeAreas'];
+
+        $knowledgeAreas = array_map(function ($value) {
+            return $value['id'];
+        }, $knowledgeAreas);
+
+        return $this->projectRepository
+            ->listForEvaluator(
+                $userSession['uuid'],
+                $knowledgeAreas,
+                $eventUuid,
+                $projectUuid
+            );
     }
 
     public function list(?int $perPage = 15, ?int $page = 1): LengthAwarePaginator|Collection

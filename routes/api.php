@@ -42,6 +42,7 @@ Route::middleware('auth:api')->group(function () {
         Route::get('/', [ProjectController::class, 'listProjects'])->name('project.list')->middleware('permission:evaluations.create');
         Route::post('/', [ProjectController::class, 'create'])->name('project.create')->middleware('permission:projects.create');
         Route::post('/startsEvaluation', [ProjectController::class, 'startsEvaluation'])->name('project.starts-evaluation')->middleware('permission:evaluations.create');
+        Route::get('/evaluationStarted', [ProjectController::class, 'listEvaluationStarted'])->name('project.list-started-evaluation')->middleware('permission:evaluations.create');
         Route::prefix('/teachingLevel')->group(function () {
             Route::get('/', [ProjectTeachingLevelController::class, 'list'])->name('project-teaching-level.list');
         });

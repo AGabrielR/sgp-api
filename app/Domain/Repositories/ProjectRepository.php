@@ -6,7 +6,9 @@ use App\Domain\Enum\EvaluationSubCriterionEnum;
 use App\Domain\Enum\KnowledgeAreasEnum;
 use App\Domain\Enum\ProjectTeachingLevelEnum;
 use App\Models\Evaluation;
+use App\Models\Event;
 use App\Models\Project;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -112,7 +114,7 @@ class ProjectRepository extends RepositoryAbstract
             ]);
     }
 
-    public function listForEvaluator(string $userUuid, array $knowledgeAreas, string $eventUuid): Collection
+    public function listForEvaluator(string $userUuid, array $knowledgeAreas, string $eventUuid, ?string $projectUuid = ''): Collection
     {
         $baseQuery = $this->createModel()
             ->select([
@@ -149,6 +151,22 @@ class ProjectRepository extends RepositoryAbstract
             )
             ->groupBy('projects.uuid')
             ->orderBy('projects.evaluations_quantity', 'ASC');
+
+        if (!empty($projectUuid)) {
+            return $baseQuery->where('project_uuid', $projectUuid)
+                ->get();
+        }
+
+        $eventFinalDate = Event::query()
+            ->where('uuid', $eventUuid)
+            ->get()
+            ->first()
+            ->final_date;
+
+        if (Carbon::createFromFormat('Y-m-d H:i:s', $eventFinalDate)->isPast()) {
+            return $baseQuery->whereRaw('0')
+                ->get();
+        }
 
         $withFilter = (clone $baseQuery)
             ->where('evaluations_quantity', '<', DB::raw('event_knowledge_areas.minimum_evaluations'))

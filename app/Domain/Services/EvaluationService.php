@@ -6,6 +6,7 @@ use App\Domain\Enum\EvaluationSubCriterionEnum;
 use App\Domain\Enum\ProjectCategoryEnum;
 use App\Domain\Repositories\EvaluationRepository;
 use App\Domain\Repositories\ProjectRepository;
+use App\Models\UserEvaluationStarted;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -125,6 +126,11 @@ class EvaluationService
                 $eventUuid
             );
         }
+
+        UserEvaluationStarted::query()
+            ->where('user_uuid', $userSession['uuid'])
+            ->where('project_uuid', $projectUuid)
+            ->delete();
     }
 
     public function changeEvaluationStatus(array $data): void
