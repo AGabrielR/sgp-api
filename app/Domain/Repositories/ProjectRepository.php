@@ -141,13 +141,14 @@ class ProjectRepository extends RepositoryAbstract
             ->whereNotExists(
                 DB::table('projects as p')
                     ->select(DB::raw(1))
-                    ->where(function ($query) use ($userUuid) {
+                    ->where(function ($query) use ($userUuid, $eventUuid) {
                         return $query->where('advisor_professor_uuid', $userUuid)
                             ->orWhere('co_advisor_professor_uuid', $userUuid);
                     })
                     ->where([
                         'knowledge_area_id' => DB::raw('projects.knowledge_area_id'),
-                    ]),
+                        'event_uuid'        => $eventUuid,
+                    ])
             )
             ->groupBy('projects.uuid')
             ->orderBy('projects.evaluations_quantity', 'ASC');
