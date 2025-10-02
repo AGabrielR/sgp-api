@@ -153,7 +153,7 @@ class ProjectRepository extends RepositoryAbstract
             ->orderBy('projects.evaluations_quantity', 'ASC');
 
         if (!empty($projectUuid)) {
-            return $baseQuery->where('project_uuid', $projectUuid)
+            return $baseQuery->where('projects.uuid', $projectUuid)
                 ->get();
         }
 
