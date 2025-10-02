@@ -12,8 +12,8 @@ class CreateEvaluatorRequest extends FormRequestAbstract
         return [
             'name'              => 'required|string',
             'email'             => 'required|string|unique:users,email',
-            'contact'           => 'required|string|size:11',
-            'document'          => 'required|string|min_digits:11',
+            'contact'           => 'required|string',
+            'document'          => 'required|string',
             'password'          => 'required|string|size:4',
             'knowledge_areas'   => 'required|array',
             'knowledge_areas.*' => 'required|in:' . implode(',', KnowledgeAreasEnum::values()),

@@ -27,7 +27,7 @@ class EditUserRequest extends FormRequestAbstract
                 'required',
                 Rule::unique('users', 'email')->ignore($this->uuid, 'uuid'),
             ],
-            'contact'           => 'numeric|digits:11|required',
+            'contact'           => 'numeric|required',
             'document'          => 'numeric|cpf',
             'knowledge_areas'   => 'array|required|max:' . count(KnowledgeAreasEnum::values()),
             'knowledge_areas.*' => [

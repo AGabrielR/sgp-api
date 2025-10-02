@@ -116,73 +116,62 @@ class ProjectRepository extends RepositoryAbstract
 
     public function listForEvaluator(string $userUuid, array $knowledgeAreas, string $eventUuid, ?string $projectUuid = ''): Collection
     {
-        $baseQuery = $this->createModel()
+        $baseProjects = $this->createModel()
             ->select([
                 'projects.uuid as project_uuid',
                 'projects.location',
-                'title',
+                'projects.title',
+                'projects.evaluations_quantity',
             ])
             ->whereIn('projects.knowledge_area_id', $knowledgeAreas)
             ->whereRelation('event', 'uuid', $eventUuid)
             ->join('event_knowledge_areas', function ($join) {
-                $join->on('projects.event_uuid', 'event_knowledge_areas.event_uuid')
-                    ->where('projects.knowledge_area_id', DB::raw('event_knowledge_areas.knowledge_area_id'));
+                $join->on('projects.event_uuid', '=', 'event_knowledge_areas.event_uuid')
+                    ->where('projects.knowledge_area_id', '=', DB::raw('event_knowledge_areas.knowledge_area_id'));
             })
-            ->leftJoin('evaluations', 'evaluations.project_uuid', 'projects.uuid')
+            ->leftJoin('evaluations', 'evaluations.project_uuid', '=', 'projects.uuid')
             ->whereNotExists(
                 Evaluation::query()
                     ->select(DB::raw(1))
-                    ->where([
-                        'created_by'   => $userUuid,
-                        'project_uuid' => DB::raw('projects.uuid'),
-                    ])
-                    ->groupBy('project_uuid'),
+                    ->where('created_by', $userUuid)
+                    ->whereColumn('project_uuid', 'projects.uuid')
             )
             ->whereNotExists(
                 DB::table('projects as p')
                     ->select(DB::raw(1))
                     ->where(function ($query) use ($userUuid, $eventUuid) {
-                        return $query->where('advisor_professor_uuid', $userUuid)
+                        $query->where('advisor_professor_uuid', $userUuid)
                             ->orWhere('co_advisor_professor_uuid', $userUuid);
                     })
-                    ->where([
-                        'knowledge_area_id' => DB::raw('projects.knowledge_area_id'),
-                        'event_uuid'        => $eventUuid,
-                    ])
+                    ->whereColumn('knowledge_area_id', 'projects.knowledge_area_id')
+                    ->where('event_uuid', $eventUuid)
             )
-            ->groupBy('projects.uuid')
-            ->orderBy('projects.evaluations_quantity', 'ASC');
+            ->whereNotIn('projects.uuid', function ($query) {
+                $query->select('project_uuid')->from('user_evaluation_started');
+            })
+            ->whereColumn('projects.evaluations_quantity', '<', 'event_knowledge_areas.minimum_evaluations')
+            ->get();
 
-        if (!empty($projectUuid)) {
-            return $baseQuery->where('projects.uuid', $projectUuid)
-                ->get();
+        $grouped = $baseProjects->groupBy('evaluations_quantity');
+
+        $results = new Collection();
+        $i = 0;
+
+        while ($results->count() < 5 && $grouped->isNotEmpty()) {
+            if (!empty($grouped[$i])) {
+                $shuffled = $grouped[$i]->shuffle();
+                foreach ($shuffled as $project) {
+                    if ($results->count() < 5) {
+                        $results->push($project);
+                    } else {
+                        break;
+                    }
+                }
+            }
+            $i++;
         }
 
-        $eventFinalDate = Event::query()
-            ->where('uuid', $eventUuid)
-            ->get()
-            ->first()
-            ->final_date;
-
-        if (Carbon::createFromFormat('Y-m-d H:i:s', $eventFinalDate)->isPast()) {
-            return $baseQuery->whereRaw('0')
-                ->get();
-        }
-
-        $withFilter = (clone $baseQuery)
-            ->where('evaluations_quantity', '<', DB::raw('event_knowledge_areas.minimum_evaluations'))
-            ->get()
-            ->shuffle()
-            ->slice(0, 5);
-
-        if ($withFilter->isNotEmpty()) {
-            return $withFilter;
-        }
-
-        return $baseQuery
-            ->get()
-            ->shuffle()
-            ->slice(0, 5);
+        return $results->take(5);
     }
 
     public function listForAdmins(?string $eventUuid = null): Builder
