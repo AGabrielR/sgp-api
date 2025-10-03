@@ -155,7 +155,7 @@ class ProjectRepository extends RepositoryAbstract
             return $baseProjects->where('project_uuid', $projectUuid)->get();
         }
 
-        $baseProjects->get();
+        $baseProjects = $baseProjects->get();
 
         $grouped = $baseProjects->groupBy('evaluations_quantity');
 
