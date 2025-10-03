@@ -146,16 +146,17 @@ class ProjectRepository extends RepositoryAbstract
                     ->whereColumn('knowledge_area_id', 'projects.knowledge_area_id')
                     ->where('event_uuid', $eventUuid)
             )
-            ->whereNotIn('projects.uuid', function ($query) {
-                $query->select('project_uuid')->from('user_evaluation_started');
-            })
             ->whereColumn('projects.evaluations_quantity', '<', 'event_knowledge_areas.minimum_evaluations');
 
         if (empty($projectUuid) == false) {
             return $baseProjects->where('projects.uuid', $projectUuid)->get();
         }
 
-        $baseProjects = $baseProjects->get();
+        $baseProjects = $baseProjects
+            ->whereNotIn('projects.uuid', function ($query) {
+                $query->select('project_uuid')->from('user_evaluation_started');
+            })
+            ->get();
 
         $grouped = $baseProjects->groupBy('evaluations_quantity');
 
