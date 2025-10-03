@@ -152,7 +152,7 @@ class ProjectRepository extends RepositoryAbstract
             ->whereColumn('projects.evaluations_quantity', '<', 'event_knowledge_areas.minimum_evaluations');
 
         if (empty($projectUuid) == false) {
-            return $baseProjects->where('project_uuid', $projectUuid)->get();
+            return $baseProjects->where('projects.uuid', $projectUuid)->get();
         }
 
         $baseProjects = $baseProjects->get();
