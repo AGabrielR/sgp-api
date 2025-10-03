@@ -149,8 +149,13 @@ class ProjectRepository extends RepositoryAbstract
             ->whereNotIn('projects.uuid', function ($query) {
                 $query->select('project_uuid')->from('user_evaluation_started');
             })
-            ->whereColumn('projects.evaluations_quantity', '<', 'event_knowledge_areas.minimum_evaluations')
-            ->get();
+            ->whereColumn('projects.evaluations_quantity', '<', 'event_knowledge_areas.minimum_evaluations');
+
+        if (empty($projectUuid) == false) {
+            return $baseProjects->where('project_uuid', $projectUuid)->get();
+        }
+
+        $baseProjects->get();
 
         $grouped = $baseProjects->groupBy('evaluations_quantity');
 
