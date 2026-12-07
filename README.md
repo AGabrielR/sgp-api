@@ -46,7 +46,7 @@ The documentation is at http://localhost/docs.
 
 ## Notes
 
-This is a university project, built between late 2024 and 2025. Test coverage is small: the suite is mostly the framework's examples. The seeders that import spreadsheets expect files that are not published here.
+This is a university project, built between late 2024 and 2025. The seeders that import spreadsheets expect files that are not published here.
 
 ---
 
@@ -79,4 +79,4 @@ Rode os seeders de novo depois de todo `pull` que trouxer dados de referência n
 
 ### Observação
 
-É um projeto da faculdade, feito entre o fim de 2024 e 2025. A cobertura de testes é pequena: a suíte é quase só os exemplos do framework. Os seeders de importação esperam planilhas que não estão publicadas aqui.
+É um projeto da faculdade, feito entre o fim de 2024 e 2025. Os seeders de importação esperam planilhas que não estão publicadas aqui.
